@@ -49,7 +49,10 @@ h2{font-size:24px;margin:22px 0 10px}
 .big b{font:700 clamp(46px,8vw,80px)/1 Andika,sans-serif;display:flex;gap:.2em}
 .big svg{width:clamp(70px,14vw,110px);height:auto}
 .big span{font-size:clamp(28px,6vw,40px);font-weight:700}
-.adult{margin:30px auto 0;display:block;position:relative;overflow:hidden;min-height:48px;padding:8px 22px;border-radius:16px;background:var(--card);color:var(--soft);font-size:16px;font-weight:600}
+.stagechip{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;margin:26px auto 0;padding:6px 16px 6px 8px;border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;font-weight:600;box-shadow:0 3px 0 var(--line)}
+.stagechip svg{width:44px;height:37px;flex:none}
+.stagechip b{font-weight:700}
+.adult{margin:16px auto 0;display:block;position:relative;overflow:hidden;min-height:48px;padding:8px 22px;border-radius:16px;background:var(--card);color:var(--soft);font-size:16px;font-weight:600}
 .adult::before{content:"";position:absolute;inset:0;background:var(--sun);opacity:.5;transform:scaleX(0);transform-origin:left}
 .adult.hold::before{transform:scaleX(1);transition:transform 1.2s linear}
 .adult b{position:relative}
@@ -170,6 +173,15 @@ select{font:16px Fredoka,sans-serif;min-height:44px;padding:6px 10px;border-radi
   <circle cx="15" cy="30" r="3.4" fill="#ff8fa3" opacity=".75"/><circle cx="49" cy="30" r="3.4" fill="#ff8fa3" opacity=".75"/>
   <ellipse cx="12" cy="47" rx="7" ry="3.5" fill="#2e9e4f"/><ellipse cx="52" cy="47" rx="7" ry="3.5" fill="#2e9e4f"/>
  </symbol>
+ <symbol id="cygnet" viewBox="0 0 48 40">
+  <path d="M2 35q5-3 10 0t10 0 10 0 10 0 4 0" stroke="#5fb3e0" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M10 29c0-6 6-10 14-10 9 0 15 3 18 1 2-1 3.5 1 2.5 3-2 6-9.5 9-18.5 9-9 0-16-1-16-3z" fill="#bcc5cf" stroke="#87919d" stroke-width="1.2"/>
+  <path d="M24 23q5-3 10 0" stroke="#97a2ae" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  <path d="M14.5 25c-2.5-4-3.5-8-1.5-12" stroke="#bcc5cf" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <circle cx="14" cy="11" r="6" fill="#c7cfd8" stroke="#87919d" stroke-width="1.2"/>
+  <path d="M8.7 10 3 12.3l5.9 1.6z" fill="#454b54"/>
+  <circle cx="12.6" cy="9.6" r="1.25" fill="#1d2a3a"/>
+ </symbol>
  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#ffc93c" stroke="#e0a200" stroke-width="1.4" stroke-linejoin="round"/></symbol>
  <symbol id="spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
 </svg>
@@ -186,6 +198,7 @@ select{font:16px Fredoka,sans-serif;min-height:44px;padding:6px 10px;border-radi
    <button class="big" data-grp="math" style="--c:#2f7fd6"><b>1 2 3</b><span>Maths</span></button>
    <button class="big wide" data-grp="car" style="--c:#0a7d5c"><b aria-hidden="true">🚗</b><span>Car badges</span></button>
   </div>
+  <div class="stagechip"><svg aria-hidden="true"><use href="#cygnet"/></svg><span class="stageT">Cygnet class</span></div>
   <button class="adult" id="adultBtn"><b>Grown-ups: press and hold</b></button>
   <section class="panel" id="panel" hidden>
    <h2>For grown-ups</h2>
@@ -209,6 +222,7 @@ select{font:16px Fredoka,sans-serif;min-height:44px;padding:6px 10px;border-radi
    <h1 id="grpTitle"></h1><div class="jar"><svg aria-hidden="true"><use href="#star"/></svg><span class="stars">0</span></div></div>
   <div class="hello"><svg viewBox="0 0 64 54" aria-hidden="true"><use href="#frog"/></svg><p>Tap a game!</p></div>
   <div id="tiles"></div>
+  <div class="stagechip"><svg aria-hidden="true"><use href="#cygnet"/></svg><span class="stageT">Cygnet class</span></div>
  </section>
  <section id="play" hidden>
   <div class="top"><button class="homeb" id="homeBtn" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7.5 9 7.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v10h5v-6h3v6h5V10" fill="#ffc93c" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
@@ -482,7 +496,7 @@ const ding=()=>beep([[784,0,.18],[1047,.12,.35]]),boop=()=>beep([[260,0,.18],[20
 
 /* screens */
 const GT={read:"Phonics",dig:"Digraphs",math:"Maths",car:"Car badges"};let grp="read",gid=null,q=null,done=false,timer=0,peekT=0,fredT=[];
-const setStars=()=>document.querySelectorAll(".stars").forEach(s=>s.textContent=S.stars);
+const setStars=()=>{document.querySelectorAll(".stars").forEach(s=>s.textContent=S.stars);const t=TERMS[base()-1];document.querySelectorAll(".stageT").forEach(e=>e.innerHTML=`<b>Cygnet class</b> · Reception · ${t}`)};
 const quiet=()=>{stopListen();clearTimeout(timer);clearTimeout(peekT);fredT.forEach(clearTimeout);hush()};
 const show=id=>{["splash","home","play"].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0)};
 function splash(){quiet();gid=null;setStars();show("splash")}
@@ -686,7 +700,7 @@ ab.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefa
 ab.addEventListener("contextmenu",e=>e.preventDefault());
 $("close").onclick=()=>{$("panel").hidden=true};
 $("save").onclick=()=>{const r=parse($("redList").value),g=parse($("greenList").value);if(r.length)S.red=r;if(g.length)S.green=g;
- S.stage=$("stageSel").value;S.flash=+$("flash").value;S.adapt=$("adapt").checked;S.talk=$("talk").checked;S.decks={};save();fill();$("save").textContent="Saved ✓";setTimeout(()=>$("save").textContent="Save",1500)};
+ S.stage=$("stageSel").value;S.flash=+$("flash").value;S.adapt=$("adapt").checked;S.talk=$("talk").checked;S.decks={};save();fill();setStars();$("save").textContent="Saved ✓";setTimeout(()=>$("save").textContent="Save",1500)};
 $("defaults").onclick=()=>{S.red=RED0.slice();S.green=GREEN0.slice();S.decks={};save();fill()};
 $("reset").onclick=()=>{S.stars=0;S.got={};S.gs={};S.off={};S.hist={};save();fill();setStars()};
 
