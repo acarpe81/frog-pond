@@ -420,7 +420,7 @@ const G={
    board:`<div class="count" id="count"><div class="word redw it" style="font-size:clamp(64px,16vw,120px)">${esc(w)}</div></div><div class="slots" id="slots">${[...w].map(()=>"<b></b>").join("")}</div>`,
    choices:shuffle([...w,...extra]).map(c=>({v:c,html:esc(c)})),say:w,key:"spell:"+w}}},
  write:{n:"Write letters",g:"read",c:"#6c5ce7",tp:'<span style="border-bottom:4px dashed #fff;padding:0 6px">a</span>',make(){const ch=deal("write",LETTERS);
-  return {prompt:"Watch the zap! Start at the green dot.",talk:RHYME[ch],trace:ch,hear:RHYME[ch],say:RHYME[ch],key:"write:"+ch}}},
+  return {prompt:RHYME[ch],talk:RHYME[ch],trace:ch,hear:RHYME[ch],say:RHYME[ch],key:"write:"+ch}}},
  findcar:{n:"Find the badge",g:"car",c:"#0a7d5c",tp:'<span class="tp e">🔍</span>',make(){
   const P=carPool("findcar"),t=carDeal("findcar"),ds=shuffle(P.filter(c=>c!==t)).slice(0,carLvl("findcar")?3:2);
   return {prompt:`Find ${t.n}!`,talk:`Can you find ${t.n}?`,hear:`Find ${t.n}!`,choices:shuffle([t,...ds]).map(c=>({v:c.id,html:carSvg(c),aria:c.n})),ctype:"logo",answer:t.id,say:t.n,key:"car:"+t.id}}},
@@ -434,7 +434,7 @@ const G={
   const mx=subMax(),n=fresh("sub",()=>1+R(mx));
   return {prompt:"Quick look! How many?",talk:"Quick look! How many?",board:countSvg(n),peek:1,mic:1,num:1,accept:numAcc(n),choices:Array.from({length:mx},(_,i)=>({v:i+1,html:i+1})),ctype:"numpad",answer:n,say:String(n),key:"sub:"+n}}},
  numwrite:{n:"Write numbers",g:"math",c:"#e46a1c",tp:'<span style="border-bottom:4px dashed #fff;padding:0 6px">5</span>',make(){const n=deal("numwrite",NUMS);
-  return {prompt:`Watch the zap, then write ${n}! Start at the green dot.`,talk:`Let's write ${n}. ${NRHYME[n]}`,trace:n,hear:NRHYME[n],say:NRHYME[n],key:"nwrite:"+n}}},
+  return {prompt:NRHYME[n],talk:`Let's write ${n}. ${NRHYME[n]}`,trace:n,hear:NRHYME[n],say:NRHYME[n],key:"nwrite:"+n}}},
  count:{n:"Counting",g:"math",c:"#00a0a8",tp:'1 2 3',make(){
   const cm=[5,10,10,10,20,20][term("count")-1],n=fresh("count",()=>(cm>5?4:2)+R(cm-(cm>5?3:1))),[e,name]=pick(THINGS);
   return {prompt:`Count the ${name}. Tap each one!`,talk:`Count the ${name}. Tap each one as you count. How many?`,board:`<div class="grid5">${things(n,e)}</div>`,mic:1,num:1,accept:numAcc(n),choices:numCh(n,1,20),answer:n,say:String(n),key:"count:"+n}}},
@@ -489,7 +489,7 @@ function drawHome(){const tile=([id,g])=>`<button class="tile${g.dk?" dk":""}" s
  $("grpTitle").textContent=GT[grp];const SECS=grp==="read"?[["Sounds",["sounds","sf","set2","which"]],["Words",["green","dwords","match","red","spell","sent"]],["Writing",["write"]]]:[["",Object.keys(G).filter(id=>G[id].g===grp)]];
  $("tiles").innerHTML=SECS.map(([h,ids])=>(h?`<h2>${h}</h2>`:"")+`<div class="tiles">${ids.filter(id=>(G[id].min||0)<=base()).map(id=>tile([id,G[id]])).join("")}</div>`).join("");setStars()}
 function start(id){gid=id;const g=G[id];show("play");$("gTitle").textContent=g.n;$("stage").style.setProperty("--c",g.c);newQ()}
-function newQ(){stopListen();clearTimeout(timer);clearTimeout(peekT);fredT.forEach(clearTimeout);done=false;q=G[gid].make();draw();if(S.talk)speak(q.talk)}
+function newQ(){stopListen();clearTimeout(timer);clearTimeout(peekT);fredT.forEach(clearTimeout);done=false;q=G[gid].make();draw();if(S.talk&&!q.trace)speak(q.talk)}
 function draw(){
  $("prompt").textContent=q.prompt;const w=$("word");
  if(q.sent){w.hidden=false;w.className="word sent";q.hit=new Set();w.innerHTML=q.sent.map(x=>`<span class="sw">${esc(x)}</span>`).join(" ")}
@@ -563,15 +563,17 @@ function setupTrace(){
   if(s.d.length>12){const a=s.d[12],b=s.d[6];ar=`<path class="tarr" d="M-3.5 -4 L3 0 L-3.5 4" transform="translate(${a[0].toFixed(1)} ${a[1].toFixed(1)}) rotate(${(Math.atan2(a[1]-b[1],a[0]-b[0])*180/Math.PI).toFixed(0)})"/>`}
   $("tcue").innerHTML=ar+`<circle class="tstart" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/>`};
  const hideZap=()=>{$("tzap").setAttribute("d","");$("tspark").setAttribute("cx",-50)};
- const zap=from=>{cancelAnimationFrame(traceRAF);if(!live())return;let i=from,t0=null;beep([[880,0,.05],[1320,.05,.07]],"triangle");
+ const total=ST.reduce((a,s)=>a+s.d.length,0);
+ const zap=(from,talk)=>{cancelAnimationFrame(traceRAF);if(!live())return;let i=from,t0=null;beep([[880,0,.05],[1320,.05,.07]],"triangle");
+  const rhyme=myQ.hear||"",per=talk&&rhyme?Math.min(26,Math.max(7,(rhyme.split(" ").length*420-350*ST.length)/total)):7;if(talk&&rhyme)speak(rhyme,.85);
   const run=ts=>{if(!live()||drawing){if($("tsvg")===svg)hideZap();return}const s=ST[i];if(!s){hideZap();return}
    if(t0===null)t0=ts;if(ts<t0){hideZap();traceRAF=requestAnimationFrame(run);return}
-   const dur=s.d.length>1?Math.max(500,s.d.length*7):300,f=Math.min(1,(ts-t0)/dur),n=Math.round(f*(s.d.length-1));
+   const dur=s.d.length>1?Math.max(500,s.d.length*per):300,f=Math.min(1,(ts-t0)/dur),n=Math.round(f*(s.d.length-1));
    $("tzap").setAttribute("d",ptsD(s.d.slice(Math.max(0,n-22),n+1).concat(n===0?[s.d[0]]:[])));const p=s.d[n];$("tspark").setAttribute("cx",p[0]);$("tspark").setAttribute("cy",p[1]);
    if(f>=1){i++;t0=ts+350}traceRAF=requestAnimationFrame(run)};
   traceRAF=requestAnimationFrame(run)};
  const oops=(m,miss)=>{drawing=false;ink=[];idx=0;inkD();boop();if(miss&&!q.missed){q.missed=1;if(track(false))save()}say("no",m);speak(m);
-  $("stage").classList.remove("nope");void $("stage").offsetWidth;$("stage").classList.add("nope");setTimeout(()=>live()&&zap(k),900)};
+  $("stage").classList.remove("nope");void $("stage").offsetWidth;$("stage").classList.add("nope");setTimeout(()=>live()&&!drawing&&zap(k,true),1700)};
  const finish=()=>{drawing=false;const s=ST[k];$("tdone").insertAdjacentHTML("beforeend",s.d.length>1?`<path class="tdn" d="${ptsD(s.d)}"/>`:`<circle class="tdnd" cx="${s.d[0][0]}" cy="${s.d[0][1]}" r="5.5"/>`);
   ink=[];inkD();k++;idx=0;if(k>=ST.length){$("tcue").innerHTML="";correct(null);return}
   beep([[660,0,.08],[880,.08,.12]]);say("","Now the next bit!");cue();setTimeout(()=>live()&&!drawing&&zap(k),400)};
@@ -586,9 +588,9 @@ function setupTrace(){
    ink.push(c)}
   last=p;inkD();if(idx>=s.w.length-1)finish()};
  svg.onpointerup=svg.onpointercancel=()=>{if(!drawing)return;drawing=false;if(idx>=ST[k].w.length-4)finish();else oops("Keep going all the way to the end!",true)};
- q.clear=()=>{if(done)return;k=0;idx=0;ink=[];drawing=false;$("tdone").innerHTML="";inkD();cue();zap(0)};
- q.zap=()=>{if(!done&&!drawing)zap(k)};
- cue();setTimeout(()=>live()&&zap(0),700)}
+ q.clear=()=>{if(done)return;k=0;idx=0;ink=[];drawing=false;$("tdone").innerHTML="";inkD();cue();zap(0,true)};
+ q.zap=()=>{if(!done&&!drawing)zap(k,true)};
+ cue();setTimeout(()=>live()&&!drawing&&zap(0,true),500)}
 
 function hopTo(i){const hop=$("hop");if(!hop)return;const sn=[...document.querySelectorAll("#word .snd")],t=i<0?sn[0]:sn[i];if(!t)return;
  hop.style.transform=`translate(${Math.max(-20,t.offsetLeft+t.offsetWidth/2-hop.offsetWidth/2)}px,${i<0?0:-6}px)`}
