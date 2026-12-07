@@ -87,6 +87,11 @@ box-shadow:0 10px 0 var(--line),0 24px 40px rgba(0,40,80,.18);border:6px solid v
 .frame b.f::after{background:#e2363b}.frame b.a::after{background:var(--sun);animation:in .5s}
 .frame b.e{background:repeating-linear-gradient(45deg,transparent 0 6px,light-dark(#f2f6fa,#283a5c) 6px 12px)}
 .pads{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;width:100%}
+.trace{position:relative;width:min(340px,78vw);aspect-ratio:1;border-radius:24px;background:var(--chip);touch-action:none}
+.trace canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.trace::after{content:"";position:absolute;left:8%;right:8%;top:70%;border-top:3px dashed var(--line);pointer-events:none}
+.pw{width:min(210px,55vw);height:auto}.pw circle{fill:var(--card);stroke:var(--c);stroke-width:4}.pw line{stroke:var(--c);stroke-width:4}.pw text{font:700 30px Andika,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.pw .wl{font:600 13px Fredoka,sans-serif;fill:var(--soft)}
 .slots{display:flex;gap:10px;justify-content:center;width:100%}.slots b{min-width:clamp(44px,11vw,60px);height:clamp(60px,14vw,80px);border-bottom:5px solid var(--ink);font:700 clamp(44px,11vw,64px)/1.2 Andika,sans-serif;color:#e2363b}
 .ch.used{opacity:.25}
 .pad,.pad2{border-radius:50% 50% 46% 54%/56% 50% 50% 44%;background:#5cc46f;box-shadow:0 6px 0 #3c9a52;min-height:170px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;padding:18px;font-size:clamp(26px,7vw,40px)}
@@ -203,6 +208,7 @@ select{font:16px Fredoka,sans-serif;min-height:44px;padding:6px 10px;border-radi
    <div class="choices" id="choices"></div>
    <div class="ctrl">
     <button class="round" id="hear"><svg><use href="#spk"/></svg>Hear it</button>
+    <button class="round" id="clearT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7M4 4v4h4" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Start again</button>
     <button class="round" id="peek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>Look again</button>
     <button class="round fred" id="fred"><svg viewBox="0 0 64 54" aria-hidden="true"><use href="#frog"/></svg>Fred Talk</button>
     <button class="mic" id="mic" aria-label="Say it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0014 0M12 18v3.5M8.5 21.5h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="micLbl">Say it!</span></button>
@@ -240,6 +246,11 @@ const DG=[["sh","ship","🚢"],["sh","fish","🐟"],["sh","shell","🐚"],["sh",
 ["ng","ring","💍"],["ng","king","🤴"],["nk","drink","🥤"],["nk","skunk","🦨"],["qu","queen","👸"],["ck","duck","🦆"],["ck","sock","🧦"],["ck","clock","🕰️"],["ck","rock","🪨"]];
 const SET2=[["ay","ay","crayon","🖍️"],["ee","ee","bee","🐝"],["ee","ee","tree","🌳"],["ee","ee","sheep","🐑"],["igh","igh","light","💡"],["ow","ow","snowman","⛄"],["ow","ow","bow","🎀"],["oo","oo","moon","🌕"],["oo","oo","spoon","🥄"],["oo2","oo","book","📖"],["oo2","oo","foot","🦶"],
 ["ar","ar","car","🚗"],["ar","ar","star","⭐"],["ar","ar","shark","🦈"],["or","or","horse","🐴"],["or","or","fork","🍴"],["or","or","corn","🌽"],["air","air","chair","🪑"],["ir","ir","bird","🐦"],["ir","ir","girl","👧"],["ou","ou","house","🏠"],["ou","ou","cloud","☁️"],["oy","oy","boy","👦"],["oy","oy","toy","🧸"]];
+/* St John's (Read Write Inc.) letter formation rhymes */
+const RHYME={m:"Down Maisie, up Maisie, mountain, mountain.",a:"All around the apple, down the leaf.",s:"Slither down the snake.",d:"Round the dinosaur's bottom, up his tall neck and down to his toes.",t:"Down the tower and the steps, across the turrets.",i:"Down the insect's body and tail, and a dot for the head.",n:"Down Nobby, up Nobby, and over his net.",p:"From the parrot, down the plait, up and over the pirate's face.",g:"Round the girl's face, down her hair and give her a curl.",o:"All around the orange.",c:"Curl around the caterpillar.",k:"Down the kangaroo's body, up and around his tail and down his leg.",u:"Down and under, up to the top and draw the puddle.",b:"Down the laces, up over the toe and touch the heel.",f:"Down the stem and curl, then draw the leaves.",e:"Lift off the top and scoop out the egg.",l:"Down the long leg and the foot.",h:"Down the head to the hooves, up and over the horse's back.",r:"Down his back, up and over his arm.",j:"Down his body, curl and dot.",v:"Down a wing, up a wing.",y:"Down a horn, up a horn and under his head.",w:"Down, up, down, up.",x:"Cross down the arm and leg, and cross the other way.",z:"Zig, zag, zig."};
+const LETTERS=Object.keys(RHYME);
+const NRHYME={1:"Start at the top, straight line down, and that's a one!",2:"Around and back on the railway track. Two!",3:"Around the tree, around the tree. That's a three!",4:"Down and across, then down some more. That's a four!",5:"Down the neck, around the tummy, then put on his hat. Five!",6:"Down to a loop. A six rolls a hoop!",7:"Across the sky and down from heaven. That's a seven!",8:"Make an S, then go back up straight. That's an eight!",9:"A loop and a line make a nine!",10:"A one and a zero. That's a ten!"};
+const NUMS=Object.keys(NRHYME);
 const S2RHYME={ay:"May I play?",ee:"What can you see?",igh:"Fly high!",ow:"Blow the snow!",oo:"Poo at the zoo!",oo2:"Look at a book!",ar:"Start the car!",or:"Shut the door!",air:"That's not fair!",ir:"Whirl and twirl!",ou:"Shout it out!",oy:"Toy for a boy!"};
 const S2IDS=[...new Set(SET2.map(x=>x[0]))];
 const DGW=["ship","shop","fish","chip","chin","thin","bath","ring","sing","king","pink","sink","duck","sock","quiz","play","see","tree","night","light","snow","moon","zoo","look","book","car","star","for","fork","chair","bird","girl","out","shout","toy","boy"];
@@ -346,17 +357,21 @@ const G={
   return {prompt:"Look at the red word. Then spell it!",talk:`Look at the red word. Then spell ${w}!`,spell:[...w],pos:0,hear:w,peek:1,flashMs:2500,
    board:`<div class="count" id="count"><div class="word redw it" style="font-size:clamp(64px,16vw,120px)">${esc(w)}</div></div><div class="slots" id="slots">${[...w].map(()=>"<b></b>").join("")}</div>`,
    choices:shuffle([...w,...extra]).map(c=>({v:c,html:esc(c)})),say:w,key:"spell:"+w}}},
+ write:{n:"Write letters",g:"read",c:"#6c5ce7",tp:'<span style="border-bottom:4px dashed #fff;padding:0 6px">a</span>',make(){const ch=deal("write",LETTERS);
+  return {prompt:"Trace it with your finger!",talk:RHYME[ch],trace:ch,hear:RHYME[ch],say:RHYME[ch],key:"write:"+ch}}},
  sub:{n:"How many?",g:"math",c:"#2f7fd6",tp:'<svg viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="12" fill="#fff"/><g fill="#2f7fd6"><circle cx="17" cy="17" r="7"/><circle cx="43" cy="17" r="7"/><circle cx="30" cy="30" r="7"/><circle cx="17" cy="43" r="7"/><circle cx="43" cy="43" r="7"/></g></svg>',make(){
   const mx=subMax(),n=fresh("sub",()=>1+R(mx));
   return {prompt:"Quick look! How many?",talk:"Quick look! How many?",board:countSvg(n),peek:1,mic:1,num:1,accept:numAcc(n),choices:Array.from({length:mx},(_,i)=>({v:i+1,html:i+1})),ctype:"numpad",answer:n,say:String(n),key:"sub:"+n}}},
+ numwrite:{n:"Write numbers",g:"math",c:"#e46a1c",tp:'<span style="border-bottom:4px dashed #fff;padding:0 6px">5</span>',make(){const n=deal("numwrite",NUMS);
+  return {prompt:`Trace the number ${n} with your finger!`,talk:`Let's write ${n}. ${NRHYME[n]}`,trace:n,hear:NRHYME[n],say:NRHYME[n],key:"nwrite:"+n}}},
  count:{n:"Counting",g:"math",c:"#00a0a8",tp:'1 2 3',make(){
   const cm=[5,10,10,10,20,20][term("count")-1],n=fresh("count",()=>(cm>5?4:2)+R(cm-(cm>5?3:1))),[e,name]=pick(THINGS);
   return {prompt:`Count the ${name}. Tap each one!`,talk:`Count the ${name}. Tap each one as you count. How many?`,board:`<div class="grid5">${things(n,e)}</div>`,mic:1,num:1,accept:numAcc(n),choices:numCh(n,1,20),answer:n,say:String(n),key:"count:"+n}}},
  bonds:{n:"Number bonds",g:"math",c:"#f2b400",dk:1,min:3,tp:'<svg viewBox="0 0 100 44"><rect x="1" y="1" width="98" height="42" rx="4" fill="#fff" stroke="#1d2a3a" stroke-width="2"/><g fill="#e2363b"><circle cx="11" cy="11" r="7"/><circle cx="31" cy="11" r="7"/><circle cx="51" cy="11" r="7"/><circle cx="71" cy="11" r="7"/><circle cx="91" cy="11" r="7"/><circle cx="11" cy="33" r="7"/><circle cx="31" cy="33" r="7"/></g></svg>',make(){
   const [T,k]=fresh("bonds",()=>{const tb=term("bonds"),T=tb<=3?pick([3,4,5,5,5]):tb===4?pick([5,6,7,8,9,10,10]):pick([5,6,7,8,9,10,10,10]);return [T,1+R(T-1)]}),m=T-k;
   const cells=Array.from({length:T},(_,i)=>`<b class="${i<k?"f":"e"}"></b>`).join("");
-  return {prompt:`How many more to make ${T}?`,talk:`There are ${k}. How many more to make ${T}?`,board:`<div class="frame" id="frame">${cells}</div>`,mic:1,num:1,accept:numAcc(m),choices:numCh(m,0,T),answer:m,say:`${k} and ${m} make ${T}!`,key:`bond:${k}+${m}`,
-   onWin(){document.querySelectorAll("#frame b.e").forEach(b=>{b.className="a"})}}}},
+  return {prompt:`How many more to make ${T}?`,talk:`There are ${k}. How many more to make ${T}?`,board:`<div class="frame" id="frame">${cells}</div><svg class="pw" viewBox="0 0 200 160" role="img" aria-label="Part, part, whole: ${T} is made of ${k} and another part"><line x1="100" y1="44" x2="46" y2="112"/><line x1="100" y1="44" x2="154" y2="112"/><circle cx="100" cy="40" r="30"/><circle cx="46" cy="116" r="30"/><circle cx="154" cy="116" r="30"/><text x="100" y="41">${T}</text><text x="46" y="117">${k}</text><text x="154" y="117" id="pwq">?</text><text class="wl" x="100" y="4" dy="0">whole</text><text class="wl" x="46" y="156">part</text><text class="wl" x="154" y="156">part</text></svg>`,mic:1,num:1,accept:numAcc(m),choices:numCh(m,0,T),answer:m,say:`${k} and ${m} make ${T}!`,key:`bond:${k}+${m}`,
+   onWin(){document.querySelectorAll("#frame b.e").forEach(b=>{b.className="a"});const w=$("pwq");if(w)w.textContent=m}}}},
  onemore:{n:"One more, one less",g:"math",c:"#6c5ce7",tp:'+1 −1',make(){
   const top=[5,5,10,10,19,19][term("onemore")-1],[n,up]=fresh("onemore",()=>[2+R(top-2),Math.random()<.5]),[e,name]=pick(THINGS),a=up?n+1:n-1;
   const board=up?things(n,e)+`<button class="it new" aria-label="one more">${e}</button>`:things(n,e,i=>i===n-1?"gone":"");
@@ -400,7 +415,7 @@ const show=id=>{["splash","home","play"].forEach(x=>$(x).hidden=x!==id);scrollTo
 function splash(){quiet();gid=null;setStars();show("splash")}
 function home(){quiet();gid=null;drawHome();show("home")}
 function drawHome(){const tile=([id,g])=>`<button class="tile${g.dk?" dk":""}" style="--c:${g.c}" data-g="${id}">${S.gs[id]?`<i>★ ${S.gs[id]}</i>`:""}<div class="tp">${g.tp}</div><span>${g.n}</span></button>`;
- $("grpTitle").textContent=GT[grp];const SECS=grp==="read"?[["Sounds",["sounds","sf","set2","which"]],["Words",["green","dwords","match","red","spell","sent"]]]:[["",Object.keys(G).filter(id=>G[id].g==="math")]];
+ $("grpTitle").textContent=GT[grp];const SECS=grp==="read"?[["Sounds",["sounds","sf","set2","which"]],["Words",["green","dwords","match","red","spell","sent"]],["Writing",["write"]]]:[["",Object.keys(G).filter(id=>G[id].g==="math")]];
  $("tiles").innerHTML=SECS.map(([h,ids])=>(h?`<h2>${h}</h2>`:"")+`<div class="tiles">${ids.filter(id=>(G[id].min||0)<=base()).map(id=>tile([id,G[id]])).join("")}</div>`).join("");setStars()}
 function start(id){gid=id;const g=G[id];show("play");$("gTitle").textContent=g.n;$("stage").style.setProperty("--c",g.c);newQ()}
 function newQ(){stopListen();clearTimeout(timer);clearTimeout(peekT);fredT.forEach(clearTimeout);done=false;q=G[gid].make();draw();if(S.talk)speak(q.talk)}
@@ -411,9 +426,37 @@ function draw(){
  else w.hidden=true;
  $("board").innerHTML=q.board||"";
  $("choices").innerHTML=(q.choices||[]).map(c=>`<button class="ch ${q.ctype||""}" data-v="${esc(c.v)}" aria-label="${esc(c.aria??c.v)}">${c.html}</button>`).join("");
- $("mic").hidden=!q.mic;$("hear").hidden=!q.hear;$("fred").hidden=!q.fred;$("peek").hidden=!q.peek;$("grown").hidden=!(q.mic&&!q.choices);
+ $("mic").hidden=!q.mic;$("hear").hidden=!q.hear;$("fred").hidden=!q.fred;$("peek").hidden=!q.peek;$("clearT").hidden=!q.trace;$("grown").hidden=!(q.mic&&!q.choices);
  $("msg").textContent="";$("msg").className="msg";$("heard").textContent="";$("stage").classList.remove("win","nope");
- if(q.fred)requestAnimationFrame(()=>hopTo(-1));if(q.peek)peek()}
+ if(q.fred)requestAnimationFrame(()=>hopTo(-1));if(q.peek)peek();
+ if(q.trace){$("board").innerHTML='<div class="trace" id="trace"><canvas id="tg"></canvas><canvas id="ti"></canvas></div>';const go=()=>{if(q&&q.trace&&$("trace"))setupTrace()};document.fonts?document.fonts.load("700 100px Andika").then(go,go):go()}}
+
+/* tracing: the guide glyph in Andika, her finger strokes on top; done when most of the glyph is covered and little ink strays */
+function setupTrace(){
+ const wrap=$("trace"),c1=$("tg"),c2=$("ti"),W=wrap.clientWidth,dpr=Math.min(3,devicePixelRatio||1);
+ [c1,c2].forEach(c=>{c.width=Math.round(W*dpr);c.height=Math.round(W*dpr)});
+ const g=c1.getContext("2d"),k=c2.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);k.setTransform(dpr,0,0,dpr,0,0);
+ const txt=q.trace,fs=W*(txt.length>1?.56:.78),font=`700 ${fs}px Andika, sans-serif`,brush=Math.max(14,W*.085);
+ const glyph=(ctx,fill,lw)=>{ctx.font=font;ctx.textAlign="center";ctx.textBaseline="alphabetic";const m=ctx.measureText(txt),y=W/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
+  ctx.fillStyle=fill;ctx.fillText(txt,W/2,y);if(lw){ctx.lineWidth=lw;ctx.lineJoin="round";ctx.strokeStyle=fill;ctx.strokeText(txt,W/2,y)}};
+ const dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";
+ glyph(g,dark?"#3d5580":"#cfe3f3");
+ const mask=lw=>{const o=document.createElement("canvas");o.width=o.height=W;const x=o.getContext("2d");glyph(x,"#000",lw);return x.getImageData(0,0,W,W).data};
+ const gm=mask(0),am=mask(brush*1.7),pts=[];for(let y=0;y<W;y+=3)for(let x=0;x<W;x+=3)if(gm[(y*W+x)*4+3]>128)pts.push([x,y]);
+ k.lineCap=k.lineJoin="round";k.lineWidth=brush;k.strokeStyle=getComputedStyle($("stage")).getPropertyValue("--c")||"#2f7fd6";
+ let drawing=false,last=null;
+ const pos=e=>{const b=c2.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*W/b.height]};
+ c2.onpointerdown=e=>{if(done)return;e.preventDefault();c2.setPointerCapture(e.pointerId);drawing=true;last=pos(e);k.beginPath();k.arc(last[0],last[1],brush/2,0,7);k.fillStyle=k.strokeStyle;k.fill()};
+ c2.onpointermove=e=>{if(!drawing)return;e.preventDefault();const p=pos(e);k.beginPath();k.moveTo(last[0],last[1]);k.lineTo(p[0],p[1]);k.stroke();last=p};
+ c2.onpointerup=c2.onpointercancel=()=>{if(!drawing)return;drawing=false;check()};
+ const check=()=>{if(done)return;const cw=c2.width,d=k.getImageData(0,0,cw,cw).data,at=(x,y)=>d[(Math.round(y*dpr)*cw+Math.round(x*dpr))*4+3];
+  const cov=pts.filter(([x,y])=>at(x,y)>0).length/pts.length;let ink=0,out=0;
+  for(let y=0;y<W;y+=6)for(let x=0;x<W;x+=6)if(at(x,y)>0){ink++;if(am[(y*W+x)*4+3]<60)out++}
+  const stray=ink?out/ink:0;
+  if(stray>.45&&ink>40){wrong(null);say("no","Stay on the shape! Let's try again.");clearInk();return}
+  if(cov>=.72){if(stray<=.3)correct(null);else{wrong(null);say("no","Nearly! Stay on the shape.");clearInk()}}};
+ q.clear=()=>k.clearRect(0,0,W,W)}
+function clearInk(){setTimeout(()=>{if(q&&q.clear&&!done)q.clear()},700)}
 function hopTo(i){const hop=$("hop");if(!hop)return;const sn=[...document.querySelectorAll("#word .snd")],t=i<0?sn[0]:sn[i];if(!t)return;
  hop.style.transform=`translate(${Math.max(-20,t.offsetLeft+t.offsetWidth/2-hop.offsetWidth/2)}px,${i<0?0:-6}px)`}
 function fredTalk(){fredT.forEach(clearTimeout);fredT=[];const sn=[...document.querySelectorAll("#word .snd")];$("msg").textContent="";
@@ -512,13 +555,14 @@ $("reset").onclick=()=>{S.stars=0;S.got={};S.gs={};S.off={};S.hist={};save();fil
 $("tiles").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t){beep([[660,0,.1]]);start(t.dataset.g)}});
 document.querySelectorAll(".big").forEach(b=>b.onclick=()=>{grp=b.dataset.grp;beep([[660,0,.1],[880,.1,.15]]);home();if(S.talk)speak(GT[grp]+"! Tap a game.")});
 $("backBtn").onclick=splash;
+$("clearT").onclick=()=>{q&&q.clear&&q.clear()};
 $("homeBtn").onclick=home;$("next").onclick=newQ;$("again").onclick=()=>q&&speak(q.talk);$("hear").onclick=()=>{stopListen();speak(q.hear,.75)};
 $("fred").onclick=()=>{stopListen();fredTalk()};$("peek").onclick=()=>{stopListen();peek()};$("mic").onclick=listen;
 $("okBtn").onclick=()=>correct(null);$("tryBtn").onclick=()=>{stopListen();wrong(null)};
 $("choices").onclick=e=>{const b=e.target.closest(".ch");if(b&&!b.disabled){stopListen();answer(b.dataset.v,b)}};
 $("board").onclick=e=>{const p=e.target.closest(".pad");if(p){if(!p.disabled)answer(p.dataset.v,p);return}
  const it=e.target.closest(".it");if(it&&gid==="count"&&!it.classList.contains("done")&&!done){q.tapped=(q.tapped||0)+1;it.dataset.n=q.tapped;it.classList.add("done");beep([[440+q.tapped*30,0,.08]])}};
-$("party").onclick=()=>{$("party").hidden=true;newQ()};
+$("party").onclick=()=>{$("party").hidden=true;if(!$("play").hidden)newQ()};
 addEventListener("resize",()=>q&&q.fred&&hopTo(-1));
 document.fonts&&document.fonts.ready.then(()=>q&&q.fred&&hopTo(-1));
 setStars();
