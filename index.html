@@ -473,7 +473,9 @@ const G={
 /* sounds out */
 let voice=null;const pv=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang)&&/female|libby|sonia|serena|kate|martha|hazel/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
 try{pv();speechSynthesis.onvoiceschanged=pv}catch(e){}
-let lastU=null;const speak=(t,rate=.9)=>{if(!t)return;try{const ss=speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=rate;u.pitch=1.15;if(voice)u.voice=voice;lastU=u;ss.speak(u);if(ss.paused)ss.resume()}catch(e){}};
+/* inside the Claude artifact frame the browser voice is blocked, so use Claude's own voice there when it is offered */
+let tts=null;const hush=()=>{try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}};
+let lastU=null;const speak=(t,rate=.9)=>{if(!t)return;if(tts){tts.speak(t,{rate:Math.max(.7,Math.min(1.5,rate+.05)),language:"en"}).catch(()=>{});return}try{const ss=speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=rate;u.pitch=1.15;if(voice)u.voice=voice;lastU=u;ss.speak(u);if(ss.paused)ss.resume()}catch(e){}};
 let ac;const beep=(ns,type="sine")=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;ns.forEach(([f,s,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
  g.gain.setValueAtTime(.0001,t+s);g.gain.exponentialRampToValueAtTime(.22,t+s+.02);g.gain.exponentialRampToValueAtTime(.0001,t+s+d);o.connect(g).connect(ac.destination);o.start(t+s);o.stop(t+s+d+.05)})}catch(e){}};
 const ding=()=>beep([[784,0,.18],[1047,.12,.35]]),boop=()=>beep([[260,0,.18],[200,.12,.25]],"triangle");
@@ -481,7 +483,7 @@ const ding=()=>beep([[784,0,.18],[1047,.12,.35]]),boop=()=>beep([[260,0,.18],[20
 /* screens */
 const GT={read:"Phonics",dig:"Digraphs",math:"Maths",car:"Car badges"};let grp="read",gid=null,q=null,done=false,timer=0,peekT=0,fredT=[];
 const setStars=()=>document.querySelectorAll(".stars").forEach(s=>s.textContent=S.stars);
-const quiet=()=>{stopListen();clearTimeout(timer);clearTimeout(peekT);fredT.forEach(clearTimeout);try{speechSynthesis.cancel()}catch(e){}};
+const quiet=()=>{stopListen();clearTimeout(timer);clearTimeout(peekT);fredT.forEach(clearTimeout);hush()};
 const show=id=>{["splash","home","play"].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0)};
 function splash(){quiet();gid=null;setStars();show("splash")}
 function home(){quiet();gid=null;drawHome();show("home")}
@@ -643,6 +645,7 @@ const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})(
 function setEngine(e){engine=e;$("engine").textContent=e==="dict"?"Listening uses Claude dictation. The browser asks for the microphone the first time.":
  e==="sr"?"Listening uses this browser's own speech recognition. It works in Chrome, Edge and Safari, including on iPads and phones. The browser asks for the microphone the first time.":"This browser can't listen. Try Chrome, Edge or Safari. Until then, a grown-up marks each reading-aloud try with ✓ or ↺. All the tapping games work as normal."}
 if(window.claude&&window.claude.use){setEngine(SR&&!inFrame?"sr":null);
+ window.claude.use("tts").then(t=>{if(t)tts=t},()=>{});
  window.claude.use("dictation").then(d=>{if(!d)return;dict=d;setEngine("dict");
   d.onPartial(({text})=>{if(listening&&text){heard=text;if(heardOk(text))voiceWin()}});
   d.onFinal(({text})=>{if(!listening)return;heard=text.trim();if(heardOk(heard))return voiceWin();clearTimeout(finalT);finalT=setTimeout(()=>{if(listening)finish()},1300)});
@@ -651,7 +654,7 @@ if(window.claude&&window.claude.use){setEngine(SR&&!inFrame?"sr":null);
 else setEngine(SR?"sr":null);
 function listen(){
  if(listening){finish();return}if(done)return;
- fredT.forEach(clearTimeout);document.querySelectorAll("#word .snd.on").forEach(x=>x.classList.remove("on"));try{speechSynthesis.cancel()}catch(e){}
+ fredT.forEach(clearTimeout);document.querySelectorAll("#word .snd.on").forEach(x=>x.classList.remove("on"));hush()
  heard="";$("msg").textContent="";$("heard").textContent="";
  if(engine==="dict"){dict.start({language:"en"}).catch(e=>{if(!listening)return;micOff();if(e.code==="not_granted"||e.code==="unavailable"){setEngine(SR&&!inFrame?"sr":null);noMic()}else if(e.code!=="stopped")say("no","Oops! Tap the button again.")})}
  else if(engine==="sr"){try{rec=new SR();rec.lang="en-GB";rec.interimResults=true;rec.maxAlternatives=8;rec.continuous=false;
