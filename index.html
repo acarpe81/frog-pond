@@ -11,7 +11,7 @@
    IDEA: a frog's lily pond: each game is a lily-pad tile, the frog hops along Fred Talk sounds, stars fill a jar.
    PICTURE: big picture tiles on the home screen; in a game the question picture is the hero, with huge answer buttons.
    COLOUR and TYPE: sky to pond teal, rainbow tiles (reading warm, maths cool), sunshine stars; Andika for letters and numbers, Fredoka for the rest.
-   LAYOUT: splash = three giant Phonics, Digraphs and Maths buttons; group screen = tile grid; game = top bar with home and stars, the card, answers, big buttons. */
+   LAYOUT: splash = two giant Phonics and Maths buttons; group screen = tile grid; game = top bar with home and stars, the card, answers, big buttons. */
 :root{color-scheme:light dark;
 --sky:light-dark(#bfe6ff,#14233f);--sky2:light-dark(#e9f7ff,#1d3257);--pond:light-dark(#3fa6c9,#0f4057);--pond2:light-dark(#2b8bb0,#0a3047);
 --ink:light-dark(#1d2a3a,#f2f6fb);--soft:light-dark(#4b5b6e,#b9c6d8);--card:light-dark(#fff,#22314c);--line:light-dark(#d9e6f0,#34476a);
@@ -42,7 +42,7 @@ h2{font-size:24px;margin:22px 0 10px}
 .tp .tp{min-height:0}.tp.e{font-size:50px}.tp svg{height:58px;width:auto}
 .tile span{font-size:19px;font-weight:600;line-height:1.1}
 .tile i{position:absolute;top:8px;right:10px;font-style:normal;font-size:14px;background:rgba(255,255,255,.92);color:#7a5600;border-radius:999px;padding:1px 8px;font-weight:700}
-.big2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
 .big{border-radius:36px;background:var(--c);color:#fff;min-height:clamp(220px,40vw,320px);box-shadow:0 10px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;transition:transform .12s}
 .big:active{transform:translateY(6px);box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .big b{font:700 clamp(46px,8vw,80px)/1 Andika,sans-serif;display:flex;gap:.2em}
@@ -165,7 +165,6 @@ select{font:16px Fredoka,sans-serif;min-height:44px;padding:6px 10px;border-radi
   <div class="hello"><svg viewBox="0 0 64 54" aria-hidden="true"><use href="#frog"/></svg><p>Hello! What shall we play?</p></div>
   <div class="big2">
    <button class="big" data-grp="read" style="--c:#e2363b"><b>a b c</b><span>Phonics</span></button>
-   <button class="big" data-grp="dig" style="--c:#2e9e4f"><b>sh ch</b><span>Digraphs</span></button>
    <button class="big" data-grp="math" style="--c:#2f7fd6"><b>1 2 3</b><span>Maths</span></button>
   </div>
   <button class="adult" id="adultBtn"><b>Grown-ups: press and hold</b></button>
@@ -190,7 +189,7 @@ select{font:16px Fredoka,sans-serif;min-height:44px;padding:6px 10px;border-radi
   <div class="top"><button class="homeb" id="backBtn" aria-label="Back to Phonics or Maths"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
    <h1 id="grpTitle"></h1><div class="jar"><svg aria-hidden="true"><use href="#star"/></svg><span class="stars">0</span></div></div>
   <div class="hello"><svg viewBox="0 0 64 54" aria-hidden="true"><use href="#frog"/></svg><p>Tap a game!</p></div>
-  <div class="tiles" id="tiles"></div>
+  <div id="tiles"></div>
  </section>
  <section id="play" hidden>
   <div class="top"><button class="homeb" id="homeBtn" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7.5 9 7.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v10h5v-6h3v6h5V10" fill="#ffc93c" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
@@ -323,17 +322,17 @@ const G={
   return {prompt:"Read the word. Tap its picture!",talk:"Read the word, then tap the picture.",word:t[0],fred:1,choices:shuffle([t,...ds]).map(p=>({v:p[0],html:p[1],aria:p[0]})),ctype:"pic",answer:t[0],say:t[0],key:"match:"+t[0]}}},
  sent:{n:"Sentences",g:"read",c:"#ff5c9a",tp:'<span style="font-size:32px">a cat</span>',make(){const s=deal("sent",byLvl("sent",SENT_L));
   return {prompt:"Read the sentence out loud!",talk:"Read the sentence out loud.",sent:s[0].split(" "),board:`<div class="pic">${s[1]}</div>`,mic:1,hear:s[0],say:"",key:"sent:"+s[0]}}},
- sf:{n:"Special friends",g:"dig",c:"#2e9e4f",tp:'sh ch',make(){
+ sf:{n:"Special friends",g:"read",c:"#2e9e4f",tp:'sh ch',make(){
   const D=deal("sf",DGS),t=pick(DG.filter(d=>d[0]===D)),ds=shuffle(DG.filter(d=>!d[1].includes(D))).slice(0,2);
   return {prompt:"Which picture has this special friend?",talk:"Which picture has this special friend?",word:D,wcls:"sound",choices:shuffle([t,...ds]).map(d=>({v:d[1],html:d[2],aria:d[1]})),ctype:"pic",answer:t[1],say:t[1],key:"dg:"+D}}},
- which:{n:"Which special friend?",g:"dig",c:"#00a0a8",tp:'<span class="tp e">🐟</span>',make(){
+ which:{n:"Which special friend?",g:"read",c:"#00a0a8",tp:'<span class="tp e">🐟</span>',make(){
   const e=deal("which",DG),others=shuffle(DGS.filter(x=>x!==e[0]&&!e[1].includes(x))).slice(0,2);
   return {prompt:"Which special friend can you hear?",talk:`${e[1]}. Which special friend can you hear in ${e[1]}?`,board:`<div class="pic">${e[2]}</div>`,hear:e[1],choices:shuffle([e[0],...others]).map(x=>({v:x,html:x})),answer:e[0],say:e[1],key:"dgw:"+e[0],
    onWin(){$("board").insertAdjacentHTML("beforeend",`<div class="word" style="padding-top:0;font-size:clamp(56px,13vw,96px)">${wordHTML(e[1])}</div>`)}}}},
- set2:{n:"Set 2 sounds",g:"dig",c:"#8a4fd6",min:1,tp:'ay ee',make(){
+ set2:{n:"Set 2 sounds",g:"read",c:"#8a4fd6",min:1,tp:'ay ee',make(){
   const ids=byLvl("set2",S2_L),id=deal("set2",ids),t=pick(SET2.filter(x=>x[0]===id)),ds=shuffle(SET2.filter(x=>!x[2].includes(t[1])&&ids.includes(x[0]))).slice(0,2);
   return {prompt:"Which picture has this sound?",talk:"Which picture has this sound?",word:t[1],wcls:"sound",choices:shuffle([t,...ds]).map(d=>({v:d[2],html:d[3],aria:d[2]})),ctype:"pic",answer:t[2],say:t[2],key:"set2:"+id}}},
- dwords:{n:"Digraph words",g:"dig",c:"#ff8a1f",tp:'sh·o·p',make(){const w=deal("dwords",byLvl("dwords",DGW_L));
+ dwords:{n:"Digraph words",g:"read",c:"#ff8a1f",tp:'sh·o·p',make(){const w=deal("dwords",byLvl("dwords",DGW_L));
   return {prompt:"Fred Talk it, then say the word!",talk:"Spot the special friends! Tap Fred Talk, then say the word.",word:w,fred:1,mic:1,hear:w,accept:[w,...(ALIKE[w]||[])],say:w,key:"dw:"+w}}},
  sub:{n:"How many?",g:"math",c:"#2f7fd6",tp:'<svg viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="12" fill="#fff"/><g fill="#2f7fd6"><circle cx="17" cy="17" r="7"/><circle cx="43" cy="17" r="7"/><circle cx="30" cy="30" r="7"/><circle cx="17" cy="43" r="7"/><circle cx="43" cy="43" r="7"/></g></svg>',make(){
   const mx=subMax(),n=fresh("sub",()=>1+R(mx));
@@ -383,7 +382,8 @@ const show=id=>{["splash","home","play"].forEach(x=>$(x).hidden=x!==id);scrollTo
 function splash(){quiet();gid=null;setStars();show("splash")}
 function home(){quiet();gid=null;drawHome();show("home")}
 function drawHome(){const tile=([id,g])=>`<button class="tile${g.dk?" dk":""}" style="--c:${g.c}" data-g="${id}">${S.gs[id]?`<i>★ ${S.gs[id]}</i>`:""}<div class="tp">${g.tp}</div><span>${g.n}</span></button>`;
- $("grpTitle").textContent=GT[grp];$("tiles").innerHTML=Object.entries(G).filter(([,g])=>g.g===grp&&(g.min||0)<=base()).map(tile).join("");setStars()}
+ $("grpTitle").textContent=GT[grp];const SECS=grp==="read"?[["Sounds",["sounds","sf","set2","which"]],["Words",["green","dwords","match","red","sent"]]]:[["",Object.keys(G).filter(id=>G[id].g==="math")]];
+ $("tiles").innerHTML=SECS.map(([h,ids])=>(h?`<h2>${h}</h2>`:"")+`<div class="tiles">${ids.filter(id=>(G[id].min||0)<=base()).map(id=>tile([id,G[id]])).join("")}</div>`).join("");setStars()}
 function start(id){gid=id;const g=G[id];show("play");$("gTitle").textContent=g.n;$("stage").style.setProperty("--c",g.c);newQ()}
 function newQ(){stopListen();clearTimeout(timer);clearTimeout(peekT);fredT.forEach(clearTimeout);done=false;q=G[gid].make();draw();if(S.talk)speak(q.talk)}
 function draw(){
