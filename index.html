@@ -198,7 +198,7 @@ select{font:16px Fredoka,sans-serif;min-height:44px;padding:6px 10px;border-radi
    <button class="big" data-grp="math" style="--c:#2f7fd6"><b>1 2 3</b><span>Maths</span></button>
    <button class="big wide" data-grp="car" style="--c:#0a7d5c"><b aria-hidden="true">🚗</b><span>Car badges</span></button>
   </div>
-  <div class="stagechip"><svg aria-hidden="true"><use href="#cygnet"/></svg><span class="stageT">Cygnet class</span></div>
+  <div class="stagechip"><svg aria-hidden="true"><use href="#cygnet"/></svg><span class="stageT">Reception</span></div>
   <button class="adult" id="adultBtn"><b>Grown-ups: press and hold</b></button>
   <section class="panel" id="panel" hidden>
    <h2>For grown-ups</h2>
@@ -222,7 +222,7 @@ select{font:16px Fredoka,sans-serif;min-height:44px;padding:6px 10px;border-radi
    <h1 id="grpTitle"></h1><div class="jar"><svg aria-hidden="true"><use href="#star"/></svg><span class="stars">0</span></div></div>
   <div class="hello"><svg viewBox="0 0 64 54" aria-hidden="true"><use href="#frog"/></svg><p>Tap a game!</p></div>
   <div id="tiles"></div>
-  <div class="stagechip"><svg aria-hidden="true"><use href="#cygnet"/></svg><span class="stageT">Cygnet class</span></div>
+  <div class="stagechip"><svg aria-hidden="true"><use href="#cygnet"/></svg><span class="stageT">Reception</span></div>
  </section>
  <section id="play" hidden>
   <div class="top"><button class="homeb" id="homeBtn" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7.5 9 7.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v10h5v-6h3v6h5V10" fill="#ffc93c" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
@@ -496,7 +496,7 @@ const ding=()=>beep([[784,0,.18],[1047,.12,.35]]),boop=()=>beep([[260,0,.18],[20
 
 /* screens */
 const GT={read:"Phonics",dig:"Digraphs",math:"Maths",car:"Car badges"};let grp="read",gid=null,q=null,done=false,timer=0,peekT=0,fredT=[];
-const setStars=()=>{document.querySelectorAll(".stars").forEach(s=>s.textContent=S.stars);const t=TERMS[base()-1];document.querySelectorAll(".stageT").forEach(e=>e.innerHTML=`<b>Cygnet class</b> · Reception · ${t}`)};
+const setStars=()=>{document.querySelectorAll(".stars").forEach(s=>s.textContent=S.stars);const t=TERMS[base()-1];document.querySelectorAll(".stageT").forEach(e=>e.textContent=`Reception · ${t}`)};
 const quiet=()=>{stopListen();clearTimeout(timer);clearTimeout(peekT);fredT.forEach(clearTimeout);hush()};
 const show=id=>{["splash","home","play"].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0)};
 function splash(){quiet();gid=null;setStars();show("splash")}
