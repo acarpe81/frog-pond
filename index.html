@@ -173,14 +173,13 @@ select{font:16px Fredoka,sans-serif;min-height:44px;padding:6px 10px;border-radi
    <h2>For grown-ups</h2>
    <p id="engine">Checking the microphone…</p>
    <p>Each question is read aloud. Games with picture or number buttons mark themselves. The reading-aloud games listen through the microphone where the browser allows it. If listening gets it wrong, use the <b>✓ Got it</b> and <b>↺ Try again</b> buttons under the card.</p>
-   <h3>Her progress</h3><div id="progress"></div>
+   <h3>Her stage</h3><div id="stageInfo"></div><h3>Her progress</h3><div id="progress"></div>
    <h3>Settings</h3>
    <div class="set">
-    <div><label for="maxN">How many? (subitising) up to</label><select id="maxN"><option>3</option><option>5</option><option>6</option><option>10</option></select></div>
+    <div><label for="stageSel">Stage</label><select id="stageSel"><option value="auto">Automatic (follows the Reception year)</option><option value="0">Autumn term</option><option value="1">Spring term</option><option value="2">Summer term</option></select></div>
     <div><label for="flash">Quick look time</label><select id="flash"><option value="1000">1 second</option><option value="2000">2 seconds</option><option value="3000">3 seconds</option><option value="0">Keep showing</option></select></div>
-    <div><label for="countMax">Counting up to</label><select id="countMax"><option>5</option><option>10</option><option>15</option><option>20</option></select></div>
-    <div><label for="bond">Number bonds</label><select id="bond"><option value="5">Make 5</option><option value="10">Make 10</option><option value="both">Both</option></select></div>
    </div>
+   <label class="chk"><input type="checkbox" id="adapt"> Adjust each game to how she's doing</label>
    <label class="chk"><input type="checkbox" id="talk"> Read questions out loud</label>
    <label for="redList">Red words (comma separated). Swap in the words from her book bag.</label><textarea id="redList"></textarea>
    <label for="greenList">Green words (comma separated). Mark sounds with dashes if you like, e.g. f-i-sh.</label><textarea id="greenList"></textarea>
@@ -218,7 +217,8 @@ select{font:16px Fredoka,sans-serif;min-height:44px;padding:6px 10px;border-radi
 <script>
 {
 const RED0=["I","the","to","no","go","my","he","she","we","me","be","you","your","said","of","put","was","all","they","are","her","call","small","tall","there","what","saw","want"];
-const GREEN0=["cat","dog","sun","mum","dad","pig","bed","hot","map","sit","jam","bus","zip","red","fish","shop","chip","thin","ring","sing","pink","duck","frog","stop"];
+const GREEN_OLD=["cat","dog","sun","mum","dad","pig","bed","hot","map","sit","jam","bus","zip","red","fish","shop","chip","thin","ring","sing","pink","duck","frog","stop"];
+const GREEN0=GREEN_OLD.concat(["crab","swim","jump","milk","sand","tent","lunch","chest","stamp","crunch"]);
 const SF=["igh","air","ure","ear","sh","ch","th","ng","nk","qu","ck","ll","ss","ff","zz","ay","ee","ow","oo","ar","or","ir","ou","oy"];
 const ALIKE={i:["eye","aye","hi","ai"],the:["thee","da","duh","de","thuh","tha"],to:["two","too","2","tu"],no:["know","noh"],go:["goh"],my:["mi","mai","mine"],
 he:["hee","hey"],she:["shee"],we:["wee","oui"],me:["mee","mi"],be:["bee","b"],you:["u","ewe","yew","yu"],your:["you're","youre","yore","yours"],said:["sed","set"],
@@ -247,8 +247,8 @@ const COLS=["#e2363b","#ff8a1f","#f2b400","#2e9e4f","#2f7fd6","#8a4fd6","#ff5c9a
 const DICE={1:[[50,50]],2:[[25,25],[75,75]],3:[[25,25],[50,50],[75,75]],4:[[25,25],[75,25],[25,75],[75,75]],5:[[25,25],[75,25],[50,50],[25,75],[75,75]],6:[[27,20],[73,20],[27,50],[73,50],[27,80],[73,80]]};
 
 let st={};try{st=JSON.parse(localStorage.getItem("frogpond")||localStorage.getItem("wordpond")||"{}")}catch(e){}
-const S={red:st.red||RED0.slice(),green:st.green||GREEN0.slice(),stars:st.stars||0,got:st.got||{},gs:st.gs||{},maxN:st.maxN||5,flash:st.flash??2000,countMax:st.countMax||10,bond:st.bond||"10",talk:st.talk??true,decks:{},last:{}};
-const save=()=>{try{localStorage.setItem("frogpond",JSON.stringify({red:S.red,green:S.green,stars:S.stars,got:S.got,gs:S.gs,maxN:S.maxN,flash:S.flash,countMax:S.countMax,bond:S.bond,talk:S.talk}))}catch(e){}};
+const S={red:st.red||RED0.slice(),green:(!st.green||st.green.join()===GREEN_OLD.join())?GREEN0.slice():st.green,stars:st.stars||0,got:st.got||{},gs:st.gs||{},flash:st.flash??2000,talk:st.talk??true,stage:st.stage||"auto",adapt:st.adapt??true,off:st.off||{},hist:st.hist||{},decks:{},last:{}};
+const save=()=>{try{localStorage.setItem("frogpond",JSON.stringify({red:S.red,green:S.green,stars:S.stars,got:S.got,gs:S.gs,flash:S.flash,talk:S.talk,stage:S.stage,adapt:S.adapt,off:S.off,hist:S.hist}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const R=n=>Math.random()*n|0, pick=a=>a[R(a.length)];
@@ -263,13 +263,39 @@ const things=(n,e,cls)=>Array.from({length:n},(_,i)=>`<button class="it ${cls?cl
 const wordHTML=w=>split(w).map(p=>`<span class="snd${p.length>1?" sf":""}">${esc(p)}</span>`).join("");
 const hopSvg='<svg class="hop" id="hop" aria-hidden="true"><use href="#frog"/></svg>';
 
+/* stage: Reception 2026-27, autumn / spring / summer, from today's date unless a grown-up picks one */
+const TERMS=["Autumn term","Spring term","Summer term"];
+const today=new Date(),TY=today.getFullYear(),TM=today.getMonth(),TD=today.getDate();
+const autoBase=()=>TY<2027?0:(TY===2027&&(TM<3||TM===3&&TD<12))?1:2;
+const base=()=>S.stage==="auto"?autoBase():+S.stage;
+const early=()=>S.stage==="auto"&&TY===2026&&TM<=9&&TM>=8;
+const lvl=id=>Math.max(0,Math.min(2,base()+(S.adapt?(S.off[id]||0):0)));
+const byLvl=(id,arr)=>arr[lvl(id)];
+const RED_A=["I","the","to","no","go","my","he","she","we","me","be","you","said"],RED_B=RED_A.concat(["your","of","put","was","all","they","are","her"]);
+const RED_L=[RED_A,RED_B,RED0];
+const isDefault=(a,b)=>a.join()===b.join();
+const redList=()=>isDefault(S.red,RED0)?byLvl("red",RED_L):S.red;
+const GREEN_L=[GREEN0.filter(w=>split(w).length<=3),GREEN0.filter(w=>split(w).length<=4),GREEN0];
+const greenList=()=>isDefault(S.green,GREEN0)?byLvl("green",GREEN_L):S.green;
+const PICS_L=[PICS.filter(p=>split(p[0]).length<=3&&p[0].length<=4),PICS,PICS];
+const SENT_L=[SENT.filter(x=>x[0].split(" ").length<=4),SENT.filter(x=>x[0].split(" ").length<=5),SENT];
+const S2_L=[S2IDS.slice(0,8),S2IDS.slice(0,8),S2IDS];
+const DGW_L=[DGW.slice(0,15),DGW,DGW];
+const SHAPE_L=[["circle","square","triangle","rectangle"],["circle","square","triangle","rectangle","oval","star","heart"],Object.keys(SHAPES)];
+const PAT_L=[["AB"],["AB","AB","AAB","ABB"],["AB","AAB","ABB","ABC"]];
+const subMax=()=>lvl("sub")===0?(early()?3:5):lvl("sub")===1?5:6;
+function track(first){if(!S.adapt||!gid)return "";const h=(S.hist[gid]=(S.hist[gid]||[]).concat(first?1:0).slice(-6)),o=S.off[gid]||0;
+ if(h.length>=6&&h.every(Boolean)&&base()+o<2&&o<1){S.off[gid]=o+1;S.hist[gid]=[];return "up"}
+ if(h.length>=5&&h.slice(-5).filter(x=>!x).length>=3&&o>-1&&base()+o>0){S.off[gid]=o-1;S.hist[gid]=[];return "down"}
+ return ""}
+
 /* subitising pictures */
 function layout(n){const kinds=[];if(n<=6)kinds.push("dice","dice");if(n>=7)kinds.push("pair","pair");kinds.push("frame","scatter");if(n<=5)kinds.push("line");
  const k=pick(kinds),pts=[],box=[];
  if(k==="dice"){box.push([90,20,140,140]);DICE[n].forEach(([x,y])=>pts.push([90+x*1.4,20+y*1.4]))}
  else if(k==="pair"){box.push([15,20,140,140],[165,20,140,140]);DICE[5].forEach(([x,y])=>pts.push([15+x*1.4,20+y*1.4]));DICE[n-5].forEach(([x,y])=>pts.push([165+x*1.4,20+y*1.4]))}
  else if(k==="line"){const sp=56,x0=160-(n-1)*sp/2;for(let i=0;i<n;i++)pts.push([x0+i*sp,90])}
- else if(k==="frame"){const rows=S.maxN>5?2:1,y0=rows===2?38:64;for(let r=0;r<rows;r++)for(let c=0;c<5;c++)box.push([30+c*52,y0+r*52,52,52,1]);for(let i=0;i<n;i++)pts.push([56+(i%5)*52,y0+26+(i/5|0)*52])}
+ else if(k==="frame"){const rows=subMax()>5?2:1,y0=rows===2?38:64;for(let r=0;r<rows;r++)for(let c=0;c<5;c++)box.push([30+c*52,y0+r*52,52,52,1]);for(let i=0;i<n;i++)pts.push([56+(i%5)*52,y0+26+(i/5|0)*52])}
  else{let t=0;while(pts.length<n&&t++<3000){const p=[40+Math.random()*240,30+Math.random()*120];if(pts.every(q=>Math.hypot(p[0]-q[0],p[1]-q[1])>50))pts.push(p)}}
  return {box,pts}}
 function countSvg(n){const {box,pts}=layout(n),frog=Math.random()<.5,col=pick(COLS);
@@ -289,13 +315,13 @@ const G={
   const ds=shuffle(SOUNDS1.filter(d=>d!==t&&(ends?!d[1].endsWith(T):!same(d[4]||d[0])&&!d[1].startsWith(T)))).slice(0,2);
   const p=ends?"Which one ends with this sound?":"Which picture starts with this sound?";
   return {prompt:p,talk:p,word:T,wcls:"sound",choices:shuffle([t,...ds]).map(d=>({v:d[1],html:d[2],aria:d[1]})),ctype:"pic",answer:t[1],say:t[1],key:"sound:"+T}}},
- red:{n:"Red words",g:"read",c:"#e2363b",tp:'said',make(){const w=deal("red",S.red),l=plain(w).toLowerCase();
+ red:{n:"Red words",g:"read",c:"#e2363b",tp:'said',make(){const w=deal("red",redList()),l=plain(w).toLowerCase();
   return {prompt:"Red word! Can you read it?",talk:"Red word! Can you read it?",word:plain(w),wcls:"redw",mic:1,hear:plain(w),accept:[l,...(ALIKE[l]||[])],say:plain(w),key:"red:"+l}}},
- green:{n:"Green words",g:"read",c:"#2e9e4f",tp:'c·a·t',make(){const w=deal("green",S.green),l=plain(w).toLowerCase();
+ green:{n:"Green words",g:"read",c:"#2e9e4f",tp:'c·a·t',make(){const w=deal("green",greenList()),l=plain(w).toLowerCase();
   return {prompt:"Fred Talk it, then say the word!",talk:"Tap Fred Talk to sound it out. Then say the word!",word:w,fred:1,mic:1,hear:plain(w),accept:[l,...(ALIKE[l]||[])],say:plain(w),key:"green:"+l}}},
- match:{n:"Read and match",g:"read",c:"#8a4fd6",tp:'<span class="tp e">🐱</span>',make(){const t=deal("match",PICS),ds=shuffle(PICS.filter(p=>p!==t)).slice(0,2);
+ match:{n:"Read and match",g:"read",c:"#8a4fd6",tp:'<span class="tp e">🐱</span>',make(){const L=byLvl("match",PICS_L),t=deal("match",L),ds=shuffle(L.filter(p=>p!==t)).slice(0,2);
   return {prompt:"Read the word. Tap its picture!",talk:"Read the word, then tap the picture.",word:t[0],fred:1,choices:shuffle([t,...ds]).map(p=>({v:p[0],html:p[1],aria:p[0]})),ctype:"pic",answer:t[0],say:t[0],key:"match:"+t[0]}}},
- sent:{n:"Sentences",g:"read",c:"#ff5c9a",tp:'<span style="font-size:32px">a cat</span>',make(){const s=deal("sent",SENT);
+ sent:{n:"Sentences",g:"read",c:"#ff5c9a",tp:'<span style="font-size:32px">a cat</span>',make(){const s=deal("sent",byLvl("sent",SENT_L));
   return {prompt:"Read the sentence out loud!",talk:"Read the sentence out loud.",sent:s[0].split(" "),board:`<div class="pic">${s[1]}</div>`,mic:1,hear:s[0],say:"",key:"sent:"+s[0]}}},
  sf:{n:"Special friends",g:"dig",c:"#2e9e4f",tp:'sh ch',make(){
   const D=deal("sf",DGS),t=pick(DG.filter(d=>d[0]===D)),ds=shuffle(DG.filter(d=>!d[1].includes(D))).slice(0,2);
@@ -304,38 +330,38 @@ const G={
   const e=deal("which",DG),others=shuffle(DGS.filter(x=>x!==e[0]&&!e[1].includes(x))).slice(0,2);
   return {prompt:"Which special friend can you hear?",talk:`${e[1]}. Which special friend can you hear in ${e[1]}?`,board:`<div class="pic">${e[2]}</div>`,hear:e[1],choices:shuffle([e[0],...others]).map(x=>({v:x,html:x})),answer:e[0],say:e[1],key:"dgw:"+e[0],
    onWin(){$("board").insertAdjacentHTML("beforeend",`<div class="word" style="padding-top:0;font-size:clamp(56px,13vw,96px)">${wordHTML(e[1])}</div>`)}}}},
- set2:{n:"Set 2 sounds",g:"dig",c:"#8a4fd6",tp:'ay ee',make(){
-  const id=deal("set2",S2IDS),t=pick(SET2.filter(x=>x[0]===id)),ds=shuffle(SET2.filter(x=>!x[2].includes(t[1]))).slice(0,2);
+ set2:{n:"Set 2 sounds",g:"dig",c:"#8a4fd6",min:1,tp:'ay ee',make(){
+  const ids=byLvl("set2",S2_L),id=deal("set2",ids),t=pick(SET2.filter(x=>x[0]===id)),ds=shuffle(SET2.filter(x=>!x[2].includes(t[1])&&ids.includes(x[0]))).slice(0,2);
   return {prompt:"Which picture has this sound?",talk:"Which picture has this sound?",word:t[1],wcls:"sound",choices:shuffle([t,...ds]).map(d=>({v:d[2],html:d[3],aria:d[2]})),ctype:"pic",answer:t[2],say:t[2],key:"set2:"+id}}},
- dwords:{n:"Digraph words",g:"dig",c:"#ff8a1f",tp:'sh·o·p',make(){const w=deal("dwords",DGW);
+ dwords:{n:"Digraph words",g:"dig",c:"#ff8a1f",tp:'sh·o·p',make(){const w=deal("dwords",byLvl("dwords",DGW_L));
   return {prompt:"Fred Talk it, then say the word!",talk:"Spot the special friends! Tap Fred Talk, then say the word.",word:w,fred:1,mic:1,hear:w,accept:[w,...(ALIKE[w]||[])],say:w,key:"dw:"+w}}},
  sub:{n:"How many?",g:"math",c:"#2f7fd6",tp:'<svg viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="12" fill="#fff"/><g fill="#2f7fd6"><circle cx="17" cy="17" r="7"/><circle cx="43" cy="17" r="7"/><circle cx="30" cy="30" r="7"/><circle cx="17" cy="43" r="7"/><circle cx="43" cy="43" r="7"/></g></svg>',make(){
-  const n=fresh("sub",()=>1+R(S.maxN));
-  return {prompt:"Quick look! How many?",talk:"Quick look! How many?",board:countSvg(n),peek:1,mic:1,num:1,accept:numAcc(n),choices:Array.from({length:S.maxN},(_,i)=>({v:i+1,html:i+1})),ctype:"numpad",answer:n,say:String(n),key:"sub:"+n}}},
+  const mx=subMax(),n=fresh("sub",()=>1+R(mx));
+  return {prompt:"Quick look! How many?",talk:"Quick look! How many?",board:countSvg(n),peek:1,mic:1,num:1,accept:numAcc(n),choices:Array.from({length:mx},(_,i)=>({v:i+1,html:i+1})),ctype:"numpad",answer:n,say:String(n),key:"sub:"+n}}},
  count:{n:"Counting",g:"math",c:"#00a0a8",tp:'1 2 3',make(){
-  const n=fresh("count",()=>3+R(S.countMax-2)),[e,name]=pick(THINGS);
+  const cm=[5,10,20][lvl("count")],n=fresh("count",()=>(cm>5?4:2)+R(cm-(cm>5?3:1))),[e,name]=pick(THINGS);
   return {prompt:`Count the ${name}. Tap each one!`,talk:`Count the ${name}. Tap each one as you count. How many?`,board:`<div class="grid5">${things(n,e)}</div>`,mic:1,num:1,accept:numAcc(n),choices:numCh(n,1,20),answer:n,say:String(n),key:"count:"+n}}},
- bonds:{n:"Make 5 and 10",g:"math",c:"#f2b400",dk:1,tp:'<svg viewBox="0 0 100 44"><rect x="1" y="1" width="98" height="42" rx="4" fill="#fff" stroke="#1d2a3a" stroke-width="2"/><g fill="#e2363b"><circle cx="11" cy="11" r="7"/><circle cx="31" cy="11" r="7"/><circle cx="51" cy="11" r="7"/><circle cx="71" cy="11" r="7"/><circle cx="91" cy="11" r="7"/><circle cx="11" cy="33" r="7"/><circle cx="31" cy="33" r="7"/></g></svg>',make(){
-  const [T,k]=fresh("bonds",()=>{const T=S.bond==="both"?pick([5,10]):+S.bond;return [T,1+R(T-1)]}),m=T-k;
+ bonds:{n:"Make 5 and 10",g:"math",c:"#f2b400",dk:1,min:1,tp:'<svg viewBox="0 0 100 44"><rect x="1" y="1" width="98" height="42" rx="4" fill="#fff" stroke="#1d2a3a" stroke-width="2"/><g fill="#e2363b"><circle cx="11" cy="11" r="7"/><circle cx="31" cy="11" r="7"/><circle cx="51" cy="11" r="7"/><circle cx="71" cy="11" r="7"/><circle cx="91" cy="11" r="7"/><circle cx="11" cy="33" r="7"/><circle cx="31" cy="33" r="7"/></g></svg>',make(){
+  const [T,k]=fresh("bonds",()=>{const T=lvl("bonds")<2?5:pick([5,10,10]);return [T,1+R(T-1)]}),m=T-k;
   const cells=Array.from({length:T},(_,i)=>`<b class="${i<k?"f":"e"}"></b>`).join("");
   return {prompt:`How many more to make ${T}?`,talk:`There are ${k}. How many more to make ${T}?`,board:`<div class="frame" id="frame">${cells}</div>`,mic:1,num:1,accept:numAcc(m),choices:numCh(m,0,T),answer:m,say:`${k} and ${m} make ${T}!`,key:`bond:${k}+${m}`,
    onWin(){document.querySelectorAll("#frame b.e").forEach(b=>{b.className="a"})}}}},
  onemore:{n:"One more, one less",g:"math",c:"#6c5ce7",tp:'+1 −1',make(){
-  const top=Math.min(S.countMax,10),[n,up]=fresh("onemore",()=>[2+R(top-2),Math.random()<.5]),[e,name]=pick(THINGS),a=up?n+1:n-1;
+  const top=[5,10,19][lvl("onemore")],[n,up]=fresh("onemore",()=>[2+R(top-2),Math.random()<.5]),[e,name]=pick(THINGS),a=up?n+1:n-1;
   const board=up?things(n,e)+`<button class="it new" aria-label="one more">${e}</button>`:things(n,e,i=>i===n-1?"gone":"");
   return {prompt:up?`${n} ${name}. One more comes! How many now?`:`${n} ${name}. One goes away! How many now?`,talk:up?`There are ${n} ${name}. One more comes along. How many now?`:`There are ${n} ${name}. One goes away. How many now?`,
    board:`<div class="grid5">${board}</div>`,mic:1,num:1,accept:numAcc(a),choices:numCh(a,0,20),answer:a,say:up?`One more than ${n} is ${a}!`:`One less than ${n} is ${a}!`,key:(up?"more:":"less:")+n}}},
  compare:{n:"More or fewer",g:"math",c:"#00a0c6",tp:'<span style="font-size:30px">🐸🐸🐸 🐸</span>',make(){
-  let a=1+R(8),b;do b=1+R(8);while(b===a);const more=Math.random()<.6,e=pick(THINGS)[0];
+  const cmx=[5,8,10][lvl("compare")];let a=1+R(cmx),b;do b=1+R(cmx);while(b===a);const more=Math.random()<.6,e=pick(THINGS)[0];
   const pad=(n,v)=>`<button class="pad" data-v="${v}" aria-label="pad with ${n}">${e.repeat(n)}</button>`;
   return {prompt:`Which lily pad has ${more?"more":"fewer"}?`,talk:`Which lily pad has ${more?"more":"fewer"}? Tap it!`,board:`<div class="pads">${pad(a,"L")}${pad(b,"R")}</div>`,answer:(more?a>b:a<b)?"L":"R",say:more?"That one has more!":"That one has fewer!",key:more?"more":"fewer"}}},
- doubles:{n:"Doubles",g:"math",c:"#c2185b",tp:'<span class="tp e">🐞</span>',make(){const n=fresh("doubles",()=>1+R(5));
+ doubles:{n:"Doubles",g:"math",c:"#c2185b",min:2,tp:'<span class="tp e">🐞</span>',make(){const n=fresh("doubles",()=>1+R(5));
   return {prompt:`Double ${n}! How many spots altogether?`,talk:`This ladybird has ${n} spots on each wing. Double ${n}! How many spots altogether?`,board:ladybird(n),mic:1,num:1,accept:numAcc(2*n),choices:numCh(2*n,1,12),answer:2*n,say:`Double ${n} is ${2*n}!`,key:"double:"+n}}},
  shapes:{n:"Shapes",g:"math",c:"#ff8a1f",tp:'<svg viewBox="0 0 110 50"><polygon points="22,4 42,44 2,44" fill="#fff"/><circle cx="62" cy="25" r="19" fill="#ffe08a"/><rect x="88" y="6" width="20" height="38" fill="#fff"/></svg>',make(){
-  const k=fresh("shapes",()=>pick(Object.keys(SHAPES))),others=shuffle(Object.keys(SHAPES).filter(x=>x!==k)).slice(0,2),cols=shuffle(COLS);
+  const SL=byLvl("shapes",SHAPE_L),k=fresh("shapes",()=>pick(SL)),others=shuffle(SL.filter(x=>x!==k)).slice(0,2),cols=shuffle(COLS);
   return {prompt:`Tap the ${k}!`,talk:`Can you find the ${k}? Tap it!`,choices:shuffle([k,...others]).map((s,i)=>({v:s,html:shapeSvg(s,cols[i]),aria:s})),ctype:"shape",answer:k,say:`A ${k}!`,key:"shape:"+k}}},
  pattern:{n:"Patterns",g:"math",c:"#2e9e4f",tp:'<span style="font-size:30px">🍎🍌🍎🍌</span>',make(){
-  const ut=pick(["AB","AB","AAB","ABB","ABC"]),f=shuffle(FRUIT),unit=[...ut].map(c=>f[c.charCodeAt(0)-65]),len=unit.length*2+R(unit.length),seq=Array.from({length:len},(_,i)=>unit[i%unit.length]),a=unit[len%unit.length];
+  const ut=pick(byLvl("pattern",PAT_L)),f=shuffle(FRUIT),unit=[...ut].map(c=>f[c.charCodeAt(0)-65]),len=unit.length*2+R(unit.length),seq=Array.from({length:len},(_,i)=>unit[i%unit.length]),a=unit[len%unit.length];
   const opts=shuffle([...new Set([...unit,...f])].filter(x=>x!==a)).slice(0,2);
   return {prompt:"What comes next?",talk:"Look at the pattern. What comes next?",board:`<div class="seq">${seq.map(x=>`<b>${x}</b>`).join("")}<b class="qm" id="qm">?</b></div>`,choices:shuffle([a,...opts]).map(x=>({v:x,html:x})),ctype:"pic",answer:a,say:"",key:"pattern:"+ut,
    onWin(){$("qm").textContent=a;$("qm").className=""}}}}
@@ -357,7 +383,7 @@ const show=id=>{["splash","home","play"].forEach(x=>$(x).hidden=x!==id);scrollTo
 function splash(){quiet();gid=null;setStars();show("splash")}
 function home(){quiet();gid=null;drawHome();show("home")}
 function drawHome(){const tile=([id,g])=>`<button class="tile${g.dk?" dk":""}" style="--c:${g.c}" data-g="${id}">${S.gs[id]?`<i>★ ${S.gs[id]}</i>`:""}<div class="tp">${g.tp}</div><span>${g.n}</span></button>`;
- $("grpTitle").textContent=GT[grp];$("tiles").innerHTML=Object.entries(G).filter(([,g])=>g.g===grp).map(tile).join("");setStars()}
+ $("grpTitle").textContent=GT[grp];$("tiles").innerHTML=Object.entries(G).filter(([,g])=>g.g===grp&&(g.min||0)<=base()).map(tile).join("");setStars()}
 function start(id){gid=id;const g=G[id];show("play");$("gTitle").textContent=g.n;$("stage").style.setProperty("--c",g.c);newQ()}
 function newQ(){stopListen();clearTimeout(timer);clearTimeout(peekT);fredT.forEach(clearTimeout);done=false;q=G[gid].make();draw();if(S.talk)speak(q.talk)}
 function draw(){
@@ -389,11 +415,11 @@ function correct(btn){
  if($("count"))$("count").classList.remove("hide");
  document.querySelectorAll("#word .snd").forEach(x=>x.classList.add("on"));document.querySelectorAll("#word .sw").forEach(x=>x.classList.add("ok"));
  S.stars++;S.gs[gid]=(S.gs[gid]||0)+1;if(q.key)S.got[q.key]=(S.got[q.key]||0)+1;save();setStars();
- const y=pick(YAY);say("ok","⭐ "+y);$("heard").textContent="";q.onWin&&q.onWin();
+ const y=pick(YAY),lv=q.missed?"":track(true);save();say("ok","⭐ "+y+(lv==="up"?" Level up!":""));$("heard").textContent="";q.onWin&&q.onWin();
  $("stage").classList.remove("win");void $("stage").offsetWidth;$("stage").classList.add("win");
- ding();burst(14);speak(y+" "+(q.say||""));
+ ding();burst(14);speak(y+" "+(q.say||"")+(lv==="up"?" Level up! Let's try some trickier ones.":""));
  timer=S.stars%10===0?setTimeout(party,1300):setTimeout(newQ,2800)}
-function wrong(btn){if(done)return;boop();if(btn){btn.classList.add("wrong");btn.disabled=true}
+function wrong(btn,mic){if(done)return;if(q&&!q.missed&&!mic){q.missed=1;if(track(false))save()}boop();if(btn){btn.classList.add("wrong");btn.disabled=true}
  say("no",pick(["Nearly! Try again.","Ooh, try again!","Have another go!"]));speak("Try again!");
  $("stage").classList.remove("nope");void $("stage").offsetWidth;$("stage").classList.add("nope")}
 function burst(n){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const b=$("burst");
@@ -439,11 +465,13 @@ function listen(){
 function noMic(){say("","Say it out loud! A grown-up can tap ✓ or ↺.");if(!q.choices)$("grown").hidden=false}
 function micOff(){listening=false;clearTimeout(ltimer);clearTimeout(finalT);$("mic").classList.remove("live");$("micLbl").textContent="Say it!"}
 function stopListen(){if(!listening)return;micOff();try{if(engine==="dict")dict.stop().catch(()=>{});else if(rec)rec.abort()}catch(e){}}
-function finish(){if(!listening)return;stopListen();if(done)return;wrong(null);$("heard").textContent=heard?`I heard “${heard.trim().slice(0,50)}”`:"I didn't hear you. Say it nice and loud!"}
+function finish(){if(!listening)return;stopListen();if(done)return;wrong(null,1);$("heard").textContent=heard?`I heard “${heard.trim().slice(0,50)}”`:"I didn't hear you. Say it nice and loud!"}
 function voiceWin(){if(!listening)return;stopListen();correct(null)}
 
 /* grown-ups */
-const fill=()=>{$("redList").value=S.red.join(", ");$("greenList").value=S.green.join(", ");$("maxN").value=S.maxN;$("flash").value=S.flash;$("countMax").value=S.countMax;$("bond").value=S.bond;$("talk").checked=S.talk;
+const fill=()=>{$("redList").value=S.red.join(", ");$("greenList").value=S.green.join(", ");$("stageSel").value=S.stage;$("flash").value=S.flash;$("adapt").checked=S.adapt;$("talk").checked=S.talk;
+ const adj=Object.entries(G).filter(([id])=>S.off[id]).map(([id,g])=>`${g.n} ${S.off[id]>0?"stepped up":"eased back"}`);
+ $("stageInfo").innerHTML=`<p>Reception, <b>${TERMS[base()]}</b>${S.stage==="auto"?" (set automatically from today's date for a child who started Reception in September 2026)":" (chosen by you)"}. Games and numbers follow the typical Reception order: Set 1 sounds and short words first, Set 2 sounds and number bonds to 5 from spring, doubles and bonds to 10 in summer.${TY>2027||TY===2027&&TM>=8?" She has now moved on from Reception, so the games stay at summer level.":""}</p><p>${S.adapt?(adj.length?"Adjusted to how she's doing: "+esc(adj.join(", "))+".":"No games adjusted yet. A game steps up after 6 first-time right answers in a row, and eases back if she's finding it hard."):"Adjusting is off."}</p>`;
  const li=(label,n)=>`<li class="${n?"y":""}">${esc(label)}${n?`<small>★${n}</small>`:""}</li>`;
  const words=(pre,list)=>`<ul class="prog">${list.map(w=>li(plain(w),S.got[pre+plain(w).toLowerCase()]||0)).join("")}</ul>`;
  $("progress").innerHTML=`<p>Stars by game: ${Object.entries(G).map(([id,g])=>`${g.n} ${S.gs[id]||0}`).join(" · ")}</p><p><b>Red words</b> (green means read correctly)</p>${words("red:",S.red)}<p><b>Green words</b></p>${words("green:",S.green)}<p><b>Speed Sounds (Set 1)</b></p><ul class="prog">${SOUNDS1.map(s=>li(s[0],S.got["sound:"+s[0]]||0)).join("")}</ul><p><b>Special friends</b></p><ul class="prog">${DGS.map(d=>li(d,(S.got["dg:"+d]||0)+(S.got["dgw:"+d]||0))).join("")}</ul><p><b>Set 2 sounds</b></p><ul class="prog">${S2IDS.map(d=>li(d==="oo2"?"oo (book)":d==="oo"?"oo (moon)":d,S.got["set2:"+d]||0)).join("")}</ul>`};
@@ -456,9 +484,9 @@ ab.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefa
 ab.addEventListener("contextmenu",e=>e.preventDefault());
 $("close").onclick=()=>{$("panel").hidden=true};
 $("save").onclick=()=>{const r=parse($("redList").value),g=parse($("greenList").value);if(r.length)S.red=r;if(g.length)S.green=g;
- S.maxN=+$("maxN").value;S.flash=+$("flash").value;S.countMax=+$("countMax").value;S.bond=$("bond").value;S.talk=$("talk").checked;S.decks={};save();fill();$("save").textContent="Saved ✓";setTimeout(()=>$("save").textContent="Save",1500)};
+ S.stage=$("stageSel").value;S.flash=+$("flash").value;S.adapt=$("adapt").checked;S.talk=$("talk").checked;S.decks={};save();fill();$("save").textContent="Saved ✓";setTimeout(()=>$("save").textContent="Save",1500)};
 $("defaults").onclick=()=>{S.red=RED0.slice();S.green=GREEN0.slice();S.decks={};save();fill()};
-$("reset").onclick=()=>{S.stars=0;S.got={};S.gs={};save();fill();setStars()};
+$("reset").onclick=()=>{S.stars=0;S.got={};S.gs={};S.off={};S.hist={};save();fill();setStars()};
 
 /* events */
 $("tiles").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t){beep([[660,0,.1]]);start(t.dataset.g)}});
