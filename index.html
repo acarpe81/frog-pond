@@ -473,7 +473,7 @@ const G={
 /* sounds out */
 let voice=null;const pv=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang)&&/female|libby|sonia|serena|kate|martha|hazel/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
 try{pv();speechSynthesis.onvoiceschanged=pv}catch(e){}
-const speak=(t,rate=.9)=>{if(!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=rate;u.pitch=1.15;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
+let lastU=null;const speak=(t,rate=.9)=>{if(!t)return;try{const ss=speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=rate;u.pitch=1.15;if(voice)u.voice=voice;lastU=u;ss.speak(u);if(ss.paused)ss.resume()}catch(e){}};
 let ac;const beep=(ns,type="sine")=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;ns.forEach(([f,s,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
  g.gain.setValueAtTime(.0001,t+s);g.gain.exponentialRampToValueAtTime(.22,t+s+.02);g.gain.exponentialRampToValueAtTime(.0001,t+s+d);o.connect(g).connect(ac.destination);o.start(t+s);o.stop(t+s+d+.05)})}catch(e){}};
 const ding=()=>beep([[784,0,.18],[1047,.12,.35]]),boop=()=>beep([[260,0,.18],[200,.12,.25]],"triangle");
@@ -489,7 +489,7 @@ function drawHome(){const tile=([id,g])=>`<button class="tile${g.dk?" dk":""}" s
  $("grpTitle").textContent=GT[grp];const SECS=grp==="read"?[["Sounds",["sounds","sf","set2","which"]],["Words",["green","dwords","match","red","spell","sent"]],["Writing",["write"]]]:[["",Object.keys(G).filter(id=>G[id].g===grp)]];
  $("tiles").innerHTML=SECS.map(([h,ids])=>(h?`<h2>${h}</h2>`:"")+`<div class="tiles">${ids.filter(id=>(G[id].min||0)<=base()).map(id=>tile([id,G[id]])).join("")}</div>`).join("");setStars()}
 function start(id){gid=id;const g=G[id];show("play");$("gTitle").textContent=g.n;$("stage").style.setProperty("--c",g.c);newQ()}
-function newQ(){stopListen();clearTimeout(timer);clearTimeout(peekT);fredT.forEach(clearTimeout);done=false;q=G[gid].make();draw();if(S.talk&&!q.trace)speak(q.talk)}
+function newQ(){stopListen();clearTimeout(timer);clearTimeout(peekT);fredT.forEach(clearTimeout);done=false;q=G[gid].make();draw();if(q.trace)speak(q.hear,.85);else if(S.talk)speak(q.talk)}
 function draw(){
  $("prompt").textContent=q.prompt;const w=$("word");
  if(q.sent){w.hidden=false;w.className="word sent";q.hit=new Set();w.innerHTML=q.sent.map(x=>`<span class="sw">${esc(x)}</span>`).join(" ")}
@@ -564,16 +564,16 @@ function setupTrace(){
   $("tcue").innerHTML=ar+`<circle class="tstart" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/>`};
  const hideZap=()=>{$("tzap").setAttribute("d","");$("tspark").setAttribute("cx",-50)};
  const total=ST.reduce((a,s)=>a+s.d.length,0);
- const zap=(from,talk)=>{cancelAnimationFrame(traceRAF);if(!live())return;let i=from,t0=null;beep([[880,0,.05],[1320,.05,.07]],"triangle");
-  const rhyme=myQ.hear||"",per=talk&&rhyme?Math.min(26,Math.max(7,(rhyme.split(" ").length*420-350*ST.length)/total)):7;if(talk&&rhyme)speak(rhyme,.85);
+ const zap=(from,talk)=>{cancelAnimationFrame(traceRAF);if(!live())return;let i=from,t0=null;
+  const rhyme=myQ.hear||"",per=talk&&rhyme?Math.min(26,Math.max(7,(rhyme.split(" ").length*420-350*ST.length)/total)):7;
   const run=ts=>{if(!live()||drawing){if($("tsvg")===svg)hideZap();return}const s=ST[i];if(!s){hideZap();return}
    if(t0===null)t0=ts;if(ts<t0){hideZap();traceRAF=requestAnimationFrame(run);return}
    const dur=s.d.length>1?Math.max(500,s.d.length*per):300,f=Math.min(1,(ts-t0)/dur),n=Math.round(f*(s.d.length-1));
    $("tzap").setAttribute("d",ptsD(s.d.slice(Math.max(0,n-22),n+1).concat(n===0?[s.d[0]]:[])));const p=s.d[n];$("tspark").setAttribute("cx",p[0]);$("tspark").setAttribute("cy",p[1]);
    if(f>=1){i++;t0=ts+350}traceRAF=requestAnimationFrame(run)};
   traceRAF=requestAnimationFrame(run)};
- const oops=(m,miss)=>{drawing=false;ink=[];idx=0;inkD();boop();if(miss&&!q.missed){q.missed=1;if(track(false))save()}say("no",m);speak(m);
-  $("stage").classList.remove("nope");void $("stage").offsetWidth;$("stage").classList.add("nope");setTimeout(()=>live()&&!drawing&&zap(k,true),1700)};
+ const oops=(m,miss)=>{drawing=false;ink=[];idx=0;inkD();boop();if(miss&&!q.missed){q.missed=1;if(track(false))save()}say("no",m);speak(m+" "+(myQ.hear||""),.85);
+  $("stage").classList.remove("nope");void $("stage").offsetWidth;$("stage").classList.add("nope");setTimeout(()=>live()&&!drawing&&zap(k,true),1300)};
  const finish=()=>{drawing=false;const s=ST[k];$("tdone").insertAdjacentHTML("beforeend",s.d.length>1?`<path class="tdn" d="${ptsD(s.d)}"/>`:`<circle class="tdnd" cx="${s.d[0][0]}" cy="${s.d[0][1]}" r="5.5"/>`);
   ink=[];inkD();k++;idx=0;if(k>=ST.length){$("tcue").innerHTML="";correct(null);return}
   beep([[660,0,.08],[880,.08,.12]]);say("","Now the next bit!");cue();setTimeout(()=>live()&&!drawing&&zap(k),400)};
@@ -588,9 +588,9 @@ function setupTrace(){
    ink.push(c)}
   last=p;inkD();if(idx>=s.w.length-1)finish()};
  svg.onpointerup=svg.onpointercancel=()=>{if(!drawing)return;drawing=false;if(idx>=ST[k].w.length-4)finish();else oops("Keep going all the way to the end!",true)};
- q.clear=()=>{if(done)return;k=0;idx=0;ink=[];drawing=false;$("tdone").innerHTML="";inkD();cue();zap(0,true)};
- q.zap=()=>{if(!done&&!drawing)zap(k,true)};
- cue();setTimeout(()=>live()&&!drawing&&zap(0,true),500)}
+ q.clear=()=>{if(done)return;speak(myQ.hear,.85);k=0;idx=0;ink=[];drawing=false;$("tdone").innerHTML="";inkD();cue();zap(0,true)};
+ q.zap=()=>{if(!done&&!drawing){speak(myQ.hear,.85);zap(k,true)}};
+ cue();setTimeout(()=>live()&&!drawing&&zap(0,true),250)}
 
 function hopTo(i){const hop=$("hop");if(!hop)return;const sn=[...document.querySelectorAll("#word .snd")],t=i<0?sn[0]:sn[i];if(!t)return;
  hop.style.transform=`translate(${Math.max(-20,t.offsetLeft+t.offsetWidth/2-hop.offsetWidth/2)}px,${i<0?0:-6}px)`}
