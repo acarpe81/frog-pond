@@ -161,6 +161,49 @@ select{font:16px Fredoka,sans-serif;min-height:44px;padding:6px 10px;border-radi
 @media(max-width:520px){.big2{grid-template-columns:minmax(0,1fr);gap:16px}.big{min-height:150px;gap:6px}.big b{font-size:56px}}
 @media(max-width:600px){.round{width:70px;height:70px;font-size:12.5px}.round svg{width:28px;height:28px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{min-height:136px}.homeb{width:54px;height:54px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* FIT: every screen sized to the window's height as well as its width, so a game fits without scrolling; when it fits the page is locked still */
+html{overscroll-behavior:none}
+html.fits,html.fits body{overflow:hidden}html.fits body{touch-action:none}
+.wrap{padding-bottom:14px}
+.homeb{width:clamp(48px,7.5dvh,64px);height:clamp(48px,7.5dvh,64px)}.jar{font-size:clamp(19px,3dvh,24px)}.jar svg{width:clamp(28px,4.5dvh,38px);height:clamp(28px,4.5dvh,38px)}
+.hello{margin:clamp(6px,1.8dvh,18px) 0 4px}.hello svg{width:clamp(64px,min(20vw,11dvh),130px)}.hello p{padding:clamp(8px,1.4dvh,14px) 18px;font-size:clamp(18px,min(4vw,3.2dvh),26px)}
+.big2{margin-top:clamp(10px,2dvh,22px)}.big{min-height:clamp(130px,28dvh,320px)}
+.stagechip{margin-top:clamp(10px,2.2dvh,26px)}.adult{margin-top:clamp(8px,1.6dvh,16px)}
+#home .hello{display:none}
+#tiles h2{font-size:clamp(17px,2.6dvh,22px);margin:clamp(6px,1.4dvh,16px) 0 clamp(4px,.8dvh,8px)}
+.tiles{gap:clamp(8px,1.4dvh,14px)}
+.tile{min-height:clamp(84px,13.5dvh,150px);padding:8px 6px;gap:clamp(2px,.8dvh,8px);border-radius:22px}
+.tp{font-size:clamp(28px,4.6dvh,46px);min-height:0}.tp.e{font-size:clamp(30px,5dvh,50px)}.tp svg{height:clamp(32px,5.6dvh,58px)}
+.tile span{font-size:clamp(14px,2.2dvh,19px)}
+.stage{margin-top:clamp(6px,1.2dvh,14px);padding:clamp(8px,1.8dvh,28px) 12px clamp(8px,1.6dvh,20px)}
+.ask p{font-size:clamp(18px,min(4.2vw,3dvh),26px)}.spk{width:clamp(40px,6dvh,52px);height:clamp(40px,6dvh,52px)}
+.word{font-size:clamp(52px,min(18vw,13dvh),156px);padding-top:clamp(30px,6dvh,50px)}.word.redw,.word.sound{padding-top:0}
+.word.sent{font-size:clamp(28px,min(8vw,6dvh),64px);padding-top:0}
+.pic{font-size:clamp(52px,min(16vw,11dvh),110px)}
+.count{max-width:min(520px,52dvh)}
+.grid5{grid-template-columns:repeat(5,clamp(38px,min(13vw,7dvh),64px));gap:clamp(5px,1dvh,8px)}.grid5 .it{font-size:clamp(22px,min(8vw,4.4dvh),40px)}
+.frame{grid-template-columns:repeat(5,clamp(38px,min(13vw,6.5dvh),70px))}
+.trace{width:min(340px,78vw,40dvh)}
+.logo-big{width:min(230px,58vw,20dvh)}
+.pw{width:min(210px,55vw,21dvh)}.bug{width:min(240px,60vw,25dvh)}
+.pad,.pad2{min-height:clamp(100px,17dvh,170px);padding:12px}
+.seq{font-size:clamp(30px,min(9vw,6dvh),56px)}
+.slots b{height:clamp(50px,8dvh,80px);font-size:clamp(38px,min(11vw,6.5dvh),64px)}
+.choices{margin-top:clamp(6px,1.6dvh,18px);gap:clamp(8px,min(2.5vw,1.6dvh),18px)}
+.ch{min-width:clamp(62px,min(20vw,10.5dvh),104px);height:clamp(62px,min(20vw,10.5dvh),104px);font-size:clamp(32px,min(9vw,5.4dvh),52px)}
+.ch.pic{font-size:clamp(40px,min(12vw,6.6dvh),66px)}
+.ch.shape{width:clamp(72px,min(24vw,12dvh),120px);height:clamp(72px,min(24vw,12dvh),120px)}
+.ch.logo{width:clamp(78px,min(27vw,13dvh),132px);height:clamp(78px,min(27vw,13dvh),132px)}
+.ch.wd{min-height:clamp(54px,8.5dvh,96px);height:auto;font-size:clamp(26px,min(8.5vw,5dvh),46px);padding:6px 14px 2px}
+.ch.numpad{min-width:0;width:clamp(50px,7.5dvh,64px);padding:0;height:clamp(50px,7.5dvh,64px);font-size:clamp(28px,4.2dvh,34px)}
+.ctrl{margin-top:clamp(6px,1.6dvh,18px);gap:clamp(8px,min(3.5vw,2dvh),24px)}
+.mic{width:clamp(84px,min(28vw,13.5dvh),140px);height:clamp(84px,min(28vw,13.5dvh),140px)}.mic span{bottom:clamp(6px,1.2dvh,12px);font-size:clamp(13px,1.9dvh,16px)}
+.round{width:clamp(62px,9.5dvh,84px);height:clamp(62px,9.5dvh,84px);font-size:clamp(12px,1.7dvh,14px)}.round svg{width:clamp(24px,4dvh,34px);height:clamp(24px,4dvh,34px)}
+.msg{font-size:clamp(19px,min(4.5vw,3.2dvh),30px);min-height:clamp(28px,4.4dvh,42px);margin-top:clamp(4px,1.2dvh,14px)}
+.heard{min-height:0}.grown{margin-top:clamp(4px,1dvh,10px)}
+@media(min-width:900px){.big{min-height:clamp(130px,36dvh,320px)}.tile{min-height:clamp(84px,18dvh,170px)}.tp{font-size:clamp(28px,6dvh,56px)}.tp svg{height:clamp(32px,7dvh,70px)}.tile span{font-size:clamp(14px,2.6dvh,21px)}}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{min-height:clamp(78px,11.5dvh,136px)}.tp{font-size:clamp(26px,4.2dvh,40px)}.tp svg{height:clamp(30px,5dvh,50px)}}
+@media(max-width:520px){.big{min-height:clamp(92px,16dvh,150px);padding:clamp(10px,2dvh,20px)}.big b{font-size:clamp(40px,7.5dvh,56px)}.big span{font-size:clamp(22px,4dvh,28px);line-height:1.2}}
 </style>
 </head>
 <body>
@@ -498,11 +541,22 @@ const ding=()=>beep([[784,0,.18],[1047,.12,.35]]),boop=()=>beep([[260,0,.18],[20
 const GT={read:"Phonics",dig:"Digraphs",math:"Maths",car:"Car badges"};let grp="read",gid=null,q=null,done=false,timer=0,peekT=0,fredT=[];
 const setStars=()=>{document.querySelectorAll(".stars").forEach(s=>s.textContent=S.stars);const t=TERMS[base()-1];document.querySelectorAll(".stageT").forEach(e=>e.textContent=`Reception · ${t}`)};
 const quiet=()=>{stopListen();clearTimeout(timer);clearTimeout(peekT);fredT.forEach(clearTimeout);hush()};
-const show=id=>{["splash","home","play"].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0)};
+const show=id=>{["splash","home","play"].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0);fit()};
+/* lock the page still whenever the screen fits, so a tap that drags a little doesn't scroll */
+function fit(){const d=document.documentElement,ok=d.scrollHeight<=innerHeight+2&&$("panel").hidden;if(ok&&!d.classList.contains("fits"))scrollTo(0,0);d.classList.toggle("fits",ok)}
+try{new ResizeObserver(()=>fit()).observe(document.querySelector(".wrap"))}catch(e){}
+addEventListener("resize",fit);
+document.addEventListener("touchmove",e=>{if(document.documentElement.classList.contains("fits"))e.preventDefault()},{passive:false});
+/* forgiving taps: a finger that slides a little while pressing a button still presses it (the grown-ups hold button is left alone) */
+let tapB=null,tapHit=false;
+document.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;const b=e.target.closest&&e.target.closest("button");tapB=b&&b.id!=="adultBtn"?b:null;tapHit=false},true);
+document.addEventListener("click",e=>{if(tapB&&tapB.contains(e.target))tapHit=true},true);
+document.addEventListener("pointerup",e=>{const b=tapB;if(!b)return;const u=document.elementFromPoint(e.clientX,e.clientY);if(!u||!b.contains(u))return;
+ setTimeout(()=>{if(!tapHit&&tapB===b&&b.isConnected&&!b.disabled&&b.offsetParent)b.click()},150)},true);
 function splash(){quiet();gid=null;setStars();show("splash")}
 function home(){quiet();gid=null;drawHome();show("home")}
 function drawHome(){const tile=([id,g])=>`<button class="tile${g.dk?" dk":""}" style="--c:${g.c}" data-g="${id}">${S.gs[id]?`<i>★ ${S.gs[id]}</i>`:""}<div class="tp">${g.tp}</div><span>${g.n}</span></button>`;
- $("grpTitle").textContent=GT[grp];const SECS=grp==="read"?[["Sounds",["sounds","sf","set2","which"]],["Words",["green","dwords","match","red","spell","sent"]],["Writing",["write"]]]:[["",Object.keys(G).filter(id=>G[id].g===grp)]];
+ $("grpTitle").textContent=GT[grp];const SECS=grp==="read"?[["Sounds and writing",["sounds","sf","set2","which","write"]],["Words",["green","dwords","match","red","spell","sent"]]]:[["",Object.keys(G).filter(id=>G[id].g===grp)]];
  $("tiles").innerHTML=SECS.map(([h,ids])=>(h?`<h2>${h}</h2>`:"")+`<div class="tiles">${ids.filter(id=>(G[id].min||0)<=base()).map(id=>tile([id,G[id]])).join("")}</div>`).join("");setStars()}
 function start(id){gid=id;const g=G[id];show("play");$("gTitle").textContent=g.n;$("stage").style.setProperty("--c",g.c);newQ()}
 function newQ(){stopListen();clearTimeout(timer);clearTimeout(peekT);fredT.forEach(clearTimeout);done=false;q=G[gid].make();draw();if(q.trace)speak(q.hear,.85);else if(S.talk)speak(q.talk)}
@@ -693,12 +747,12 @@ const fill=()=>{$("redList").value=S.red.join(", ");$("greenList").value=S.green
  $("progress").innerHTML=`<p>Stars by game: ${Object.entries(G).map(([id,g])=>`${g.n} ${S.gs[id]||0}`).join(" · ")}</p><p><b>Red words</b> (green means read correctly)</p>${words("red:",S.red)}<p><b>Green words</b></p>${words("green:",S.green)}<p><b>Speed Sounds (Set 1)</b></p><ul class="prog">${SOUNDS1.map(s=>li(s[0],S.got["sound:"+s[0]]||0)).join("")}</ul><p><b>Special friends</b></p><ul class="prog">${DGS.map(d=>li(d,(S.got["dg:"+d]||0)+(S.got["dgw:"+d]||0))).join("")}</ul><p><b>Set 2 sounds</b></p><ul class="prog">${S2IDS.map(d=>li(d==="oo2"?"oo (book)":d==="oo"?"oo (moon)":d,S.got["set2:"+d]||0)).join("")}</ul><p><b>Car badges</b> (just for fun; harder ones unlock as she gets them right)</p><ul class="prog">${CARS.map(c=>li(c.n,S.got["car:"+c.id]||0)).join("")}</ul>`};
 const parse=v=>v.split(/[,\n]/).map(s=>s.trim()).filter(Boolean);
 let holdT=0;const ab=$("adultBtn");
-const openPanel=()=>{fill();$("panel").hidden=false;$("panel").scrollIntoView({behavior:"smooth"})};
+const openPanel=()=>{fill();$("panel").hidden=false;fit();$("panel").scrollIntoView({behavior:"smooth"})};
 ab.addEventListener("pointerdown",()=>{ab.classList.add("hold");holdT=setTimeout(()=>{ab.classList.remove("hold");openPanel()},1200)});
 ["pointerup","pointerleave","pointercancel"].forEach(ev=>ab.addEventListener(ev,()=>{clearTimeout(holdT);ab.classList.remove("hold")}));
 ab.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPanel()}});
 ab.addEventListener("contextmenu",e=>e.preventDefault());
-$("close").onclick=()=>{$("panel").hidden=true};
+$("close").onclick=()=>{$("panel").hidden=true;fit()};
 $("save").onclick=()=>{const r=parse($("redList").value),g=parse($("greenList").value);if(r.length)S.red=r;if(g.length)S.green=g;
  S.stage=$("stageSel").value;S.flash=+$("flash").value;S.adapt=$("adapt").checked;S.talk=$("talk").checked;S.decks={};save();fill();setStars();$("save").textContent="Saved ✓";setTimeout(()=>$("save").textContent="Save",1500)};
 $("defaults").onclick=()=>{S.red=RED0.slice();S.green=GREEN0.slice();S.decks={};save();fill()};
