@@ -241,7 +241,7 @@ html.stry .wrap{max-width:1280px}
 .sbar .homeb,#sMenu .homeb{color:var(--ink)}
 .theatre{position:relative;flex:none;width:min(100%,calc((100dvh - 268px)*16/9));aspect-ratio:16/9;border-radius:16px;background:#3a0c18;box-shadow:0 0 0 6px #e9b949,0 0 0 11px #8a5a14,0 18px 34px rgba(0,0,0,.45);transition:width .5s}
 .theatre>svg{display:block;width:100%;height:100%;border-radius:14px}
-#sPlay.tasking .theatre{width:min(100%,calc((100dvh - 400px)*16/9))}
+#sPlay.tasking .theatre{width:min(100%,calc((100dvh - 400px)*16/9),calc((61dvh - 110px)*16/9))}
 .sbelow{flex:1 1 auto;width:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:clamp(6px,1.4dvh,16px)}
 .cap{margin:0;max-width:940px;text-align:center;background:#fff8ec;color:#2a1a24;border-radius:22px;padding:clamp(6px,1.3dvh,14px) 22px;font:700 clamp(19px,min(4.6vw,3.4dvh),31px)/1.35 Andika,sans-serif;box-shadow:0 5px 0 #c9a88a;text-wrap:balance}
 .cap.off,.cap:empty{visibility:hidden}
@@ -526,6 +526,50 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
 #sq{width:100%;max-width:100%}
 .set>div{min-width:0}
 .chk input{flex:none}
+/* chapter 5: the Land of Sweets drops in, the Sugar Plum Fairy flies down, the gumdrop people cheer, the party table fills up and the candy canes dance */
+#sweets{transform:translateY(-470px);transition:transform 2.8s cubic-bezier(.45,0,.2,1)}#stg.sweets #sweets{transform:none}
+#stg.c5 #pspk{display:none}
+#stg.c5 #river>path:first-child{fill:url(#gRose)}#stg.c5 #boatG .wv{fill:#f7a8c9}
+#sweets .pw{transition:fill 1s}#stg.palace #sweets .pw{fill:#ffe27a}
+#stg.hlPal #sweets .palace,#stg.hlFairy #fairy .ftw,#stg.hlCane #canes{animation:hl .7s ease-in-out 4}
+#stg.c5.clara #clara{transform:translate(-28px,-12px)}#stg.c5.prince #prince{transform:translate(-30px,-36px)}
+#stg.c5.feast #clara{transform:translate(-208px,-18px);transition:transform 2.6s ease-in-out,opacity .8s}
+#stg.c5.feast #prince{transform:translate(-218px,-40px);transition:transform 2.6s ease-in-out,opacity .8s}
+#fairy{transform:translateY(-380px)}#stg.fairy #fairy{opacity:1;transform:none;transition:opacity 1.4s,transform 3.4s cubic-bezier(.2,.8,.3,1)}
+#stg.fairy.candy #fairy{transform:translate(64px,-6px);transition:transform 2.4s ease-in-out}
+#stg.fairy #fspk path{animation:spk 2s ease-out forwards}
+#fairy .fwl,#fairy .fwr{transform-box:fill-box;animation:flap .8s ease-in-out infinite alternate}#fairy .fwl{transform-origin:100% 70%}#fairy .fwr{transform-origin:0 70%}
+@keyframes flap{to{transform:scaleX(.74)}}
+#fairy .wand{transform-box:fill-box;transform-origin:50% 50%;animation:twk 1.1s ease-in-out infinite alternate}
+#fairy .ftw{transform-box:fill-box;transform-origin:50% 50%}
+#stg.bow #fairy .ftw{animation:ftwirl 1.8s ease-in-out 1}
+@keyframes ftwirl{0%,100%{transform:none}25%{transform:scaleX(.12)}50%{transform:scaleX(-1)}75%{transform:scaleX(.12)}}
+#stg.bow #clara .pp{transform-box:fill-box;transform-origin:50% 100%;animation:curtsy 2.4s .6s ease-in-out 1 both}
+@keyframes curtsy{0%,100%{transform:none}35%,65%{transform:translateY(7px) scaleY(.93)}}
+#stg.bow #prince .pp{transform-box:fill-box;transform-origin:50% 100%;animation:pbow 2.4s .9s ease-in-out 1 both}
+@keyframes pbow{0%,100%{transform:none}35%,65%{transform:rotate(13deg)}}
+#tell{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:15% 100%;transition:opacity .5s,transform .7s cubic-bezier(.3,1.5,.5,1)}#stg.tell #tell{opacity:1;transform:none}
+#tell .bsl{animation:bthrow 2.2s ease-in-out infinite}
+@keyframes bthrow{0%{transform:translateX(-14px) rotate(-20deg);opacity:0}10%{opacity:1}60%{transform:translateX(40px) rotate(340deg);opacity:1}75%,100%{transform:translateX(40px) rotate(340deg);opacity:0}}
+#tell .mk2{transform-box:fill-box;transform-origin:50% 50%}#stg.tell #tell .mk2{animation:wob .5s 1.3s ease-in-out infinite alternate}
+#gums .gw{opacity:0;transform:translateY(14px) scale(.2);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .5s,transform .8s cubic-bezier(.3,1.6,.5,1)}#stg.folk #gums .gw{opacity:1;transform:none}
+#gums .gl{transition:transform 1.2s ease-in-out}#stg.c5.feast #gums .gl{transform:translateX(98px)}
+#gums .gj{transform-box:fill-box;transform-origin:50% 100%}#stg.cheer #gums .gj{animation:gjump .4s ease-in-out infinite alternate}@keyframes gjump{to{transform:translateY(-12px)}}
+#ptab{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1.4s cubic-bezier(.3,1.3,.5,1)}#stg.table #ptab{opacity:1;transform:none}
+#ptab .tsw{transform-box:fill-box;transform-origin:50% 100%}#ptab .tsl.on .tsw{animation:pop2 .7s cubic-bezier(.3,1.6,.5,1)}
+#canes{opacity:0;transform:translateX(460px);transition:transform 3.4s cubic-bezier(.3,.9,.35,1),opacity .8s}#stg.candy #canes{opacity:1;transform:none}
+#canes .cn{transform-box:fill-box;transform-origin:50% 100%}#stg.candy #canes .cn{animation:leap calc(var(--beat)*2) ease-in-out infinite}#canes>g:nth-child(even) .cn{animation-delay:calc(var(--beat)*-1)}
+@keyframes leap{0%,100%{transform:scaleY(.9)}20%{transform:scaleY(1.06)}50%{transform:translateY(-36px) rotate(-10deg)}80%{transform:none}}
+@media(prefers-reduced-motion:reduce){#stg.candy #canes .cn,#stg.cheer #gums .gj,#fairy .fwl,#fairy .fwr,#fairy .wand,#tell .bsl,#tell .mk2{animation:none!important}}
+/* the labels for the party table: a word, a label or a sentence, with red words in red and sound buttons under the rest */
+.sword.sent{flex-wrap:wrap;justify-content:center;align-items:flex-start;column-gap:.32em;row-gap:0;max-width:min(94vw,1000px);font-size:clamp(26px,min(6.4vw,5.6dvh),58px);padding:clamp(10px,2dvh,22px) clamp(16px,3vw,30px) clamp(2px,.6dvh,6px)}
+.sword.sent.short{font-size:clamp(34px,min(9vw,7dvh),80px)}
+.sword .sw{display:inline-flex;gap:.04em}.sword .sw.rw{color:#c4161c;padding-bottom:.36em}.sword .pn{padding:0 .02em}
+#sCh .ch.swt{width:clamp(62px,min(20vw,10.5dvh),104px);height:clamp(62px,min(20vw,10.5dvh),104px);padding:4px}
+#sCh .ch.swt svg{width:88%;height:88%;overflow:visible}
+.stiles.n4{--cols:4}.stiles.n5{--cols:5}
+/* a tile too narrow for its longest word shows just its number and picture (the name stays for screen readers) */
+@container (max-width:72px){.stile span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -1152,7 +1196,16 @@ const SONGS={
  forest:{bpm:72,tr:12,vel:[1,.3,.4],v:[ /* No. 8, the snowy pine forest: bars 3 to 10 */
   "C4:24 D4:24 E4:24 D4:72 D4:24 E4:24 F4:24 E4:36 E4:12 F4:12 D4:12 E4:36 E4:12 F4:12 D4:12 E4:36 E4:12 F4:12 D4:12 E4:12 G4:12 C4:12 D4:12 E4:12 F4:12 E4:24 D4:48",
   rep("E3+G3:72",3)+" "+rep("E3+Bb3:72",3)+" F3+A3:72 F3+B3:72",
-  rep("C2:12 C2:12 C2:24 C2:24",7)+" G1:12 G1:12 G1:24 G1:24"]}
+  rep("C2:12 C2:12 C2:24 C2:24",7)+" G1:12 G1:12 G1:24 G1:24"]},
+ fairy:{bpm:76,tr:0,vel:[.95,.5,.3,.28],v:[ /* No. 14, Variation II, the Dance of the Sugar Plum Fairy: bars 5 to 12 */
+  "r:12 B5:6 G5:6 B5:12 A5:12 F#5:12 G5:12 F5:6 F5:6 F5:12 E5:6 E5:6 E5:12 D#5:6 D#5:6 D#5:12 G5:6 E6:6 A5:6 E6:6 G5:12 r:12 r:12 C5:6 G4:6 C5:12 C5:12 D#5:12 E5:12 A#5:6 A#5:6 A#5:12 G#5:6 G#5:6 G#5:12 F#5:6 F#5:6 F#5:12 B5:6 F#6:6 A5:6 F#6:6 B5:12 r:12",
+  "r:12 G6:6 E6:6 G6:12 F#6:12 D#6:12 E6:12 G#5:6 G#5:6 G#5:12 G5:6 G5:6 G5:12 F#5:6 F#5:6 F#5:12 B5:6 E6:6 C6:6 E6:6 B5:12 r:12 r:12 G5:6 E5:6 G5:12 F#5:12 F#5:12 G5:12 C#6:6 C#6:6 C#6:12 B5:6 B5:6 B5:12 A#5:6 A#5:6 A#5:12 D#6:6 F#6:6 E6:6 F#6:6 D#6:12 r:12",
+  "r:48 r:24 D6:6 D6:6 D6:12 A#5:6 A#5:6 A#5:12 A5:6 A5:6 A5:12 r:48 r:48 C6:12 B5:12 E6:6 E6:6 E6:12 D6:6 D6:6 D6:12 C#6:6 C#6:6 C#6:12 r:48",
+  "E3+E4:12 G4+B4:12 E4:12 A4+C5:12 E4:12 A#4+C#5:12 E4:12 B4+D5:12 E4:12 C#5+E5:12 E4:12 D#5+F#5:12 E5+G5:12 E5+F#5:12 E5+G5:12 E4:3 D4:3 C4:3 B3:3 A#3:12 E4+G4:12 A3:12 D#4+F#4:12 G3:12 E4+G4:12 F#3:12 F#4+A#4:12 F#4:12 G#4+B4:12 F#4:12 A#4+C#5:12 B3+F#4:12 C4+F#4:12 B3+F#4:12 B3:3 A3:3 G3:3 F#3:3"]},
+ trepak:{bpm:140,tr:12,vel:[1,.36,.5],v:[ /* No. 12, Trepak, the Russian dance: bars 1 to 8 */
+  "B4+G5:12 G5:6 F#5:6 G5:12 G5:12 E5:12 D5:12 C5:12 E5:12 D5:12 D5:6 C#5:6 D5:12 D5:12 B4:12 A4:12 G4:12 B4:6 D5:6 A4:12 A4:6 D5:6 G4:12 G4:6 D5:6 F#4:12 F#4:6 D5:6 A4:12 A4:6 D5:6 B4:12 B4:6 D5:6 G4:12 G4:6 D5:6 F#4:12 E4:12 F#4:6 D5:6 E5:6 F#5:6",
+  "G4+D5:12 r:36 C5:12 B4:12 A4:12 C5:12 G4+B4:12 r:36 C#4:12 C4:12 B3:12 G4:6 B4:6 F#4:12 F#4:6 A4:6 E4:12 E4:6 G4:6 D4:12 D4:6 F#4:6 F#4:12 F#4:6 A4:6 G4:12 G4:6 B4:6 E4:12 E4:6 G4:6 r:48",
+  "G2+D3:12 r:36 A3:12 B3:12 C4:12 r:12 G2+D3:12 r:36 E3:12 F#3:12 G3:12 G2+D3:12 "+rep("r:12 G2+D3:12 r:12 G2+D3:12",3)+" r:12 G2+D3:12 r:24"]}
 };
 /* the music box: sine "tines" with a bright, quick overtone, a little reverb, and a gain that dips under the narrator */
 const MB=(()=>{let ctx=null,out=null,duck=null,rev=null,bus=null,timer=0,cur=null;const hz=m=>440*Math.pow(2,(m-69)/12);
@@ -1347,8 +1400,87 @@ function walnutBoat(riders){let s="";
  s+=sP("M-86-30Q0-16 86-30Q88 14 0 22Q-88 14-86-30Z","#a86b32");
  s+=["M-72-25Q-68 4-38 13","M-42-23Q-40 8-12 19","M-8-23Q-6 10 18 19","M26-23Q30 6 52 13","M58-25Q64 0 76 5"].map(d=>sL(d,"#7a4a1f",2.4,' opacity=".7"')).join("");
  s+=sL("M-86-30Q0-16 86-30","#f2c14e",4.5)+sC(-86,-30,4,"#f2c14e")+sC(86,-30,4,"#f2c14e");
- const wv="M-112 10q14-6 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0";s+=sP(wv+"V36H-112Z","#8ab7e6",' opacity=".94"')+sL(wv,"#f4fbff",2.4,' class="rip"');
+ const wv="M-112 10q14-6 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0";s+=sP(wv+"V36H-112Z","#8ab7e6",' opacity=".94" class="wv"')+sL(wv,"#f4fbff",2.4,' class="rip"');
  return `<g class="rock2">${s}</g>`}
+/* chapter 5: the Land of Sweets, the Sugar Plum Fairy, the gumdrop people, the party table and the dancing candy canes */
+const SWC={red:"#e2363b",pink:"#ff5fa8",green:"#36a852",blue:"#2f7fd6",yellow:"#f2b400",purple:"#8a4fd6"};
+function lolliTree(x,y,k,c){return `<g transform="translate(${x} ${y}) scale(${k})">${sR(-3.5,-100,7,100,"#fff8fb",3,' stroke="#f3c6dc" stroke-width="1.2"')}${sC(0,-112,30,c)}${sL("M0-112a4 4 0 0 1 8 0a8 8 0 0 1-16 0a12 12 0 0 1 24 0a16 16 0 0 1-32 0a20 20 0 0 1 40 0a24 24 0 0 1-48 0","#fff",4.2,' opacity=".85"')}${sC(-11,-124,5,"#fff",' opacity=".4"')}</g>`}
+function icing(x0,x1,y,c){const n=Math.max(2,Math.round((x1-x0)/16)),w=(x1-x0)/n;let d=`M${x0} ${y-5}H${x1}V${y+3}`;
+ for(let i=0;i<n;i++){const a=x1-i*w,b=a-w,l=[5,11,7,13][i%4];d+=`C${(a-w*.15).toFixed(1)} ${y+3+l} ${(b+w*.15).toFixed(1)} ${y+3+l} ${b.toFixed(1)} ${y+3}`}return sP(d+"Z",c)}
+function sweetsBD(){const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${sE(0,8,48,14,"#ffe0f0")}${sC(-25,0,18,"#ffe0f0")}${sC(2,-9,24,"#fff0f7")}${sC(28,1,17,"#ffe0f0")}${sC(-7,-14,9,"#fff",' opacity=".8"')}</g>`;
+ const spr=Array.from({length:44},(_,i)=>{const x=(i*97+31)%770+15,y=340+(i*53)%62,c=["#e2363b","#2f7fd6","#f2b400","#2e9e4f","#8a4fd6","#ff5fa8"][i%6];return `<rect x="${x}" y="${y}" width="7" height="2.6" rx="1.3" fill="${c}" transform="rotate(${(i*47)%180} ${x+3.5} ${y+1.3})"/>`}).join("");
+ const bush=(x,y,c)=>sP(`M${x-16} ${y}C${x-17} ${y-25} ${x+17} ${y-25} ${x+16} ${y}Z`,c)+sC(x-6,y-13,2.6,"#fff",' opacity=".55"')+sC(x+5,y-8,1.6,"#fff",' opacity=".55"');
+ const win=(x,y,r)=>sC(x,y,r,"#fff8ec",' class="pw"')+sC(x,y,r,"none",' stroke="#e9b949" stroke-width="2"');
+ const tower=x=>sR(x,226,38,108,"#f7a8c9",4)+[0,1,2,3,4].map(i=>sL(`M${x+2} ${248+i*19}L${x+36} ${236+i*19}`,"#fff",5,' opacity=".7"')).join("")+sP(`M${x-7} 230L${x+19} 176L${x+45} 230Z`,"#b388eb")+icing(x-7,x+45,230,"#fff")
+  +sL(`M${x+19} 176V158`,"#7b4a2a",2)+sP(`M${x+19} 158l15 5-15 5z`,"#ff5fa8")+win(x+19,262,8);
+ const pal=`<g class="palace">${tower(262)}${tower(500)}
+  ${sR(300,262,200,72,"#ffc9de",6)}${sR(300,300,200,9,"#ff9cc5")}${icing(298,502,262,"#fff")}
+  ${sP("M378 334V306A22 22 0 0 1 422 306V334Z","#7b4a2a")}${sL("M400 286V334","#5a3518",1.6)}${sC(409,318,2.6,"#f2c14e")}${sC(391,318,2.6,"#f2c14e")}
+  ${win(334,284,10)}${win(466,284,10)}${[[314,324,"#2f7fd6"],[338,327,"#f2b400"],[360,324,"#2e9e4f"],[440,324,"#e2363b"],[462,327,"#8a4fd6"],[486,324,"#2f7fd6"]].map(([x,y,c])=>sC(x,y,4.6,c)).join("")}
+  ${sR(326,214,148,50,"#fff3c4",6)}${icing(324,476,214,"#ff9cc5")}${win(360,242,8)}${win(400,242,8)}${win(440,242,8)}
+  ${sR(356,180,88,36,"#c9f0e0",6)}${icing(354,446,180,"#fff")}${win(400,200,7)}
+  ${sC(400,166,10,"#e2363b")}${sC(396,162,3,"#fff",' opacity=".6"')}${sL("M400 156q4-12 14-14","#2e7d32",2.4)}</g>`;
+ return `<g id="sweets">${sR(0,0,800,450,"url(#gCandy)")}${[[70,52],[240,40],[470,36],[660,58],[350,96],[760,110]].map(([x,y])=>star5(x,y,4,"#fff",' opacity=".8"')).join("")}
+ ${cloud(130,96,1)}${cloud(590,74,.9)}${cloud(740,150,.62)}${cloud(318,128,.55)}
+ ${sP("M0 318Q110 262 230 300Q330 266 430 292Q560 254 680 296Q742 278 800 290V352H0Z","#f6bfe0")}
+ ${lolliTree(118,334,1.1,"#ff5fa8")}${lolliTree(194,334,.8,"#8a4fd6")}${lolliTree(612,334,.8,"#2f7fd6")}${lolliTree(694,334,1.1,"#f2b400")}
+ ${sP("M0 330Q200 318 400 330Q600 318 800 330V450H0Z","#fff1f8")}${sL("M0 330Q200 318 400 330Q600 318 800 330","#ffc2dc",3)}
+ ${pal}
+ ${sP("M380 334H420L474 404H326Z","#f9d29b")}${sL("M393 334L372 404M407 334L428 404M366 356H434M352 378H448","#e8b26b",1.6)}
+ ${bush(84,338,"#2e9e4f")}${bush(148,342,"#e2363b")}${bush(652,342,"#8a4fd6")}${bush(718,338,"#00a0a8")}
+ ${spr}${sR(0,0,800,8,"#e9b949")}</g>`}
+function plumFairy(){const sk="#b97a56",hc="#2a1a12";let s=shadowE(28);
+ const wing=sP("M-2-116C-26-162-74-156-62-118C-54-96-24-100-2-106Z","#eef7ff",' opacity=".8" stroke="#c9b6f2" stroke-width="1.6"')+sP("M-2-102C-30-100-60-80-44-62C-32-52-14-70-2-94Z","#f6ecff",' opacity=".8" stroke="#c9b6f2" stroke-width="1.6"')+star5(-44,-128,3,"#fff");
+ s+=`<g class="fwl">${wing}</g><g class="fwr"><g transform="scale(-1 1)">${wing}</g></g>`;
+ s+=sL("M-6-62L-8-6M6-62L8-6","#ffe0ec",6.5)+sE(-9,-3,6.5,3.4,"#f48fb1")+sE(9,-3,6.5,3.4,"#f48fb1");
+ s+=sP("M-56-74Q-28-96 0-81Q28-96 56-74Q49-59 35-64Q18-51 0-60Q-18-51-35-64Q-49-59-56-74Z","#d7a8f2")+sP("M-47-76Q-23-91 0-80Q23-91 47-76Q32-68 0-70Q-32-68-47-76Z","#f8bbd0");
+ s+=[[-38,-70],[-20,-64],[0,-66],[20,-64],[38,-70]].map(([x,y])=>star5(x,y,2.8,"#fff6c8")).join("");
+ s+=sP("M-11-121H11L10-78H-10Z","#9c4dcc")+sP("M-11-121Q0-111 11-121V-115Q0-105-11-115Z","#e8c6f5")+sC(0,-108,2.4,"#ff80ab");
+ s+=sL("M-10-116Q-28-102-27-82",sk,5.2)+sC(-27,-80,3.8,sk);
+ s+=sL("M10-116Q28-126 31-148",sk,5.2)+sC(31,-150,3.8,sk)+sL("M31-152L38-180","#f2c14e",2.6)+`<g class="wand">${star5(39,-184,9,"#ffe27a",' stroke="#f2c14e" stroke-width="1.2"')}</g>`;
+ s+=sR(-3.5,-131,7,10,sk)+sC(0,-163,7.5,hc)+sC(0,-143,15,sk)+sP("M-15-142C-17-163 17-163 15-142C11-153 4-156 0-153C-4-156-11-153-15-142Z",hc);
+ s+=sP("M-12-154L-8-164L-4-157L0-168L4-157L8-164L12-154Q0-151-12-154Z","#f2c14e")+sC(0,-161,1.9,"#ff80ab");
+ s+=sC(-5.5,-143,2,"#2a1d1d")+sC(5.5,-143,2,"#2a1d1d")+sC(-4.8,-143.8,.7,"#fff")+sC(6.2,-143.8,.7,"#fff")+sC(-9.5,-137,3.2,"#ff8fa8",' opacity=".55"')+sC(9.5,-137,3.2,"#ff8fa8",' opacity=".55"')+sL("M-4-136q4 3.6 8 0","#8a3333",1.7);
+ return `<g class="pp"><g class="ftw">${s}</g></g>`}
+function gumdrop(c){let s=sE(0,1,15,3.4,"#000",' opacity=".15"');
+ s+=sL("M-15-13l-8-9M15-13l8-9",c,3)+sC(-23,-22,2.6,c)+sC(23,-22,2.6,c)+sE(-6,-1,5,2.8,c)+sE(6,-1,5,2.8,c);
+ s+=sP("M-17-3C-19-27-10-40 0-40C10-40 19-27 17-3Q0 1-17-3Z",c)+sL("M-11-25Q-8-33-2-36","#fff",2.6,' opacity=".55"')+[[-7,-14],[8,-28],[11,-12],[-12,-8],[3,-6]].map(([x,y])=>sC(x,y,1.1,"#fff",' opacity=".8"')).join("");
+ s+=sC(-5,-21,2.1,"#2a1d1d")+sC(5,-21,2.1,"#2a1d1d")+sC(-4.3,-21.7,.7,"#fff")+sC(5.7,-21.7,.7,"#fff")+sL("M-4-15q4 4 8 0","#2a1d1d",1.6);
+ return s}
+/* the left pair (.gl) steps aside to stand beside the party table */
+const gumsG=()=>{const g=[[186,352,1,"#e2363b"],[226,346,.88,"#f2b400"],[520,346,.88,"#2e9e4f"],[556,352,1,"#8a4fd6"]].map(([x,y,k,c],i)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="gw" style="transition-delay:${(i*.18).toFixed(2)}s"><g class="gj" style="animation-delay:${(-i*.13).toFixed(2)}s">${gumdrop(c)}</g></g></g>`);
+ return `<g id="gums"><g class="gl">${g[0]+g[1]}</g>${g[2]+g[3]}</g>`};
+function caneD(){const d="M0-4V-60Q0-78 15-78Q30-78 30-62";let s=sE(0,1,13,3.4,"#000",' opacity=".15"');
+ s+=sE(-5,-2,5,2.8,"#c4161c")+sE(6,-2,5,2.8,"#c4161c")+sL("M-5-34l-9-7M5-34l9-7","#c4161c",2.4);
+ s+=sL(d,"#fff",11)+`<path d="${d}" fill="none" stroke="#e2363b" stroke-width="11" stroke-dasharray="6 8"/>`;
+ s+=sC(-2.4,-48,1.7,"#2a1d1d")+sC(2.8,-48,1.7,"#2a1d1d")+sL("M-2.4-43.5q2.6 2.6 5.2 0","#2a1d1d",1.3);
+ return s}
+const canesG=()=>`<g id="canes">${[[372,406],[440,410],[508,406],[576,410]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(1.25)"><g class="cn">${caneD()}</g></g>`).join("")}</g>`;
+/* a little candy cane for the answer buttons, as there is no candy cane emoji */
+const CANE=`<svg viewBox="-9 -42 48 48" style="width:1em;height:1em;vertical-align:-.1em" aria-hidden="true">${sL("M4 2V-24Q4-36 15-36Q26-36 26-25","#fff",8)}<path d="M4 2V-24Q4-36 15-36Q26-36 26-25" fill="none" stroke="#e2363b" stroke-width="8" stroke-dasharray="5 6"/></svg>`;
+function partyTable(){let s=sE(0,3,116,7,"#000",' opacity=".16"');let hem="";for(let i=0;i<8;i++)hem+=`Q${104-13-26*i} -12 ${104-26*(i+1)} -26`;
+ s+=sR(-96,-32,9,32,"#c58b5a",2)+sR(87,-32,9,32,"#c58b5a",2)+sP(`M-104-50H104V-26${hem}Z`,"#ffd1e6")+[-78,-26,26,78].map(x=>sC(x,-38,3,"#fff",' opacity=".8"')).join("")+sR(-108,-54,216,7,"#fff",3);
+ s+=[-62,0,62].map((x,i)=>`<g transform="translate(${x} -52)"><g id="tsl${i}" class="tsl">${sE(0,0,26,5.5,"#fff",' stroke="#e9b949" stroke-width="1.6"')}<g class="tsw"></g></g></g>`).join("");
+ return `<g transform="translate(158 404)"><g id="ptab">${s}</g></g>`}
+function tellBubble(){const m=`<g transform="translate(516 120)"><g class="mk2">${sC(-12,-12,7,"#9e9e9e")}${sC(12,-12,7,"#9e9e9e")}${sC(-12,-12,3.6,"#ffb3c7")}${sC(12,-12,3.6,"#ffb3c7")}${sC(0,0,15,"#b0b0b0")}${sC(-5,-2,2,"#2a1d1d")}${sC(5,-2,2,"#2a1d1d")}${sE(0,8,2.6,3.2,"#2a1d1d")}${sC(0,3,2.4,"#ff8fb1")}${sL("M-4 4l-10-2M-4 6l-10 2M4 4l10-2M4 6l10 2","#666",1)}${sP("M-10-13L-12-26L-5-19L0-29L5-19L12-26L10-13Z","#f2c14e")}</g></g>`;
+ return `<g id="tell">${sP("M392 114C392 62 552 62 552 114C552 160 470 164 444 158L414 196L424 154C402 148 392 134 392 114Z","#fff",' stroke="#c9a88a" stroke-width="2.4"')}${sL("M410 106h-10M412 118h-14M410 130h-10","#d8c6ae",2.4)}<g transform="translate(436 124)"><g class="bsl"><g transform="scale(1.5)">${slipper()}</g></g></g>${m}</g>`}
+const fspkG=()=>`<g id="fspk" class="spk">${Array.from({length:12},(_,i)=>{const a=-Math.PI*(i/6),d=60+(i%3)*18;return star5(630,262,i%2?5:7,i%3?"#ffe27a":"#fff",` style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;animation-delay:${(2.4+i*.06).toFixed(2)}s"`)}).join("")}</g>`;
+/* the treats for the party table: each one drawn with its bottom at 0, in the colour its label names */
+function sweetInner(n,c){
+ switch(plain(n)){
+ case "bun":return sP("M-26-4C-26-30 26-30 26-4Q0 4-26-4Z","#e9b072")+sP("M-23-14C-21-36 21-36 23-14Q16-6 12-14Q6-4 0-13Q-6-4-12-14Q-16-6-23-14Z",c)+sE(-8,-27,6,2.6,"#fff",' opacity=".45"')+sC(0,-33,5.5,"#fff")+sC(-1.6,-34.6,1.6,"#fff6c8");
+ case "egg":return sP("M0-52C15-52 24-30 24-17C24-4 13 2 0 2C-13 2-24-4-24-17C-24-30-15-52 0-52Z",c)+sL("M-24-22l7 5 7-5 7 5 7-5 7 5 7-5","#fff",2.2,' opacity=".8"')+sE(-9,-34,4,8,"#fff",' opacity=".4"');
+ case "cup":return sE(0,-3,28,5.5,"#fff",' stroke="#d8c6ae" stroke-width="1.2"')+sL("M17-32q12 1 10 11t-12 9",c,4.4)+sP("M-19-38H19L15-9Q0-4-15-9Z",c)+sE(0,-38,19,4.6,"#8d5a3b")+sE(0,-38,19,4.6,"none",' stroke="#fff" stroke-width="1.6" opacity=".7"')
+  +sC(-7,-24,2.4,"#fff",' opacity=".85"')+sC(6,-18,2.4,"#fff",' opacity=".85"')+sC(8,-30,2,"#fff",' opacity=".85"')+sL("M-6-46q-4-6 0-11t0-11M6-46q-4-6 0-11t0-11","#b9cde3",2.4);
+ case "hat":return sP("M0-56L21-4Q0 3-21-4Z",c)+[[-5,-30],[6,-21],[-8,-13],[1,-42],[9,-9]].map(([x,y])=>sC(x,y,2.3,"#fff",' opacity=".9"')).join("")+sP("M-21-4Q0 3 21-4L22 0Q0 7-22 0Z","#fff",' opacity=".9"')+sC(0,-56,6.5,"#fff",' stroke="#e0d0c0" stroke-width="1"');
+ case "box":return sR(-24,-36,48,36,c,4)+sR(-27,-44,54,11,c,4)+sR(-27,-44,54,11,"#000",4,' opacity=".12"')+sR(-4.5,-44,9,44,"#fff",0,' opacity=".9"')+sP("M0-44C-6-58-22-56-14-46Z","#fff")+sP("M0-44C6-58 22-56 14-46Z","#fff")+sC(0,-45,3.6,"#fff");
+ case "jug":return sL("M-18-34q-13 4-11 15t9 10",c,4.4)+sP("M-17-42H11L17-32Q23-6 10 0H-12Q-25-6-18-32Z",c)+sP("M11-42L22-48L18-35Z",c)+sR(-18,-46,30,5,"#fff",2.5,' opacity=".85"')+sL("M-10-30Q-13-18-9-8","#fff",3,' opacity=".5"');
+ case "mint":return sC(0,-26,23,"#fff",' stroke="#e5d9cc" stroke-width="1.2"')+[0,60,120,180,240,300].map(a=>`<path d="M0 0Q9-9 2-22Q-5-10 0 0Z" fill="${c}" transform="translate(0 -26) rotate(${a})"/>`).join("")+sC(0,-26,4,c)+sE(-9,-37,5,2.6,"#fff",' opacity=".7"');
+ case "plum":return sP("M0-48C18-48 25-31 23-19C21-5 11 1 0 1C-11 1-21-5-23-19C-25-31-18-48 0-48Z",c)+sL("M0-46Q-7-24 0-2","#000",1.8,' opacity=".18"')+sL("M0-48q1-7 5-10","#6d4527",2.6)+sP("M4-55q11-7 18 1q-10 6-18-1Z","#2e9e4f",' stroke="#1b5e20" stroke-width=".8"')+sE(-9,-32,4,7,"#fff",' opacity=".35"');
+ case "sweet":return sP("M-15-26L-31-37L-28-26L-31-15Z",c)+sP("M15-26L31-37L28-26L31-15Z",c)+sL("M-15-31l-2 10M15-31l2 10","#000",1.2,' opacity=".2"')+sE(0,-26,17,14,c)+sL("M-7-38Q-3-26-7-14M7-38Q11-26 7-14","#fff",2.4,' opacity=".55"')+sE(-6,-32,5,2.8,"#fff",' opacity=".6"');
+ case "tart":return sP("M-28-12V-5Q0 6 28-5V-12Z","#d99550")+sE(0,-12,28,10,"#eab676")+Array.from({length:14},(_,i)=>{const t=i/14*Math.PI*2;return sC((Math.cos(t)*26).toFixed(1),(-12+Math.sin(t)*9).toFixed(1),3.2,"#e0a15e")}).join("")+sE(0,-13,18,6.4,c)+sE(-6,-15,5,1.8,"#fff",' opacity=".55"')}
+ return ""}
+const sweetSvg=(n,c)=>`<svg viewBox="-34 -62 68 68" aria-hidden="true">${sweetInner(n,SWC[c]||c)}</svg>`;
 function stageSVG(){
  const qpt=(a,b,c,t)=>[(1-t)*(1-t)*a[0]+2*(1-t)*t*b[0]+t*t*c[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*b[1]+t*t*c[1]];
  const GAR=[[[545,300],[610,336],[690,300]],[[560,240],[612,268],[672,236]],[[576,178],[612,200],[648,174]],[[592,126],[610,138],[630,124]]],LC=["#ff5252","#ffd740","#40c4ff","#ff80ab","#b2ff59"];
@@ -1367,6 +1499,8 @@ function stageSVG(){
  <radialGradient id="gGlow"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient>
  <radialGradient id="gNight" cx=".31" cy=".86" r=".72"><stop offset="0" stop-color="#0a1033" stop-opacity="0"/><stop offset=".35" stop-color="#0a1033" stop-opacity=".3"/><stop offset="1" stop-color="#0a1033" stop-opacity=".78"/></radialGradient>
  <linearGradient id="gRiv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ecff"/><stop offset="1" stop-color="#6fa3dc"/></linearGradient>
+ <linearGradient id="gCandy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b79cf0"/><stop offset=".55" stop-color="#f7b6dc"/><stop offset="1" stop-color="#ffe9d6"/></linearGradient>
+ <linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6ec"/><stop offset="1" stop-color="#f48fb1"/></linearGradient>
  <path id="flkP" d="${FLK}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
  <clipPath id="cWin"><path d="M278 232V122A52 52 0 0 1 382 122V232Z"/></clipPath><clipPath id="cStage"><rect width="800" height="450"/></clipPath>
  </defs><g clip-path="url(#cStage)">
@@ -1389,15 +1523,17 @@ function stageSVG(){
  ${place("mum",165,372,.95,grown({dress:"#2e7d6b",bodice:"#3c9d89",hair:"bun",hc:"#5d3a1a",hem:"#e9c46a"}))}${place("dad",222,374,.97,grown({coat:"#283593",legs:"#37474f",hair:"man",hc:"#3e2723",tache:"#3e2723",tie:"#c62828"}))}
  ${place("dollA",172,414,1,ballerina())}${place("dollB",246,414,1,soldierDoll())}
  <g transform="translate(245 432)"><g id="cradle" class="pz">${cradle()}</g></g>
- ${forestBD()}<g id="river">${sP("M0 412Q160 402 330 410Q520 420 800 404V450H0Z","url(#gRiv)")}${["M40 430h70","M210 441h90","M420 433h60","M600 444h110","M712 425h50"].map(d=>sL(d,"#fff",2.4,' class="shim" opacity=".7"')).join("")}</g>
+ ${forestBD()}${sweetsBD()}${gumsG()}<g id="river">${sP("M0 412Q160 402 330 410Q520 420 800 404V450H0Z","url(#gRiv)")}${["M40 430h70","M210 441h90","M420 433h60","M600 444h110","M712 425h50"].map(d=>sL(d,"#fff",2.4,' class="shim" opacity=".7"')).join("")}</g>
  <g id="sdance">${[[410,350,.76,"#f7d5bd","#5d3a1a"],[525,346,.74,"#9c6b4a","#2a1a12"],[640,352,.76,"#e8b48f","#f2c14e"],[465,388,.88,"#f3cfb3","#c47a33"],[580,386,.86,"#6d4a33","#1d1210"],[695,390,.88,"#f7d5bd","#3b2418"]].map(([x,y,k,sk,hc],i)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="sdw" style="transition-delay:${(i*.3).toFixed(1)}s">${snowDancer(sk,hc)}</g></g>`).join("")}</g>
  <g transform="translate(400 430)"><g id="boatG">${walnutBoat(`<g class="riders"><g transform="translate(-34 -6) scale(.5)">${kid((({held,...o})=>o)(K.clara))}</g><g transform="translate(2 -6) scale(.48)">${prince()}</g></g>`)}</g></g>
+ ${canesG()}
  <g id="sols">${[[92,436],[148,442],[204,436]].map(([x,y],i)=>`<g transform="translate(${x} ${y})">${drummer(i)}</g>`).join("")}</g>
  ${place("mking",612,432,1,mouseKing())}<g id="mice">${[[476,442,1.35],[530,424,1.2],[566,452,1.4],[670,428,1.2],[712,448,1.35]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})">${mouse()}</g>`).join("")}</g>
  ${kids.map(([id,o])=>place(id,KS[id][0],KS[id][1],KS[id][2],kid(id==="clara"?Object.assign({sad:1},o):id==="fritz"?Object.assign({oops:1},o):o))).join("")}
  ${place("dross",525,420,1,drossel())}
  ${place("nut",382,438,1,nutcracker())}<g transform="translate(382 442)"><g id="mboxP" class="pz">${magicBox()}</g></g>
  ${place("prince",440,436,1,prince())}<g id="pspk" class="spk">${Array.from({length:12},(_,i)=>{const a=-Math.PI*(i/6),d=60+(i%3)*18;return star5(440,340,i%2?5:7,i%3?"#ffe27a":"#fff",` style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;animation-delay:${(i*.06).toFixed(2)}s"`)}).join("")}</g>
+ ${partyTable()}${place("fairy",630,400,1,plumFairy())}${fspkG()}${tellBubble()}
  <g transform="translate(360 352)"><g id="slip"><g class="sx"><g class="sy"><g class="sr">${slipper()}</g></g></g></g></g>
  <g id="gifts">${[[548,394,44,"#e2363b","#f2c14e"],[612,404,52,"#2f7fd6","#fff"],[676,392,40,"#2e9e4f","#e2363b"]].map(([x,y,w,c,r],i)=>`<g transform="translate(${x} ${y})">${giftBox(i,w,c,r)}</g>`).join("")}</g>
  ${marchers("f")}
@@ -1557,6 +1693,44 @@ const CH=[
    {ch:[["❄️","The snowflakes danced"],["⭐","The stars lit up"],["⛵","The boat came"]],ok:"Yes! First the snowflakes danced. Next, the stars lit up. Last, the boat came.",back:[3,10,12]},
    {ch:[["🌲","They walked in the forest"],["🌨️","A snow storm came"],["🏞️","They found the river"]],ok:"Yes! First they walked in the forest. Next, a snow storm came. Last, they found the river.",back:[0,7,10]}]}]},
   {say:"What will they find in the Land of Sweets? Find out next time!",hold:2500},
+  {end:1}]},
+ {t:"The Land of Sweets",ico:"🍬",recap:{sum:"Last time, Clara and the Prince sailed to the Land of Sweets. The Sugar Plum Fairy had a party for Clara, and the candy canes danced!",vs:[
+  {q:"Who did they meet?",say:"Do you remember? Last time, who did Clara and the Prince meet in the Land of Sweets?",ch:[["🧚","The Sugar Plum Fairy",1],["🦖","A dinosaur"],["🐭","The Mouse King"]],ok:"Yes! They met the Sugar Plum Fairy."},
+  {q:"What was the palace made of?",say:"Do you remember? Last time, what was the palace in the Land of Sweets made of?",ch:[["🍰","Cake and icing",1],["🧱","Bricks"],["🧊","Ice"]],ok:"Yes! The palace was made of cake and icing."},
+  {q:"Who danced to say thank you?",say:"Do you remember? Last time, who danced to say thank you to Clara?",ch:[[CANE,"The candy canes",1],["🐭","The mice"],["💂","The soldiers"]],ok:"Yes! The candy canes did a leaping dance."}]},
+  pages:[
+  {set:"open sweets c5 river boat aboard clara prince",song:"fairy",fx:"sail",wait:2800,say:"The little walnut boat sails along a pink river, all the way to the Land of Sweets."},
+  {add:"palace",fx:"sparkle",hl:"hlPal",say:"Look! A palace, made of cake and icing. There are lollipop trees, and clouds of candy floss!"},
+  {qz:[{k:"quick",d:2,of:["🍭","lollies","lolly"],lead:"Let's play quick look with the lollies!"}]},
+  {rm:"aboard",add:"sail",fx:"pop",wait:500,say:"Clara and the Prince climb out of the boat. Hello, Land of Sweets!"},
+  {add:"fairy",fx:"magic",wait:1800,hl:"hlFairy",say:"And here comes the Sugar Plum Fairy! She looks after the Land of Sweets."},
+  {qz:[{k:"story",d:2,vs:[
+   {q:"Who looks after the Land of Sweets?",say:"Who looks after the Land of Sweets?",ch:[["🧚","The Sugar Plum Fairy",1],["🐭","The Mouse King"],["⛄","A snowman"]],ok:"Yes! The Sugar Plum Fairy looks after the Land of Sweets.",back:[4]},
+   {q:"What is the palace made of?",say:"What is the palace made of?",ch:[["🍰","Cake and icing",1],["🧱","Bricks"],["🧊","Ice"]],ok:"Yes! The palace is made of cake and icing.",back:[1]},
+   {q:"How did they get here?",say:"How did Clara and the Prince get to the Land of Sweets?",ch:[["⛵","In the walnut boat",1],["✈️","In a plane"],["🚲","On a bike"]],ok:"Yes! They sailed here in the little walnut boat.",back:[0]}]}]},
+  {add:"bow",fx:"sparkle",wait:300,say:"The Sugar Plum Fairy says hello with a twirl. Clara does a curtsy, and the Prince bows."},
+  {rm:"bow",add:"tell",say:"Then the Prince tells everyone about the battle with the mice. Brave Clara threw her slipper at the Mouse King, and saved him!"},
+  {rm:"tell",add:"folk cheer",fx:"fanfare",wait:600,say:"Out pop the gumdrop people, and everyone cheers. Hooray for brave Clara!"},
+  {rm:"cheer",qz:[{k:"story",d:2,vs:[
+   {q:"How does Clara feel?",say:"Everyone is cheering for Clara. How do you think she feels?",ch:[["😊","Proud and happy",1],["😢","Sad"],["😠","Cross"]],ok:"Yes! Clara feels proud and happy.",back:[8]},
+   {q:"Why is everyone cheering?",say:"Why is everyone cheering for Clara?",ch:[["🥿","She saved the Prince",1],["🎂","It is her birthday"],["🏆","She won a race"]],ok:"Yes! Clara was brave, and saved the Prince.",back:[7]},
+   {q:"What did the Prince talk about?",say:"What did the Prince tell everyone about?",ch:[["🐭","The battle with the mice",1],["🦕","A dinosaur"],["🚀","A trip to the moon"]],ok:"Yes! He told everyone about the battle with the mice.",back:[7]}]}]},
+  {qz:[{k:"sound",d:3,lead:"The gumdrop people love a sounds game!"}]},
+  {add:"table feast",fx:"pop",wait:600,say:"The Sugar Plum Fairy wants to have a party for Clara. But look! The party table is empty."},
+  {task:"sweets",rsay:"Clara read the labels, and filled the party table with treats."},
+  {add:"fed",qz:[{k:"more",d:3,dir:-1,of:["🍭","lollies","lolly"],gone:"The Prince eats one. Yum!",away:["rolls","roll"],bond:["🧁","cupcakes"],btalk:(T,k)=>`The Sugar Plum Fairy wants ${numW(T)} cupcakes. ${cap1(numW(k))} ${k===1?"is":"are"} on the plate. How many more does she need?`,alt:{3:"bonds",4:"doubles",5:"addsub"},lead:"Let's play a number game at the party."}]},
+  {add:"candy",song:"trepak",fx:"pop",wait:1600,hl:"hlCane",say:"Then the sweets come to life, to say thank you to Clara! Look at the candy canes. They leap, and jump, and spin!"},
+  {qz:[{k:"pattern",d:3,set:"sweets",lead:"Look! The sweets are making a pattern."},{k:"red",d:3,lead:"Let's find a red word at the party."}]},
+  {qz:[{k:"compare",d:3,a:["🍭","lollies"],b:["🧁","cupcakes"]}]},
+  {qz:[{k:"story",d:3,vs:[
+   {q:"Why do the sweets dance?",say:"Why do the sweets dance for Clara?",ch:[["💖","To say thank you",1],["😴","Because they are sleepy"],["🌧️","To make it rain"]],ok:"Yes! The sweets dance to say thank you to Clara.",back:[14]},
+   {q:"How did Clara fill the table?",say:"How did Clara help to fill the party table?",ch:[["🏷️","She read the labels",1],["🎨","She painted pictures"],["🧹","She swept the floor"]],ok:"Yes! Clara read the labels, to find the right treats.",back:[12]},
+   {q:"How did the Fairy say hello?",say:"How did the Sugar Plum Fairy say hello?",ch:[["💃","With a twirl",1],["📯","With a loud horn"],["✉️","With a letter"]],ok:"Yes! She said hello with a twirl.",back:[6]}]}]},
+  {qz:[{k:"order",d:3,q:"What happened first?",say:"Can you put the story in order? Tap what happened first, then next, then last.",vs:[
+   {ch:[["⛵","The boat came"],["🧚","The Fairy came"],[CANE,"The candy canes danced"]],ok:"Yes! First the boat came. Next, the Sugar Plum Fairy came. Last, the candy canes danced.",back:[0,4,14]},
+   {ch:[["💃","The Fairy said hello"],["🎉","Everyone cheered"],["🍰","They filled the table"]],ok:"Yes! First the Sugar Plum Fairy said hello. Next, everyone cheered. Last, they filled the party table.",back:[6,8,12]},
+   {ch:[["🏰","They saw the palace"],["🐭","The Prince told the story"],["🍭","The sweets danced"]],ok:"Yes! First they saw the palace. Next, the Prince told the story of the battle. Last, the sweets danced.",back:[1,7,14]}]}]},
+  {song:"fairy",say:"What other surprises are waiting in the Land of Sweets? Find out next time!",hold:2500},
   {end:1}]}
 ];
 const GIFT_L=[["hat","🎩"],["sock","🧦"],["bell","🔔"],["bus","🚌"],["van","🚐"],["ship","🚢"],["duck","🦆"],["dog","🐶"],["pig","🐷"],["cat","🐱"],["hen","🐔"],["cup","☕"]],
@@ -1581,11 +1755,11 @@ async function line(t,run){setCap(t);STY.line=t;for(;;){await gate(run);if(run!=
 /* ---- the scene ---- */
 function flagsAt(c,k){const pg=CH[c].pages;let f=new Set();for(let i=0;i<=k;i++){const p=pg[i];if(p.set!=null)f=new Set(p.set.split(" ").filter(Boolean));if(p.add)p.add.split(" ").forEach(x=>f.add(x));if(p.rm)p.rm.split(" ").forEach(x=>f.delete(x))}return f}
 const songAt=(c,k)=>{const pg=CH[c].pages;for(let i=k;i>=0;i--)if("song" in pg[i])return pg[i].song;return null};
-function setFlags(f){STY.flags=new Set(f);$("stg").setAttribute("class",[...f].join(" "));if(f.has("held"))showHeld();if(f.has("rat")||f.has("fight")||f.has("throw"))showDrums()}
+function setFlags(f){STY.flags=new Set(f);$("stg").setAttribute("class",[...f].join(" "));if(f.has("held"))showHeld();if(f.has("rat")||f.has("fight")||f.has("throw"))showDrums();if(f.has("fed"))showTable()}
 function showDrums(){const w=STY.drumW||(STY.drumW=shuffle(SPELLW[0]).slice(0,3).map(x=>x[0]));w.forEach((x,i)=>setDrum(i,x))}
 function hl(c){const s=$("stg");s.classList.add(c);setTimeout(()=>s.classList.remove(c),2900)}
 function showHeld(){for(let i=0;i<3;i++)$("gift"+i).classList.add("gone");const h=STY.held||(STY.held=shuffle(giftPool()).slice(0,3).map(x=>x[1]));h.forEach((e,i)=>{const t=$("held"+i);if(t){t.textContent=e;t.classList.add("on")}})}
-function resetStage(){for(let i=0;i<6;i++){const g=$("gs"+i);if(g)g.classList.remove("on")}for(let i=0;i<3;i++){const g=$("gift"+i);g.classList.remove("open","gone","tagged");g.querySelector(".gm").style.transform="";g.querySelector(".gi").textContent="";g.querySelector(".tagw").textContent="";const h=$("held"+i);h.textContent="";h.classList.remove("on");$("dw"+i).textContent="";$("drum"+i).classList.remove("fixed","ask")}STY.held=null;STY.drumW=null}
+function resetStage(){for(let i=0;i<6;i++){const g=$("gs"+i);if(g)g.classList.remove("on")}for(let i=0;i<3;i++){const g=$("gift"+i);g.classList.remove("open","gone","tagged");g.querySelector(".gm").style.transform="";g.querySelector(".gi").textContent="";g.querySelector(".tagw").textContent="";const h=$("held"+i);h.textContent="";h.classList.remove("on");$("dw"+i).textContent="";$("drum"+i).classList.remove("fixed","ask")}STY.held=null;STY.drumW=null;STY.tbl=null;for(let i=0;i<3;i++){const t=$("tsl"+i);if(t){t.classList.remove("on");t.querySelector(".tsw").innerHTML=""}}}
 const GPOS=[[548,394],[612,404],[676,392]];
 function focusGift(i,w){const g=$("gift"+i);g.classList.add("tagged");g.querySelector(".tagw").textContent=w;g.querySelector(".gm").style.transform=`translate(${410-GPOS[i][0]}px,${378-GPOS[i][1]}px) scale(2.3)`}
 function openGift(i,e){const g=$("gift"+i);g.querySelector(".gi").textContent=e;g.classList.add("open")}
@@ -1595,11 +1769,11 @@ function giveGift(i){const g=$("gift"+i);g.classList.add("gone");const h=$("held
 function taskUI(o){STY.task=!!o;$("sPlay").classList.toggle("tasking",!!o);$("sTask").hidden=!o;$("sCap").hidden=!!o;MB.duck(o?2:0);const bd=$("sBoard");clearTimeout(STY.peekT);
  if(!o){$("sCh").innerHTML="";$("sWord").innerHTML="";bd.hidden=true;bd.innerHTML="";STY.tapW=null;STY.counting=false;return}
  $("sAsk").innerHTML=(o.pips?`<span class="pips" aria-label="Level ${o.pips} of 3">${[1,2,3].map(i=>`<i${i<=o.pips?' class="on"':""}></i>`).join("")}</span>`:"")+capHTML(o.ask||"");
- $("sWord").hidden=!o.word;$("sWord").className="sword"+(o.wcls?" "+o.wcls:"");if(o.word)$("sWord").innerHTML=wordHTML(o.word)+(o.nohop?"":'<svg class="hop" id="sHop" aria-hidden="true"><use href="#frog"/></svg>');
+ $("sWord").hidden=!(o.word||o.wordH);$("sWord").className="sword"+(o.wcls?" "+o.wcls:"");if(o.word||o.wordH)$("sWord").innerHTML=(o.wordH||wordHTML(o.word))+(o.nohop?"":'<svg class="hop" id="sHop" aria-hidden="true"><use href="#frog"/></svg>');
  bd.hidden=!o.board;bd.innerHTML=o.board||"";
  $("sCh").innerHTML=(o.ch||[]).map(c=>`<button class="ch ${c.cls||""}" data-v="${esc(String(c.v))}"${c.off?" disabled":""}${c.aria?` aria-label="${esc(c.aria)}"`:""}>${c.html}</button>`).join("");$("sMsg").textContent="";if(o.word&&!o.nohop)requestAnimationFrame(()=>sHop(-1))}
 function sHop(i){const hop=$("sHop");if(!hop)return;const sn=[...$("sWord").querySelectorAll(".snd")],t=i<0?sn[0]:sn[i];if(!t)return;hop.style.transform=`translate(${t.offsetLeft+t.offsetWidth/2-hop.offsetWidth/2}px,${i<0?2:-4}px)`}
-function sFred(){const sn=[...$("sWord").querySelectorAll(".snd")];sn.forEach((s,i)=>setTimeout(()=>{sn.forEach(x=>x.classList.remove("on"));s.classList.add("on");sHop(i)},250+i*750));setTimeout(()=>{sn.forEach(x=>x.classList.add("on"));sHop(-1)},250+sn.length*750);setTimeout(()=>sn.forEach(x=>x.classList.remove("on")),1300+sn.length*750)}
+function sFred(sel=".snd"){const sn=[...$("sWord").querySelectorAll(sel)];sn.forEach((s,i)=>setTimeout(()=>{sn.forEach(x=>x.classList.remove("on"));s.classList.add("on");sHop(i)},250+i*750));setTimeout(()=>{sn.forEach(x=>x.classList.add("on"));sHop(-1)},250+sn.length*750);setTimeout(()=>sn.forEach(x=>x.classList.remove("on")),1300+sn.length*750)}
 const waitPick=()=>new Promise(res=>{STY.pick=v=>{STY.pick=null;res(v)}});
 const waitTaps=()=>new Promise(res=>{STY.tapI=0;STY.tapW=res});
 const SPELLW=[[["cat","🐱"],["dog","🐶"],["pig","🐷"],["hat","🎩"],["sun","☀️"],["bus","🚌"],["bed","🛏️"],["fox","🦊"],["box","📦"],["web","🕸️"],["van","🚐"],["map","🗺️"],["pen","🖊️"],["nut","🌰"]],
@@ -1661,7 +1835,44 @@ const TASK={
     const part=R0.t.length>1&&R0.t.includes(p.v);$("sMsg").textContent=part?"Look for the letters together!":"Nearly! Look for this sound.";
     await line(part?"That one has just one letter. Look for the letters that go together!":"Not that one. Look for the snowflakes with this sound.",run)}
    ding();burst(14);S.stars++;save();setStars();$("sMsg").textContent="⭐ "+pick(YAY);await sleep(800,run);
-   await line(r?"Hooray! All the stars are shining!":"Well done! Three snowflakes, and three stars are shining.",run);taskUI(null);await sleep(400,run)}}};
+   await line(r?"Hooray! All the stars are shining!":"Well done! Three snowflakes, and three stars are shining.",run);taskUI(null);await sleep(400,run)}},
+ async sweets(run){const b=base(),tb=STY.tbl=[];
+  if(S.story.only){shuffle(sweetsFor(b)).slice(0,3).forEach(([n],i)=>{const c=["red","pink","green"][(i+b)%3];tb.push([n,c]);setTimeout(()=>{if(run===STY.run)putSweet(i,n,c,true)},(300+i*700)*STY.fast)});
+   await line("The Sugar Plum Fairy fills the party table with treats.",run);return}
+  const d=qLevel(2),rounds=sweetRounds(b,d);
+  for(let r=0;r<3;r++){if(run!==STY.run)return;const R0=rounds[r];STY.cur={id:++STY.qn,k:"sweets",d,ans:R0.ans,n:3,label:R0.say};
+   taskUI({ask:R0.ask,word:R0.word,wordH:R0.html,wcls:R0.wcls,nohop:R0.nohop,pips:d,ch:R0.ch.map(([n,c])=>({v:plain(n)+"-"+c,html:sweetSvg(n,c),cls:"swt",aria:(b>=3?c+" ":"")+plain(n)}))});
+   await line(r?R0.next:R0.first,run);let miss=0;
+   for(;;){const p=await waitPick();if(!p||run!==STY.run)return;
+    if(p.v===R0.ans){p.b.classList.remove("glow");p.b.classList.add("right");$("sWord").querySelectorAll(".snd").forEach(x=>x.classList.add("on"));ding();burst(12);S.stars++;save();setStars();$("sMsg").textContent="⭐ "+pick(YAY);
+     putSweet(r,R0.n,R0.c,true);tb.push([R0.n,R0.c]);FX.pop();await sleep(800,run);break}
+    p.b.classList.add("wrong");p.b.disabled=true;boop();miss++;
+    const [wn,wc]=p.v.split("-"),sameN=b>=3&&wn===plain(R0.n),sameC=b>=3&&wc===R0.c;
+    if(miss>=2){const nx=[...$("sCh").querySelectorAll(".ch")].find(x=>!x.disabled&&x.dataset.v===R0.ans);if(nx)nx.classList.add("glow")}
+    $("sMsg").textContent=sameN?"Look at the colour!":sameC?"Now read what it is!":"Nearly! Fred Talk it.";sFred(R0.fsel);
+    await line(sameN?`That one is ${wc}. Look at the colour, and Fred Talk it.`:sameC?`That one is ${wn==="egg"?"an":"a"} ${wn}. Read what it is, and Fred Talk it.`:"Nearly! Let's Fred Talk the label, then try again.",run)}
+   await line(R0.ok,run);taskUI(null);await sleep(300,run)}
+  await line("The party table is ready! Thank you, Clara!",run)}};
+/* chapter 5's party table: read each label and find the treat it names. A word to begin with, then "a red bun", then a whole sentence, as her stage allows */
+const SWEETS=[["bun",1],["e-gg",1],["cup",1],["hat",1],["box",1],["jug",1],["mint",2],["plum",2],["sweet",3],["tart",3]];
+/* which treats she reads, in step with the rest of the app: 3 sounds in Terms 1-2, 4 sounds (mint, plum) in Terms 3-4, Set 2 sounds (sweet, tart) in Terms 5-6 */
+const sweetsFor=b=>SWEETS.filter(x=>x[1]<=(b<=2?1:b<=4?2:3));
+function putSweet(i,n,c,pop){const s=$("tsl"+i);if(!s)return;s.querySelector(".tsw").innerHTML=`<g transform="scale(.66)">${sweetInner(n,SWC[c]||c)}</g>`;s.classList.remove("on");if(pop){void s.getBoundingClientRect();s.classList.add("on")}}
+function showTable(){if(!STY.tbl){const o=R(3);STY.tbl=shuffle(sweetsFor(base())).slice(0,3).map((x,i)=>[x[0],["red","pink","green"][(i+o)%3]])}
+ STY.tbl.forEach(([n,c],i)=>{const s=$("tsl"+i);if(s&&!s.querySelector(".tsw").firstChild)putSweet(i,n,c,false)})}
+function sweetRounds(b,d){const nouns=sweetsFor(b).map(x=>x[0]),named=["red","pink","green"],REDW=new Set(RED0.map(w=>w.toLowerCase())),an=w=>/^[aeiou]/.test(plain(w))?"an":"a";
+ return shuffle(nouns).slice(0,3).map(n=>{const others=shuffle(nouns.filter(x=>x!==n)),c=pick(named),N=plain(n);let ch,o;
+  if(b<=2){let ds=others.slice(0,2);if(d>=3){const f=others.find(x=>plain(x)[0]===N[0]);if(f)ds=[f,others.find(x=>x!==f)]}
+   const cs=shuffle(Object.keys(SWC).filter(x=>x!==c));ch=[[n,c],[ds[0],cs[0]],[ds[1],cs[1]]];
+   o={word:n,html:null,wcls:"",nohop:0,fsel:".snd",ask:"Read the label. Which one is it?",first:"The Sugar Plum Fairy has made a label for each plate. Read the label, and find the right one. You can Fred Talk it!",next:"Read the next label. Which one is it?",say:N,ok:`Yes! ${cap1(an(n))} ${N}!`}}
+  else{const oc=shuffle(named.filter(x=>x!==c));ch=d<=1?[[n,c],[others[0],oc[0]],[others[1],oc[1]]]:d===2?[[n,c],[n,oc[0]],[others[0],pick(named)]]:[[n,c],[n,oc[0]],[others[0],c]];
+   const tpl=b===3?"a {c} {n}":pick(["I can see a {c} {n}.","I want a {c} {n}.","Look at the {c} {n}.","The {n} is {c}."]),say=plain(tpl.replace("{c}",c).replace("{n}",n));
+   const html=tpl.split(" ").map(t=>{const key=/\{[cn]\}/.test(t),w=t.replace("{c}",c).replace("{n}",n),pn=/[.!?]$/.test(w)?w.slice(-1):"",core=pn?w.slice(0,-1):w;
+    return REDW.has(plain(core).toLowerCase())?`<span class="sw rw">${esc(core)}${pn}</span>`:`<span class="sw${key?" key":""}">${wordHTML(core)}${pn?`<span class="pn">${pn}</span>`:""}</span>`}).join("");
+   o={word:null,html,wcls:"sent"+(b===3?" short":""),nohop:1,fsel:".key .snd",ask:b===3?"Read the label. Which one is it?":"Read the sentence. Which one is it?",
+    first:b===3?"The Sugar Plum Fairy has made a label for each plate. Read the colour, and what it is. Which one is it?":"The Sugar Plum Fairy has written a sentence for each plate. Read it, and find the right one!",
+    next:b===3?"Read the next label. Which one is it?":"Read the next sentence. Which one is it?",say,ok:b===3?`Yes! ${cap1(say)}!`:`Yes! ${say}`}}
+  return Object.assign(o,{n,c,ans:N+"-"+c,ch:shuffle(ch)})})}
 /* the snowflakes' sounds: single letters, then special friends, then Set 2 sounds, as her stage allows */
 const S2CUE={ay:"play",ee:"tree",igh:"light",ow:"snow",oo:"moon",ar:"star",or:"fork",air:"chair",ir:"bird",ou:"cloud",oy:"toy"};
 const SNOWL=["m","a","s","d","t","i","n","p","g","o","c","k","u","b","f","e","l","h","r","j","v","y","w","z"],SNOWSF=["sh","ch","th","ng","nk","qu"],SHAPEC=[["b","d","p"],["n","u","m","h"],["i","l","j"]];
@@ -1680,14 +1891,15 @@ function snowRound(kind,d,used){const b=base(),fresh1=L=>{const f=L.filter(x=>!u
 const SQS=[[["star","⭐","s"],["sock","🧦","s"],["candle","🕯️","c"],["hat","🎩","h"],["bell","🔔","b"],["drum","🥁","d"],["lolly","🍭","l"],["teddy","🧸","t"],["cake","🍰","c"],["sweets","🍬","s"]],
  [["box","📦","b"],["doll","🪆","d"],["moon","🌙","m"],["bed","🛏️","b"],["key","🔑","k"],["orange","🍊","o"],["teddy","🧸","t"],["lolly","🍭","l"],["candle","🕯️","c"]],
  [["mouse","🐭","m"],["drum","🥁","d"],["crown","👑","c"],["snowman","⛄","s"],["moon","🌙","m"],["sock","🧦","s"],["bell","🔔","b"],["teddy","🧸","t"],["key","🔑","k"]],
- [["snowman","⛄","s"],["sledge","🛷","s"],["moon","🌙","m"],["penguin","🐧","p"],["fox","🦊","f"],["boot","👢","b"],["boat","⛵","b"],["nut","🌰","n"],["tree","🌲","t"]]];
+ [["snowman","⛄","s"],["sledge","🛷","s"],["moon","🌙","m"],["penguin","🐧","p"],["fox","🦊","f"],["boot","👢","b"],["boat","⛵","b"],["nut","🌰","n"],["tree","🌲","t"]],
+ [["lolly","🍭","l"],["cake","🍰","c"],["sweets","🍬","s"],["doughnut","🍩","d"],["biscuit","🍪","b"],["milk","🥛","m"],["pie","🥧","p"],["honey","🍯","h"],["fairy","🧚","f"],["grapes","🍇","g"],["nut","🌰","n"]]];
 const SQX=[["apple","🍎","a"],["egg","🥚","e"],["umbrella","☂️","u"],["fox","🦊","f"],["pig","🐷","p"],["rocket","🚀","r"],["van","🚐","v"],["web","🕸️","w"],["zebra","🦓","z"],["yo-yo","🪀","y"],["tent","⛺","t"],["dog","🐶","d"],["sun","☀️","s"],["lion","🦁","l"],["goat","🐐","g"],["nose","👃","n"],["kite","🪁","k"],["horse","🐴","h"],["octopus","🐙","o"]];
 const SNEAR=[["c","k"],["b","d","p"],["m","n"],["f","v"],["s","z"]],sNear=(a,b)=>a===b||SNEAR.some(g=>g.includes(a)&&g.includes(b));
 const SQW=[["hat","🎩",0],["box","📦",0],["bed","🛏️",0],["sock","🧦",0],["bell","🔔",0],["doll","🪆",0],["nut","🌰",0],["fox","🦊",0],["cat","🐱",0],["dog","🐶",0],["pig","🐷",0],["bus","🚌",0],["sun","☀️",0],["van","🚐",0],["web","🕸️",0],
  ["drum","🥁",1],["frog","🐸",1],["tent","⛺",1],["crab","🦀",1],["milk","🥛",1],["nest","🪺",1],["hand","✋",1],["duck","🦆",1],["clock","🕰️",1],["flag","🚩",1],
  ["ship","🚢",2],["fish","🐟",2],["moon","🌙",2],["star","⭐",2],["tree","🎄",2],["boot","👢",2],["book","📖",2],["car","🚗",2],["chick","🐤",2],["sheep","🐑",2],["light","💡",2]];
 const SRED=["Clara is sad.","Go to bed, Fritz!","We can see the tree.","She has a doll.","No, no! said the Mouse King.","The box is so big.","He is my Nutcracker.","Do you like the drum?","The mice ran by me.","Come and see the snow!"];
-const PATS={chain:[["🟥","red"],["🟨","yellow"],["🟩","green"],["🟦","blue"]],dance:[["💃","dancer"],["💂","soldier"],["🪆","doll"]],snow:[["❄️","snowflake"],["⭐","star"],["🌲","tree"]]};
+const PATS={chain:[["🟥","red"],["🟨","yellow"],["🟩","green"],["🟦","blue"]],dance:[["💃","dancer"],["💂","soldier"],["🪆","doll"]],snow:[["❄️","snowflake"],["⭐","star"],["🌲","tree"]],sweets:[["🍭","lolly"],["🍬","sweet"],["🧁","cupcake"]]};
 const SHAPEQ={tree:[["triangle","What shape is the Christmas tree?","Yes! The tree is a triangle, with three sides and three corners."],["star","What shape is on top of the tree?","Yes! It is a star, with five points."]]};
 const SHINT={circle:"A circle is round, with no corners.",square:"A square has four sides, all the same.",triangle:"A triangle has three sides, and three corners.",rectangle:"A rectangle has four sides. Two are long, and two are short.",oval:"An oval is like a stretched circle, the shape of an egg.",star:"A star has five points.",heart:"A heart is the shape of a love heart.",hexagon:"A hexagon has six sides."};
 const numW=n=>(NW[n]||[String(n)])[0],countW=n=>Array.from({length:n},(_,i)=>numW(i+1)).join(", ");
@@ -1847,7 +2059,7 @@ const unlocked=i=>i===0||S.story.any||S.story.done[i-1]||S.story.done[i];
 function drawSMenu(fresh){$("sTreeBox").innerHTML=treeSVG(fresh);const t=contTarget(),n=Object.keys(S.story.done).length;
  $("sCont").lastChild.textContent=!t?"Watch it again":t[1]>0?"Carry on with the story":t[0]===0?"Start the story":`Chapter ${t[0]+1}`;
  $("sHi").textContent=!t?"You've seen every chapter so far!":n?`${n} decoration${n>1?"s":""} on our tree!`:"Watch the story and decorate our tree!";
- $("sTiles").style.setProperty("--cols",Math.max(3,Math.min(4,CH.length)));$("sTiles").innerHTML=CH.map((ch,i)=>`<button class="stile${S.story.done[i]?" done":""}${unlocked(i)?"":" lock"}" data-c="${i}"><i>${i+1}</i><b>${unlocked(i)?ch.ico:"🔒"}</b><span>${esc(ch.t)}</span></button>`).join("")
+ $("sTiles").className="stiles n"+CH.length;$("sTiles").innerHTML=CH.map((ch,i)=>`<button class="stile${S.story.done[i]?" done":""}${unlocked(i)?"":" lock"}" data-c="${i}"><i>${i+1}</i><b>${unlocked(i)?ch.ico:"🔒"}</b><span>${esc(ch.t)}</span></button>`).join("")
   +`<p class="ssoon">🌙 More chapters soon</p>`}
 function storyMenu(fresh){sStop();show("story");$("sMenu").hidden=false;$("sPlay").hidden=true;drawSMenu(fresh);fit()}
 function sContinue(){const t=contTarget()||[0,0],later=t[1]===0&&t[0]>0&&S.story.done[t[0]-1]&&Date.now()-S.story.t>30*60*1000;runChapter(t[0],t[1],later)}

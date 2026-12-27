@@ -14,9 +14,11 @@ The car brands own their logos and trademarks; this is a personal, non-commercia
 
 An interactive Nutcracker story in a toy theatre, told in short chapters. Each chapter has music,
 a reading task (gift tags, sound buttons, spelling words for the soldiers' drums, catching the
-snowflakes that show a sound), then 7 to 10 questions mixing phonics, maths and the story, then a
-decoration for the story's Christmas tree. Chapters 1 to 4 are ready (The party, Uncle Drosselmeyer,
-The Mouse King, The Snowflakes); more are coming.
+snowflakes that show a sound, reading the labels on the Sugar Plum Fairy's party table), then 7 to 10
+questions mixing phonics, maths and the story, then a decoration for the story's Christmas tree.
+Chapters 1 to 5 are ready (The party, Uncle Drosselmeyer, The Mouse King, The Snowflakes, The Land of
+Sweets); more are coming. The party-table labels follow her stage: one word to Fred Talk at first,
+then a colour and a word ("a red bun"), then a short sentence with its red words in red.
 
 The phonics and maths questions are made fresh each time (new numbers, pictures, sounds and
 words). Each story question, story-order question and recap comes in three versions, and each play
@@ -29,7 +31,8 @@ A wrong story answer replays that part of the story.
 
 The tunes are short music-box arrangements of Tchaikovsky's *The Nutcracker* (the March, the dolls'
 waltz, Clara's lullaby, Drosselmeyer's entrance, the growing Christmas tree, the battle with the
-mice, the pine forest and the Waltz of the Snowflakes), taken from Tchaikovsky's own simplified piano
-arrangement of the ballet, which is in the public domain
+mice, the pine forest, the Waltz of the Snowflakes, the Dance of the Sugar Plum Fairy and the
+Trepak), taken from Tchaikovsky's own simplified piano arrangement of the ballet, which is in the
+public domain
 ([IMSLP](https://imslp.org/wiki/The_Nutcracker,_Op.71_(Tchaikovsky,_Pyotr)), arrangement for piano).
 All the pictures are drawn in the page.
