@@ -665,7 +665,9 @@ const S2_L=[S2IDS.slice(0,8),S2IDS.slice(0,8),S2IDS];
 const DGW_L=[DGW.slice(0,15),DGW,DGW];
 const SHAPE_L=[["circle","square","triangle","rectangle"],["circle","square","triangle","rectangle","oval","star","heart"],Object.keys(SHAPES)];
 const PAT_L=[["AB"],["AB","AB","AAB","ABB"],["AB","AAB","ABB","ABC"]];
-const subMax=()=>term("sub")>=2?10:(S.stage==="auto"&&TY===2026&&TM===8?3:5);
+/* quick look: up to 3 in her first month, 5 in Term 1, then 6 at most, and mostly 1 to 5 */
+const subMax=()=>term("sub")>=2?6:(S.stage==="auto"&&TY===2026&&TM===8?3:5);
+const subPick=mx=>{const w=[.6,1,1.2,1.2,1.2,.7].slice(0,mx);let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++)if((r-=w[i])<0)return i+1;return mx};
 function track(first){if(!S.adapt||!gid)return "";const h=(S.hist[gid]=(S.hist[gid]||[]).concat(first?1:0).slice(-6)),o=S.off[gid]||0;
  const car=G[gid].g==="car";
  if(h.length>=6&&h.every(Boolean)&&(car?o<2:term(gid)<6&&o<1)){S.off[gid]=o+1;S.hist[gid]=[];return "up"}
@@ -678,7 +680,7 @@ function layout(n){const kinds=["frame"];if(n<=6)kinds.push("dice","dice");if(n>
  if(k==="dice"){box.push([90,20,140,140]);DICE[n].forEach(([x,y])=>pts.push([90+x*1.4,20+y*1.4]))}
  else if(k==="pair"){box.push([15,20,140,140],[165,20,140,140]);DICE[5].forEach(([x,y])=>pts.push([15+x*1.4,20+y*1.4]));DICE[n-5].forEach(([x,y])=>pts.push([165+x*1.4,20+y*1.4]))}
  else if(k==="line"){const sp=56,x0=160-(n-1)*sp/2;for(let i=0;i<n;i++)pts.push([x0+i*sp,90])}
- else if(k==="frame"){const rows=subMax()>5?2:1,y0=rows===2?38:64;for(let r=0;r<rows;r++)for(let c=0;c<5;c++)box.push([30+c*52,y0+r*52,52,52,1]);for(let i=0;i<n;i++)pts.push([56+(i%5)*52,y0+26+(i/5|0)*52])}
+ else if(k==="frame"){const rows=n>5?2:1,y0=rows===2?38:64;for(let r=0;r<rows;r++)for(let c=0;c<5;c++)box.push([30+c*52,y0+r*52,52,52,1]);for(let i=0;i<n;i++)pts.push([56+(i%5)*52,y0+26+(i/5|0)*52])}
  else{let t=0;while(pts.length<n&&t++<3000){const p=[40+Math.random()*240,30+Math.random()*120];if(pts.every(q=>Math.hypot(p[0]-q[0],p[1]-q[1])>50))pts.push(p)}}
  return {box,pts}}
 function countSvg(n){const {box,pts}=layout(n),frog=Math.random()<.5,col=pick(COLS);
@@ -784,7 +786,7 @@ const G={
    choices:shuffle([t,...ds]).map(c=>({v:c.id,html:carWord(c),aria:c.n})),ctype:"wd",answer:t.id,
    onWin(){document.querySelectorAll("#choices .ch.right .snd").forEach(x=>x.classList.add("on"))}}}},
  sub:{n:"How many?",g:"math",c:"#2f7fd6",tp:'<svg viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="12" fill="#fff"/><g fill="#2f7fd6"><circle cx="17" cy="17" r="7"/><circle cx="43" cy="17" r="7"/><circle cx="30" cy="30" r="7"/><circle cx="17" cy="43" r="7"/><circle cx="43" cy="43" r="7"/></g></svg>',make(){
-  const mx=subMax(),n=fresh("sub",()=>1+R(mx));
+  const mx=subMax(),n=fresh("sub",()=>subPick(mx));
   return {prompt:"Quick look! How many?",talk:"Quick look! How many?",board:countSvg(n),peek:1,mic:1,num:1,accept:numAcc(n),choices:Array.from({length:mx},(_,i)=>({v:i+1,html:i+1})),ctype:"numpad",answer:n,say:String(n),key:"sub:"+n}}},
  numwrite:{n:"Write numbers",g:"math",c:"#e46a1c",tp:'<span style="border-bottom:4px dashed #fff;padding:0 6px">5</span>',make(){const n=deal("numwrite",NUMS);
   return {prompt:NRHYME[n],talk:`Let's write ${n}. ${NRHYME[n]}`,trace:n,hear:NRHYME[n],say:NRHYME[n],key:"nwrite:"+n}}},
@@ -1037,7 +1039,7 @@ function voiceWin(){if(!listening)return;stopListen();correct(null)}
 /* grown-ups */
 const fill=()=>{$("redList").value=S.red.join(", ");$("greenList").value=S.green.join(", ");$("stageSel").value=S.stage;$("flash").value=S.flash;$("adapt").checked=S.adapt;$("talk").checked=S.talk;
  const adj=Object.entries(G).filter(([id])=>S.off[id]).map(([id,g])=>`${g.n} ${S.off[id]>0?"stepped up":"eased back"}`);
- $("stageInfo").innerHTML=`<p>Reception, <b>${TERMS[base()-1]}</b>${S.stage==="auto"?" (worked out from today's date, using approximate Bristol term dates for 2026 to 2027)":" (chosen by you)"}. The games follow St John's EYFS plans: Red Words Sets 1 and 2 in the autumn, Sets 3 and 4 in the spring, Set 5 in the summer. In maths: subitising to 5 in Term 1 and to 10 from Term 2; part, part, whole from Term 3; bonds to 10 and doubling from Term 4; adding and taking away from Term 5; counting to 20 in Terms 5 and 6.${TY>2027||TY===2027&&TM>=8?" She has now moved on from Reception, so the games stay at Term 6 level.":""}</p><p>${S.adapt?(adj.length?"Adjusted to how she's doing: "+esc(adj.join(", "))+".":"No games adjusted yet. A game steps up after 6 first-time right answers in a row, and eases back if she's finding it hard."):"Adjusting is off."}</p>`;
+ $("stageInfo").innerHTML=`<p>Reception, <b>${TERMS[base()-1]}</b>${S.stage==="auto"?" (worked out from today's date, using approximate Bristol term dates for 2026 to 2027)":" (chosen by you)"}. The games follow St John's EYFS plans: Red Words Sets 1 and 2 in the autumn, Sets 3 and 4 in the spring, Set 5 in the summer. In maths: subitising (Quick look) to 5 in Term 1, then up to 6 from Term 2, mostly 1 to 5; part, part, whole from Term 3; bonds to 10 and doubling from Term 4; adding and taking away from Term 5; counting to 20 in Terms 5 and 6.${TY>2027||TY===2027&&TM>=8?" She has now moved on from Reception, so the games stay at Term 6 level.":""}</p><p>${S.adapt?(adj.length?"Adjusted to how she's doing: "+esc(adj.join(", "))+".":"No games adjusted yet. A game steps up after 6 first-time right answers in a row, and eases back if she's finding it hard."):"Adjusting is off."}</p>`;
  const li=(label,n)=>`<li class="${n?"y":""}">${esc(label)}${n?`<small>★${n}</small>`:""}</li>`;
  const words=(pre,list)=>`<ul class="prog">${list.map(w=>li(plain(w),S.got[pre+plain(w).toLowerCase()]||0)).join("")}</ul>`;
  $("progress").innerHTML=`<p>Stars by game: ${Object.entries(G).map(([id,g])=>`${g.n} ${S.gs[id]||0}`).join(" · ")}</p><p><b>Red words</b> (green means read correctly)</p>${words("red:",S.red)}<p><b>Green words</b></p>${words("green:",S.green)}<p><b>Speed Sounds (Set 1)</b></p><ul class="prog">${SOUNDS1.map(s=>li(s[0],S.got["sound:"+s[0]]||0)).join("")}</ul><p><b>Special friends</b></p><ul class="prog">${DGS.map(d=>li(d,(S.got["dg:"+d]||0)+(S.got["dgw:"+d]||0))).join("")}</ul><p><b>Set 2 sounds</b></p><ul class="prog">${S2IDS.map(d=>li(d==="oo2"?"oo (book)":d==="oo"?"oo (moon)":d,S.got["set2:"+d]||0)).join("")}</ul><p><b>Car badges</b> (just for fun; harder ones unlock as she gets them right)</p><ul class="prog">${CARS.map(c=>li(c.n,S.got["car:"+c.id]||0)).join("")}</ul>`};
