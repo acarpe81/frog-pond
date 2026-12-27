@@ -13,10 +13,13 @@ The car brands own their logos and trademarks; this is a personal, non-commercia
 ## Enjoy the story
 
 An interactive Nutcracker story in a toy theatre, told in short chapters. Each chapter has music,
-a reading task (gift tags, sound buttons, spelling words for the soldiers' drums), then 7 to 9
-questions mixing phonics, maths and the story, then a decoration for the story's Christmas tree.
-Chapters 1 to 3 are ready (The party, Uncle Drosselmeyer, The Mouse King); more are coming.
+a reading task (gift tags, sound buttons, spelling words for the soldiers' drums, catching the
+snowflakes that show a sound), then 7 to 10 questions mixing phonics, maths and the story, then a
+decoration for the story's Christmas tree. Chapters 1 to 4 are ready (The party, Uncle Drosselmeyer,
+The Mouse King, The Snowflakes); more are coming.
 
+The phonics and maths questions are made fresh each time (new numbers, pictures, sounds and
+words), while the story questions stay the same but shuffle their answers.
 The questions use the same stage settings as the rest of the app (her term, red word sets, number
 range, Quick look time) and get harder through each chapter. Each shows 1 to 3 dots for how hard it
 is. By default the level also moves with her answers: up after four first-try answers in a row, down
@@ -25,7 +28,7 @@ A wrong story answer replays that part of the story.
 
 The tunes are short music-box arrangements of Tchaikovsky's *The Nutcracker* (the March, the dolls'
 waltz, Clara's lullaby, Drosselmeyer's entrance, the growing Christmas tree, the battle with the
-mice and the pine forest), taken from Tchaikovsky's own simplified piano
+mice, the pine forest and the Waltz of the Snowflakes), taken from Tchaikovsky's own simplified piano
 arrangement of the ballet, which is in the public domain
 ([IMSLP](https://imslp.org/wiki/The_Nutcracker,_Op.71_(Tchaikovsky,_Pyotr)), arrangement for piano).
 All the pictures are drawn in the page.

@@ -226,11 +226,11 @@ html.stry .wrap{max-width:1280px}
 .scont{display:flex;align-items:center;justify-content:center;gap:12px;min-height:clamp(64px,11dvh,104px);border-radius:28px;background:var(--green);color:#fff;font-size:clamp(22px,4dvh,34px);font-weight:700;box-shadow:0 8px 0 var(--greend);padding:8px 20px;line-height:1.1}
 .scont:active{transform:translateY(5px);box-shadow:0 3px 0 var(--greend)}
 .scont svg{width:1.1em;height:1.1em;flex:none}
-.stiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4dvh,14px)}
+.stiles{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:clamp(8px,1.4dvh,14px)}
 .stile{position:relative;border-radius:24px;background:#fff8ec;color:#3a2030;box-shadow:0 6px 0 #c9a88a;min-height:clamp(92px,17dvh,170px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;text-align:center;transition:transform .12s}
 .stile:active{transform:translateY(4px);box-shadow:0 2px 0 #c9a88a}
 .stile b{font:700 clamp(28px,5.2dvh,50px)/1 Fredoka,sans-serif}
-.stile span{font-size:clamp(14px,2.3dvh,19px);font-weight:600;line-height:1.15}
+.stile{container-type:inline-size}.stile span{font-size:clamp(11px,min(2.3dvh,12.5cqi),19px);font-weight:600;line-height:1.15}
 .stile i{position:absolute;top:6px;left:10px;font-style:normal;font-size:clamp(12px,1.8dvh,15px);font-weight:700;color:#9a6a3a}
 .stile.done::after{content:"✓";position:absolute;top:-8px;right:-6px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font:700 18px/30px Fredoka,sans-serif;box-shadow:0 2px 0 var(--greend)}
 .stile.lock{opacity:.6}.stile.lock b{filter:grayscale(1)}
@@ -322,6 +322,7 @@ html.stry .wrap{max-width:1280px}
 .sdone .row button.main{background:var(--green);color:#fff;box-shadow:0 5px 0 var(--greend)}
 input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
 @media(max-width:700px){.smenu{grid-template-columns:minmax(0,1fr)}.stree svg{max-height:33dvh}.stiles{gap:8px}}
+@media(orientation:portrait) and (min-width:701px){.smenu{grid-template-columns:minmax(0,1fr)}.stree svg{max-height:40dvh}}
 @media(orientation:landscape) and (max-height:560px){
  #sPlay{flex-direction:row;flex-wrap:wrap;align-items:flex-start;align-content:flex-start}
  .theatre,#sPlay.tasking .theatre{width:min(60vw,calc((100dvh - 96px)*16/9))}
@@ -465,6 +466,51 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
 #forest{transform:translateY(-470px);transition:transform 2.8s cubic-bezier(.45,0,.2,1)}#stg.forest #forest{transform:none}
 #stg .sn2{fill:#fff;animation:fall2 8s linear infinite}
 @keyframes fall2{from{transform:translate(0,0)}to{transform:translate(24px,480px)}}
+/* chapter 4: the snowflakes dance, the snow storm, the guide stars, the river and the walnut boat */
+#stg.c4 #pspk{display:none}
+#stg.clara.watch #clara{transform:translate(-200px,-8px);transition:transform 3s ease-in-out,opacity .8s}
+#stg.prince.watch #prince{transform:translate(-190px,-30px);transition:transform 3s ease-in-out,opacity .8s}
+#sdance .sdw{opacity:0;transform:translateY(-320px);transition:transform 3.2s cubic-bezier(.2,.8,.3,1),opacity 1.6s}
+#stg.dancers #sdance .sdw{opacity:1;transform:none}
+#stg.dancers #sdance .dz{animation:dsway calc(var(--beat)*6) ease-in-out infinite}
+#stg.dancers #sdance .dspin{animation:dspin calc(var(--beat)*6) ease-in-out infinite}
+#stg.dancers #sdance>g:nth-child(even) .dz{animation-direction:reverse}
+#stg.dancers #sdance>g:nth-child(even) .dspin{animation-delay:calc(var(--beat)*-3)}
+#stg.hlSnow #sdance .pp,#stg.hlBoat #boatG .rock2{animation:hl .7s ease-in-out 4}
+#fog{opacity:0;transition:opacity 2.2s;pointer-events:none}#stg.storm #fog{opacity:.55}
+#flurry{opacity:0;transition:opacity 1.6s;pointer-events:none}#stg.flurry #flurry{opacity:1}
+#stg .fk{transform-box:fill-box;transform-origin:50% 50%}
+#stg.flurry .fk{animation:fall3 6s linear infinite}#stg.flurry.storm .fk{animation-duration:2.4s!important}
+@keyframes fall3{from{transform:translate(0,0) rotate(0) scale(var(--s))}to{transform:translate(46px,520px) rotate(200deg) scale(var(--s))}}
+#gstars{opacity:0;transition:opacity 1.2s}#stg.gst #gstars,#stg.path #gstars{opacity:1}
+#gstars .gs{transform-box:fill-box;transform-origin:50% 50%}
+#gstars .st{transition:fill .5s}#gstars .gg{opacity:0;transition:opacity .6s}
+#gstars .gs.on .st,#stg.path #gstars .st{fill:#ffe27a}
+#gstars .gs.on .gg,#stg.path #gstars .gg{opacity:1}
+#gstars .gs.on{animation:pop2 .7s cubic-bezier(.3,1.6,.5,1)}
+#stg.path #gstars .gs{animation:twk 1.6s ease-in-out infinite alternate}#stg.path #gs1,#stg.path #gs3,#stg.path #gs5{animation-delay:-.8s}
+@keyframes pop2{from{transform:scale(.3)}to{transform:scale(1)}}
+@keyframes twk{to{transform:scale(1.15) rotate(14deg)}}
+#river{opacity:0;transform:translateY(40px);transition:opacity 1.6s,transform 2.2s cubic-bezier(.3,.9,.35,1)}#stg.river #river{opacity:1;transform:none}
+#stg.river .shim{animation:shim 2.4s ease-in-out infinite alternate}@keyframes shim{to{transform:translateX(18px);opacity:.2}}
+#boatG{opacity:0;transform:translateX(-600px);transition:transform 5s cubic-bezier(.2,.75,.3,1),opacity 1s}
+#stg.boat #boatG{opacity:1;transform:none}
+#stg.boat.sail #boatG{transform:translateX(640px);transition:transform 9s ease-in}
+#boatG .riders{opacity:0;transition:opacity 1.2s}#stg.aboard #boatG .riders{opacity:1}
+#stg.clara.aboard #clara,#stg.prince.aboard #prince{opacity:0;transition:opacity 1.2s}
+#boatG .rock2{transform-box:fill-box;transform-origin:50% 85%;animation:rock2 2.6s ease-in-out infinite alternate}
+@keyframes rock2{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+#boatG .rip{transform-box:fill-box;transform-origin:50% 50%;animation:rip 1.8s ease-in-out infinite alternate}@keyframes rip{to{transform:scaleX(1.08);opacity:.15}}
+#sCh .ch.flk{position:relative;border-radius:50%;padding:0;background:radial-gradient(circle at 50% 42%,#fff 0,#e6f4ff 62%,#cfe7fb 100%);box-shadow:0 6px 0 #8fbfe0;color:#17386b;font:700 clamp(30px,min(8vw,5.2dvh),48px)/1 Andika,sans-serif;animation:flt 2.6s ease-in-out infinite alternate}
+#sCh .ch.flk:nth-child(2n){animation-delay:-1.3s}#sCh .ch.flk:nth-child(3n){animation-duration:3.2s}
+#sCh .ch.flk .fl{position:absolute;inset:7%;width:86%;height:86%;fill:none;stroke:#b5d8f2;stroke-width:1.5;stroke-linecap:round;pointer-events:none}
+#sCh .ch.flk span{position:relative;pointer-events:none}
+#sCh .ch.flk.right{background:radial-gradient(circle at 50% 42%,#fffbe3 0,#ffe27a 70%,#f5c842 100%);box-shadow:0 6px 0 #d9a400,0 0 16px 4px #ffe27a;color:#7a4a00;animation:none;transform:scale(.94);opacity:1}
+#sCh .ch.flk.right .fl{stroke:#fff6c8}
+#sCh .ch.flk.wrong{opacity:1;animation:wig .45s}
+#sCh .ch.flk.glow{animation:glw2 .7s ease-in-out infinite alternate}@keyframes glw2{to{box-shadow:0 0 0 6px #ffd23f,0 6px 0 #8fbfe0}}
+@keyframes flt{from{transform:translateY(-3px) rotate(-5deg)}to{transform:translateY(4px) rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){#stg .fk,#sCh .ch.flk{animation:none!important}}
 @media(prefers-reduced-motion:reduce){#stg.march .mk{display:none}#stg.march #clara,#stg.march #fritz,#stg.march #gGirl,#stg.march #gBoy{opacity:1}}
 @media(max-width:520px){.big2{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.big2>.big:not(.wide):not(.story){min-height:clamp(110px,19dvh,150px);padding:12px 8px}.big2>.big:not(.wide):not(.story) b{font-size:clamp(36px,6.5dvh,50px)}}
 .theatre.snap #stg *{transition:none!important}
@@ -1100,6 +1146,9 @@ const SONGS={
  mice:{bpm:132,tr:12,vel:[.9,.22],v:[ /* No. 7, the battle: bars 27 to 30, up high and squeaky for the mice */
   "B3:6 C4:6 B3:6 C4:6 B3:12 r:12 D4:6 E4:6 D4:6 E4:6 D4:12 r:12 B3:48 A3:12 r:36 B3:6 C4:6 B3:6 C4:6 B3:12 r:12 D4:6 E4:6 D4:6 E4:6 D4:12 r:12 E3:48 D3:12 r:36",
   rep("F2+A2:12",32)]},
+ snow:{bpm:150,tr:0,vel:[1,.34],v:[ /* No. 9, Waltz of the Snowflakes: bars 45 to 52, the light falling theme (the low E bass lifted an octave for the music box) */
+  "G5:12 G5:6 E5:6 G5:12 r:24 F#5:6 C#5:6 F#5:12 r:24 E5:6 C5:6 E5:12 r:24 E5:6 B4:6 E5:12 r:24 C5:6 A#4:6 C5:12 r:24 B4:6 G4:6 B4:12 r:24 G4:6 E4:6 G4:12 r:24 G4:6 E4:6 G4:12 r:24 G4:6 E4:6 G4:12 r:24 G4:6 D#4:6 G4:36 F#4:12 E4:12 r:12 G4:8 B4:8 E5:8 G5:8 B5:8 E6:8",
+  "B3+E4+G4:24 E3:12 r:12 A#3+C#4+E4:24 E3:12 r:12 A3+C4+E4:24 E3:12 r:12 G#3+B3+E4:24 E3:12 r:12 F#3+A#3+C4:24 E3:12 r:12 G3+B3:24 E3:12 r:12 D3+E3:24 E3:12 r:12 C#3+E3+A3:24 E3:12 r:12 C#3+E3+A#3:24 E3:12 r:12 B2+D#3+A3:24 E3:12 r:12 B2+D#3+A3:24 E3:12 r:12 E3+G3+B3:24 r:24"]},
  forest:{bpm:72,tr:12,vel:[1,.3,.4],v:[ /* No. 8, the snowy pine forest: bars 3 to 10 */
   "C4:24 D4:24 E4:24 D4:72 D4:24 E4:24 F4:24 E4:36 E4:12 F4:12 D4:12 E4:36 E4:12 F4:12 D4:12 E4:36 E4:12 F4:12 D4:12 E4:12 G4:12 C4:12 D4:12 E4:12 F4:12 E4:24 D4:48",
   rep("E3+G3:72",3)+" "+rep("E3+Bb3:72",3)+" F3+A3:72 F3+B3:72",
@@ -1147,7 +1196,7 @@ const MB=(()=>{let ctx=null,out=null,duck=null,rev=null,bus=null,timer=0,cur=nul
   bonk(){fx((t,b)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.setValueAtTime(640,t);o.frequency.exponentialRampToValueAtTime(170,t+.28);env(g,t,.55,.34);o.connect(g);g.connect(b);o.start(t);o.stop(t+.4);noise(t,.06,500,.7,.8,b,"lowpass")})}}})();
 const FX={bells:()=>MB.bells(3),bell1:()=>MB.bells(1),crack:()=>MB.crack(),knock:()=>MB.knock(),whoosh:()=>MB.whoosh(),
  sparkle:()=>MB.arp([81,85,88,93,97,100,105],.05),pop:()=>MB.arp([88,93,97,100],.06),fanfare:()=>MB.arp([72,76,79,84,88,91,96],.11,.8),
- bells12:()=>MB.bells(12,.62),drum:()=>MB.drum(),squeak:()=>MB.squeak(),bonk:()=>MB.bonk(),magic:()=>MB.arp([72,76,79,84,88,91,96,100,103,108],.08,.7)};
+ bells12:()=>MB.bells(12,.62),drum:()=>MB.drum(),squeak:()=>MB.squeak(),bonk:()=>MB.bonk(),magic:()=>MB.arp([72,76,79,84,88,91,96,100,103,108],.08,.7),flurry:()=>MB.arp([100,95,91,88,93,86,83,79,88,84],.17,.38),sail:()=>MB.arp([64,67,71,76,79,83,88,91,95,100],.11,.55)};
 
 /* ---- the cut-out puppets, all drawn here so each one can move on its own ---- */
 const sP=(d,f,x="")=>`<path d="${d}" fill="${f}"${x}/>`,sC=(cx,cy,r,f,x="")=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}"${x}/>`,
@@ -1279,6 +1328,27 @@ function forestBD(){const flakes=Array.from({length:34},(_,i)=>`<circle class="s
  return `<g id="forest">${sR(0,0,800,450,"url(#gSky)")}${[[90,60],[180,110],[300,50],[420,90],[520,40],[700,120],[760,50],[250,140]].map(([x,y])=>star5(x,y,4,"#fff6c8")).join("")}${sC(640,78,26,"#fff6c8")}${sC(631,71,24,"#22356d")}
  ${sP("M0 318Q200 262 410 306Q610 262 800 302V450H0Z","#cddcf2")}${[[70,330,1.15],[170,312,.8],[640,318,1.2],[735,330,.95],[560,300,.7],[250,300,.65]].map(([x,y,k])=>pine(x,y,k)).join("")}
  ${sP("M0 360Q250 318 520 352Q680 334 800 350V450H0Z","#b4c7e6")}${sP("M0 404Q300 384 560 400Q700 394 800 402V450H0Z","#a7bde0")}${flakes}${sR(0,0,800,8,"#e9b949")}</g>`}
+/* chapter 4: the snowflake dancers, the falling snow, the guide stars, the river and the walnut boat */
+const flakeD=r=>{const f=v=>v.toFixed(1);let d="";for(let i=0;i<6;i++){const a=i*Math.PI/3,c=Math.cos(a),s=Math.sin(a);d+=`M0 0L${f(c*r)} ${f(s*r)}`;const bx=c*r*.56,by=s*r*.56,l=r*.34;for(const t of [-1,1]){const a2=a+t*.8;d+=`M${f(bx)} ${f(by)}l${f(Math.cos(a2)*l)} ${f(Math.sin(a2)*l)}`}}return d};
+const FLK=flakeD(10);
+function snowDancer(sk,hc){let s=shadowE(20);
+ s+=sL("M-5-40L-7-5M5-40L7-5","#eef6ff",5)+sE(-8,-3,5,3,"#a9d6f5")+sE(8,-3,5,3,"#a9d6f5");
+ s+=sP("M-40-48Q-20-63 0-53Q20-63 40-48Q34-37 23-41Q12-33 0-39Q-12-33-23-41Q-34-37-40-48Z","#fff")+sP("M-33-50Q-16-58 0-52Q16-58 33-50Q20-45 0-46Q-20-45-33-50Z","#cfe9ff")+[[-24,-44],[-8,-41],[8,-41],[24,-44]].map(([x,y])=>sC(x,y,1.5,"#7fbfea")).join("");
+ s+=sP("M-9-83H9L8-50H-8Z","#e6f4ff")+sL("M-8-66H8","#9ad0ec",1.6);
+ s+=sL("M-8-80Q-30-104-6-133",sk,4.6)+sL("M8-80Q30-104 6-133",sk,4.6)+sC(-6,-134,3,sk)+sC(6,-134,3,sk);
+ s+=sR(-3,-89,6,7,sk)+sC(0,-99,13,sk)+sP("M-13-99C-14-115 14-115 13-99C9-107 3-108 0-106C-3-108-9-107-13-99Z",hc)+sC(0,-113,5.5,hc);
+ s+=`<path d="${flakeD(6.5)}" transform="translate(0 -122)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>`+sC(0,-122,1.9,"#9ad0ec");
+ s+=sC(-4.6,-99,1.7,"#2a1d1d")+sC(4.6,-99,1.7,"#2a1d1d")+sC(-3.9,-99.7,.6,"#fff")+sC(5.3,-99.7,.6,"#fff")+sC(-8,-94,2.7,"#ff8fa8",' opacity=".55"')+sC(8,-94,2.7,"#ff8fa8",' opacity=".55"')+sL("M-3-92q3 3 6 0","#9b3b3b",1.4);
+ return `<g class="pp"><g class="dz"><g class="dspin">${s}</g></g></g>`}
+function walnutBoat(riders){let s="";
+ s+=sP("M-86-30Q0-46 86-30Q0-16-86-30Z","#5a3518")+sL("M-86-30Q0-46 86-30","#e9b949",3.5);
+ s+=sL("M44-27V-128","#6d4527",4)+sP("M48-124L48-38L104-46Z","#fff8ec")+sP("M48-98V-84L92-76Z","#9ad0ec")+sP("M44-131l24 7-24 7z","#e2363b");
+ s+=riders;
+ s+=sP("M-86-30Q0-16 86-30Q88 14 0 22Q-88 14-86-30Z","#a86b32");
+ s+=["M-72-25Q-68 4-38 13","M-42-23Q-40 8-12 19","M-8-23Q-6 10 18 19","M26-23Q30 6 52 13","M58-25Q64 0 76 5"].map(d=>sL(d,"#7a4a1f",2.4,' opacity=".7"')).join("");
+ s+=sL("M-86-30Q0-16 86-30","#f2c14e",4.5)+sC(-86,-30,4,"#f2c14e")+sC(86,-30,4,"#f2c14e");
+ const wv="M-112 10q14-6 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0";s+=sP(wv+"V36H-112Z","#8ab7e6",' opacity=".94"')+sL(wv,"#f4fbff",2.4,' class="rip"');
+ return `<g class="rock2">${s}</g>`}
 function stageSVG(){
  const qpt=(a,b,c,t)=>[(1-t)*(1-t)*a[0]+2*(1-t)*t*b[0]+t*t*c[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*b[1]+t*t*c[1]];
  const GAR=[[[545,300],[610,336],[690,300]],[[560,240],[612,268],[672,236]],[[576,178],[612,200],[648,174]],[[592,126],[610,138],[630,124]]],LC=["#ff5252","#ffd740","#40c4ff","#ff80ab","#b2ff59"];
@@ -1296,6 +1366,8 @@ function stageSVG(){
  <linearGradient id="gCur" x1="0" x2="52" gradientUnits="userSpaceOnUse" spreadMethod="repeat"><stop offset="0" stop-color="#7d0c1e"/><stop offset=".5" stop-color="#d0263c"/><stop offset="1" stop-color="#7d0c1e"/></linearGradient>
  <radialGradient id="gGlow"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient>
  <radialGradient id="gNight" cx=".31" cy=".86" r=".72"><stop offset="0" stop-color="#0a1033" stop-opacity="0"/><stop offset=".35" stop-color="#0a1033" stop-opacity=".3"/><stop offset="1" stop-color="#0a1033" stop-opacity=".78"/></radialGradient>
+ <linearGradient id="gRiv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ecff"/><stop offset="1" stop-color="#6fa3dc"/></linearGradient>
+ <path id="flkP" d="${FLK}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
  <clipPath id="cWin"><path d="M278 232V122A52 52 0 0 1 382 122V232Z"/></clipPath><clipPath id="cStage"><rect width="800" height="450"/></clipPath>
  </defs><g clip-path="url(#cStage)">
  <rect width="800" height="330" fill="url(#pWall)"/>${sR(0,284,800,6,"#6d4527")}${sR(0,290,800,42,"#4e3020")}${[40,200,360,520,680].map(x=>sR(x+8,296,144,30,"none",3,' stroke="#6d4527" stroke-width="2"')).join("")}<g id="holes">${[470,742].map(x=>sP(`M${x-15} 332V316A15 15 0 0 1 ${x+15} 316V332Z`,"#1c0f14")).join("")}</g>
@@ -1317,7 +1389,10 @@ function stageSVG(){
  ${place("mum",165,372,.95,grown({dress:"#2e7d6b",bodice:"#3c9d89",hair:"bun",hc:"#5d3a1a",hem:"#e9c46a"}))}${place("dad",222,374,.97,grown({coat:"#283593",legs:"#37474f",hair:"man",hc:"#3e2723",tache:"#3e2723",tie:"#c62828"}))}
  ${place("dollA",172,414,1,ballerina())}${place("dollB",246,414,1,soldierDoll())}
  <g transform="translate(245 432)"><g id="cradle" class="pz">${cradle()}</g></g>
- ${forestBD()}<g id="sols">${[[92,436],[148,442],[204,436]].map(([x,y],i)=>`<g transform="translate(${x} ${y})">${drummer(i)}</g>`).join("")}</g>
+ ${forestBD()}<g id="river">${sP("M0 412Q160 402 330 410Q520 420 800 404V450H0Z","url(#gRiv)")}${["M40 430h70","M210 441h90","M420 433h60","M600 444h110","M712 425h50"].map(d=>sL(d,"#fff",2.4,' class="shim" opacity=".7"')).join("")}</g>
+ <g id="sdance">${[[410,350,.76,"#f7d5bd","#5d3a1a"],[525,346,.74,"#9c6b4a","#2a1a12"],[640,352,.76,"#e8b48f","#f2c14e"],[465,388,.88,"#f3cfb3","#c47a33"],[580,386,.86,"#6d4a33","#1d1210"],[695,390,.88,"#f7d5bd","#3b2418"]].map(([x,y,k,sk,hc],i)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="sdw" style="transition-delay:${(i*.3).toFixed(1)}s">${snowDancer(sk,hc)}</g></g>`).join("")}</g>
+ <g transform="translate(400 430)"><g id="boatG">${walnutBoat(`<g class="riders"><g transform="translate(-34 -6) scale(.5)">${kid((({held,...o})=>o)(K.clara))}</g><g transform="translate(2 -6) scale(.48)">${prince()}</g></g>`)}</g></g>
+ <g id="sols">${[[92,436],[148,442],[204,436]].map(([x,y],i)=>`<g transform="translate(${x} ${y})">${drummer(i)}</g>`).join("")}</g>
  ${place("mking",612,432,1,mouseKing())}<g id="mice">${[[476,442,1.35],[530,424,1.2],[566,452,1.4],[670,428,1.2],[712,448,1.35]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})">${mouse()}</g>`).join("")}</g>
  ${kids.map(([id,o])=>place(id,KS[id][0],KS[id][1],KS[id][2],kid(id==="clara"?Object.assign({sad:1},o):id==="fritz"?Object.assign({oops:1},o):o))).join("")}
  ${place("dross",525,420,1,drossel())}
@@ -1328,6 +1403,9 @@ function stageSVG(){
  ${marchers("f")}
  <g id="shadowG" transform="translate(738 424)"><g class="shadowp">${sP("M-20-168C-40-120-52-52-58-12Q0 4 58-12C52-52 40-120 20-168Z","#1a0d2e")}${sC(0,-190,22,"#1a0d2e")}${sR(-29,-213,58,7,"#1a0d2e",3)}${sR(-17,-252,34,42,"#1a0d2e",3)}</g></g>
  <rect id="night" width="800" height="450" fill="url(#gNight)"/>
+ <rect id="fog" width="800" height="450" fill="#e9f2ff"/>
+ <g id="flurry">${Array.from({length:28},(_,i)=>`<use href="#flkP" class="fk" x="${(i*59+23)%800}" y="${-24-(i%7)*12}" style="animation-delay:${(-(i*.47)%6).toFixed(2)}s;animation-duration:${(5+(i%5)*.8).toFixed(1)}s;--s:${(.55+(i%4)*.2).toFixed(2)}"/>`).join("")}</g>
+ <g id="gstars">${[[112,156],[200,118],[296,92],[400,82],[504,92],[596,124]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="gs" id="gs${i}">${sC(0,0,26,"url(#gGlow)",' class="gg"')}${star5(0,0,11,"#9fb0dd",' class="st"')}</g></g>`).join("")}</g>
  ${[70,190,310,430,550,670,760].map(x=>sE(x,456,40,14,"url(#gGlow)",' opacity=".55"')+sE(x,451,11,6,"#ffe9a8")).join("")}
  <g id="curL">${sP("M0 0H408V430Q300 446 204 432Q100 446 0 432Z","url(#gCur)")}${sP("M0 428Q100 442 204 428Q300 442 408 426","none",' stroke="#e9b949" stroke-width="5"')}</g>
  <g id="curR">${sP("M392 0H800V432Q700 446 596 432Q500 446 392 430Z","url(#gCur)")}${sP("M392 426Q500 442 596 428Q700 442 800 428","none",' stroke="#e9b949" stroke-width="5"')}</g>
@@ -1412,6 +1490,30 @@ const CH=[
    ch:[["🐭","The mice came"],["🥿","Clara threw her slipper"],["🤴","The Nutcracker became a prince"]],ok:"Yes! First the mice came. Next, Clara threw her slipper. Last, the Nutcracker became a prince.",back:[5,17,22]}]},
   {rm:"dim grow small holes",add:"forest",say:"Thank you, Clara, says the Prince. You were so brave! He takes her hand, and together they set off through a magical, snowy forest."},
   {add:"go",say:"Where will they go next? Find out next time!",hold:2500},
+  {end:1}]},
+ {t:"The Snowflakes",ico:"❄️",recap:{q:"How did Clara and the Prince travel?",say:"Do you remember? Last time, how did Clara and the Prince travel to the Land of Sweets?",ch:[["⛵","In a walnut boat",1],["🚂","On a train"],["🚗","In a car"]],ok:"Yes! They sailed in a little golden walnut boat.",sum:"Last time, the snowflakes danced in the snowy forest. Then Clara and the Prince sailed away in a little walnut boat, to the Land of Sweets!"},
+  pages:[
+  {set:"open forest clara prince c4",song:"forest",fx:"whoosh",wait:1800,say:"Clara and the Prince walk through the snowy forest. Crunch, crunch, crunch, go their feet in the snow."},
+  {add:"flurry",fx:"flurry",wait:600,say:"Look up! Snowflakes are falling. Soft, white snowflakes, floating down from the sky."},
+  {qz:[{k:"quick",d:2,of:["❄️","snowflakes","snowflake"],lead:"Let's play quick look with the snowflakes!"}]},
+  {add:"dancers watch",song:"snow",fx:"sparkle",wait:900,hl:"hlSnow",say:"Then something magic happens. The snowflakes turn into dancers! They twirl, and whirl, and float, just like snow."},
+  {say:"Clara and the Prince watch the Waltz of the Snowflakes. One, two, three. One, two, three.",hold:1200},
+  {qz:[{k:"story",d:2,q:"Who is dancing in the snow?",say:"Who is dancing in the snow?",ch:[["❄️","The snowflakes",1],["🐭","The mice"],["💂","The soldiers"]],ok:"Yes! The snowflakes are dancing.",back:[3]}]},
+  {qz:[{k:"count",d:2,of:["🌲","trees"],lead:"There are lots of trees in this forest. Let's count some!"}]},
+  {add:"storm",fx:"whoosh",say:"Whoosh! The wind blows, and the snow falls faster and faster. Now Clara can't see the way!"},
+  {add:"gst",fx:"sparkle",say:"The snowflakes want to help. Catch the snowflakes with the right sound, and they will light up the stars, to show the way!"},
+  {task:"snow"},
+  {rm:"storm gst",add:"path river",fx:"magic",wait:600,say:"Twinkle, twinkle! The stars shine bright, and show the way to a silver river."},
+  {qz:[{k:"pattern",d:3,set:"snow",lead:"Look! The snowflakes and the stars are making a pattern."},{k:"red",d:3,lead:"Let's find a red word, by the river."}]},
+  {add:"boat",fx:"sail",wait:2600,hl:"hlBoat",say:"And look! A little golden boat comes sailing down the river. It is made from a walnut shell!"},
+  {qz:[{k:"story",d:3,q:"What is the boat made from?",say:"What is the little boat made from?",ch:[["🌰","A walnut shell",1],["🧀","A big cheese"],["🎁","A present box"]],ok:"Yes! The boat is made from a golden walnut shell.",back:[12]}]},
+  {qz:[{k:"more",d:3,dir:-1,of:["❄️","snowflakes","snowflake"],gone:"One snowflake melts away!",away:["melts","melt"],bond:["❄️","snowflakes"],btalk:(T,k)=>`${cap1(numW(T))} snowflakes want to dance. ${cap1(numW(k))} ${k===1?"is":"are"} here. How many more are coming?`,alt:{3:"bonds",4:"doubles",5:"addsub"},lead:"Let's play a number game with the snowflakes."}]},
+  {add:"aboard",say:"Clara and the Prince climb into the boat. Goodbye, snowflakes! Thank you for showing us the way!"},
+  {qz:[{k:"compare",d:3,a:["❄️","snowflakes"],b:["⭐","stars"]},{k:"sound",d:3,lead:"Before they sail away, let's play a sounds game."}]},
+  {add:"sail",fx:"sail",say:"Off they sail, down the silver river, all the way to the Land of Sweets!",hold:1500},
+  {qz:[{k:"order",d:3,q:"What happened first?",say:"Can you put the story in order? Tap what happened first, then next, then last.",
+   ch:[["🌨️","The snow fell"],["❄️","The snowflakes danced"],["⛵","They sailed away"]],ok:"Yes! First the snow fell. Next, the snowflakes danced. Last, they sailed away in the boat.",back:[1,3,17]}]},
+  {say:"What will they find in the Land of Sweets? Find out next time!",hold:2500},
   {end:1}]}
 ];
 const GIFT_L=[["hat","🎩"],["sock","🧦"],["bell","🔔"],["bus","🚌"],["van","🚐"],["ship","🚢"],["duck","🦆"],["dog","🐶"],["pig","🐷"],["cat","🐱"],["hen","🐔"],["cup","☕"]],
@@ -1440,7 +1542,7 @@ function setFlags(f){STY.flags=new Set(f);$("stg").setAttribute("class",[...f].j
 function showDrums(){const w=STY.drumW||(STY.drumW=shuffle(SPELLW[0]).slice(0,3).map(x=>x[0]));w.forEach((x,i)=>setDrum(i,x))}
 function hl(c){const s=$("stg");s.classList.add(c);setTimeout(()=>s.classList.remove(c),2900)}
 function showHeld(){for(let i=0;i<3;i++)$("gift"+i).classList.add("gone");const h=STY.held||(STY.held=shuffle(giftPool()).slice(0,3).map(x=>x[1]));h.forEach((e,i)=>{const t=$("held"+i);if(t){t.textContent=e;t.classList.add("on")}})}
-function resetStage(){for(let i=0;i<3;i++){const g=$("gift"+i);g.classList.remove("open","gone","tagged");g.querySelector(".gm").style.transform="";g.querySelector(".gi").textContent="";g.querySelector(".tagw").textContent="";const h=$("held"+i);h.textContent="";h.classList.remove("on");$("dw"+i).textContent="";$("drum"+i).classList.remove("fixed","ask")}STY.held=null;STY.drumW=null}
+function resetStage(){for(let i=0;i<6;i++){const g=$("gs"+i);if(g)g.classList.remove("on")}for(let i=0;i<3;i++){const g=$("gift"+i);g.classList.remove("open","gone","tagged");g.querySelector(".gm").style.transform="";g.querySelector(".gi").textContent="";g.querySelector(".tagw").textContent="";const h=$("held"+i);h.textContent="";h.classList.remove("on");$("dw"+i).textContent="";$("drum"+i).classList.remove("fixed","ask")}STY.held=null;STY.drumW=null}
 const GPOS=[[548,394],[612,404],[676,392]];
 function focusGift(i,w){const g=$("gift"+i);g.classList.add("tagged");g.querySelector(".tagw").textContent=w;g.querySelector(".gm").style.transform=`translate(${410-GPOS[i][0]}px,${378-GPOS[i][1]}px) scale(2.3)`}
 function openGift(i,e){const g=$("gift"+i);g.querySelector(".gi").textContent=e;g.classList.add("open")}
@@ -1499,19 +1601,50 @@ const TASK={
     if(miss>=2){const nx=[...$("sCh").querySelectorAll(".ch")].find(b=>!b.disabled&&b.dataset.v===gs[pos]);if(nx)nx.classList.add("glow")}
     await line(pos?`Say ${w} slowly. What sound comes next?`:`Say ${w} slowly. What sound do you hear first?`,run)}
    ding();burst(12);S.stars++;save();setStars();setDrum(i,w);$("drum"+i).classList.remove("ask");FX.drum();$("sMsg").textContent="⭐ "+pick(YAY);await sleep(700,run);
-   await line(`${cap1(w)}! Rat-a-tat!`,run);taskUI(null)}}};
+   await line(`${cap1(w)}! Rat-a-tat!`,run);taskUI(null)}},
+ async snow(run){
+  if(S.story.only){for(let i=0;i<6;i++)setTimeout(()=>{if(run===STY.run&&$("gs"+i))$("gs"+i).classList.add("on")},i*350*STY.fast);await line("The snowflakes light up the stars, one by one.",run);return}
+  const d=qLevel(2),b=base(),kinds=b<=1?["l","l"]:b===2||d<=1?["l","sf"]:["sf","s2"];let lit=0,used=[];
+  for(let r=0;r<2;r++){if(run!==STY.run)return;const R0=snowRound(kinds[r],d,used);used.push(R0.t);
+   const fl=shuffle([R0.t,R0.t,R0.t,...R0.ds]);STY.cur={id:++STY.qn,k:"snow",d,ans:R0.t,n:3};
+   taskUI({ask:"Catch the 3 snowflakes with this sound!",word:R0.t,wcls:"one",nohop:1,pips:d,ch:fl.map(g=>({v:g,html:`<svg class="fl" viewBox="-12 -12 24 24" aria-hidden="true"><path d="${FLK}"/></svg><span>${esc(g)}</span>`,cls:"flk",aria:g}))});
+   await line(R0.say+(r?"":" Say the sound as you catch each one."),run);
+   let got=0,miss=0;
+   for(;;){const p=await waitPick();if(!p||run!==STY.run)return;
+    if(p.v===R0.t){p.b.disabled=true;p.b.classList.remove("glow");p.b.classList.add("right");got++;miss=0;MB.note(76+lit*2,.6);const g=$("gs"+lit);if(g)g.classList.add("on");lit++;
+     $("sMsg").textContent="✨".repeat(got);if(got===3)break;continue}
+    boop();p.b.classList.remove("wrong");void p.b.offsetWidth;p.b.classList.add("wrong");const pb=p.b;setTimeout(()=>pb.classList.remove("wrong"),500);miss++;
+    if(miss>=2){const nx=[...$("sCh").querySelectorAll(".ch.flk")].find(x=>!x.disabled&&x.dataset.v===R0.t);if(nx)nx.classList.add("glow")}
+    const part=R0.t.length>1&&R0.t.includes(p.v);$("sMsg").textContent=part?"Look for the letters together!":"Nearly! Look for this sound.";
+    await line(part?"That one has just one letter. Look for the letters that go together!":"Not that one. Look for the snowflakes with this sound.",run)}
+   ding();burst(14);S.stars++;save();setStars();$("sMsg").textContent="⭐ "+pick(YAY);await sleep(800,run);
+   await line(r?"Hooray! All the stars are shining!":"Well done! Three snowflakes, and three stars are shining.",run);taskUI(null);await sleep(400,run)}}};
+/* the snowflakes' sounds: single letters, then special friends, then Set 2 sounds, as her stage allows */
+const S2CUE={ay:"play",ee:"tree",igh:"light",ow:"snow",oo:"moon",ar:"star",or:"fork",air:"chair",ir:"bird",ou:"cloud",oy:"toy"};
+const SNOWL=["m","a","s","d","t","i","n","p","g","o","c","k","u","b","f","e","l","h","r","j","v","y","w","z"],SNOWSF=["sh","ch","th","ng","nk","qu"],SHAPEC=[["b","d","p"],["n","u","m","h"],["i","l","j"]];
+function snowRound(kind,d,used){const b=base(),fresh1=L=>{const f=L.filter(x=>!used.includes(x));return pick(f.length?f:L)};
+ if(kind==="s2"){const ids=byLvl("set2",S2_L).filter(x=>x!=="oo2"),id=ids.includes("ow")&&Math.random()<.4?"ow":fresh1(ids),t=SET2.find(x=>x[0]===id)[1];
+  let ds=shuffle(ids.filter(x=>x!==id&&x!=="oo2").map(x=>SET2.find(y=>y[0]===x)[1]).filter(g=>g!==t)).slice(0,3);
+  if(d>=3){const sh=shuffle([...new Set(ids.map(x=>SET2.find(y=>y[0]===x)[1]))].filter(g=>g!==t&&[...g].some(ch=>t.includes(ch))));ds=[...new Set(sh.concat(ds))].slice(0,3)}
+  return {t,ds,say:`${S2RHYME[id]} Now catch the snowflakes with this sound, like in ${S2CUE[id]}. Find three!`}}
+ if(kind==="sf"){const t=fresh1(SNOWSF),e=DG.find(x=>x[0]===t);let ds=shuffle(SNOWSF.filter(x=>x!==t)).slice(0,3);
+  if(d>=3){const parts=[...t].filter(ch=>ch!=="q");ds=shuffle(SNOWSF.filter(x=>x!==t)).slice(0,3-parts.length).concat(parts)}
+  return {t,ds,say:`Now catch the snowflakes with this special friend, like in ${e[1]}. Find three!`}}
+ const L=b<=1?SNOWL.slice(0,12):SNOWL,t=fresh1(L),e=SOUNDS1.find(x=>x[0]===t),ok=x=>x!==t&&!sNear(x,t)&&(d>=3||!SHAPEC.some(g=>g.includes(x)&&g.includes(t)));
+  return {t,ds:shuffle(L.filter(ok)).slice(0,3),say:`${used.length?"Now catch":"Catch"} the snowflakes with this sound, like in ${e[1]}. Find three!`}}
 
 /* ---- the questions: phonics, maths and the story. Each one uses her stage from the rest of the app, and they get harder through each chapter ---- */
 const SQS=[[["star","⭐","s"],["sock","🧦","s"],["candle","🕯️","c"],["hat","🎩","h"],["bell","🔔","b"],["drum","🥁","d"],["lolly","🍭","l"],["teddy","🧸","t"],["cake","🍰","c"],["sweets","🍬","s"]],
  [["box","📦","b"],["doll","🪆","d"],["moon","🌙","m"],["bed","🛏️","b"],["key","🔑","k"],["orange","🍊","o"],["teddy","🧸","t"],["lolly","🍭","l"],["candle","🕯️","c"]],
- [["mouse","🐭","m"],["drum","🥁","d"],["crown","👑","c"],["snowman","⛄","s"],["moon","🌙","m"],["sock","🧦","s"],["bell","🔔","b"],["teddy","🧸","t"],["key","🔑","k"]]];
+ [["mouse","🐭","m"],["drum","🥁","d"],["crown","👑","c"],["snowman","⛄","s"],["moon","🌙","m"],["sock","🧦","s"],["bell","🔔","b"],["teddy","🧸","t"],["key","🔑","k"]],
+ [["snowman","⛄","s"],["sledge","🛷","s"],["moon","🌙","m"],["penguin","🐧","p"],["fox","🦊","f"],["boot","👢","b"],["boat","⛵","b"],["nut","🌰","n"],["tree","🌲","t"]]];
 const SQX=[["apple","🍎","a"],["egg","🥚","e"],["umbrella","☂️","u"],["fox","🦊","f"],["pig","🐷","p"],["rocket","🚀","r"],["van","🚐","v"],["web","🕸️","w"],["zebra","🦓","z"],["yo-yo","🪀","y"],["tent","⛺","t"],["dog","🐶","d"],["sun","☀️","s"],["lion","🦁","l"],["goat","🐐","g"],["nose","👃","n"],["kite","🪁","k"],["horse","🐴","h"],["octopus","🐙","o"]];
 const SNEAR=[["c","k"],["b","d","p"],["m","n"],["f","v"],["s","z"]],sNear=(a,b)=>a===b||SNEAR.some(g=>g.includes(a)&&g.includes(b));
 const SQW=[["hat","🎩",0],["box","📦",0],["bed","🛏️",0],["sock","🧦",0],["bell","🔔",0],["doll","🪆",0],["nut","🌰",0],["fox","🦊",0],["cat","🐱",0],["dog","🐶",0],["pig","🐷",0],["bus","🚌",0],["sun","☀️",0],["van","🚐",0],["web","🕸️",0],
  ["drum","🥁",1],["frog","🐸",1],["tent","⛺",1],["crab","🦀",1],["milk","🥛",1],["nest","🪺",1],["hand","✋",1],["duck","🦆",1],["clock","🕰️",1],["flag","🚩",1],
  ["ship","🚢",2],["fish","🐟",2],["moon","🌙",2],["star","⭐",2],["tree","🎄",2],["boot","👢",2],["book","📖",2],["car","🚗",2],["chick","🐤",2],["sheep","🐑",2],["light","💡",2]];
 const SRED=["Clara is sad.","Go to bed, Fritz!","We can see the tree.","She has a doll.","No, no! said the Mouse King.","The box is so big.","He is my Nutcracker.","Do you like the drum?","The mice ran by me.","Come and see the snow!"];
-const PATS={chain:[["🟥","red"],["🟨","yellow"],["🟩","green"],["🟦","blue"]],dance:[["💃","dancer"],["💂","soldier"],["🪆","doll"]]};
+const PATS={chain:[["🟥","red"],["🟨","yellow"],["🟩","green"],["🟦","blue"]],dance:[["💃","dancer"],["💂","soldier"],["🪆","doll"]],snow:[["❄️","snowflake"],["⭐","star"],["🌲","tree"]]};
 const SHAPEQ={tree:[["triangle","What shape is the Christmas tree?","Yes! The tree is a triangle, with three sides and three corners."],["star","What shape is on top of the tree?","Yes! It is a star, with five points."]]};
 const SHINT={circle:"A circle is round, with no corners.",square:"A square has four sides, all the same.",triangle:"A triangle has three sides, and three corners.",rectangle:"A rectangle has four sides. Two are long, and two are short.",oval:"An oval is like a stretched circle, the shape of an egg.",star:"A star has five points.",heart:"A heart is the shape of a love heart.",hexagon:"A hexagon has six sides."};
 const numW=n=>(NW[n]||[String(n)])[0],countW=n=>Array.from({length:n},(_,i)=>numW(i+1)).join(", ");
@@ -1567,16 +1700,16 @@ const QG={
    async hint(v,run){await line(`Let's count. ${cap1(nA)}: ${countW(a)}. ${cap1(nB)}: ${countW(b)}. Which has ${word}?`,run)}}},
  bonds(sp,d){const tb=term("bonds"),T=tb<=3?(d<=1?pick([3,4,5]):5):tb===4?[5,pick([6,7,8]),pick([8,9,10])][d-1]:[pick([5,6,7]),pick([7,8,9,10]),10][d-1];
   const k=d<=1?Math.max(1,T-1-R(Math.min(2,T-2))):d===2?1+R(T-1):1+R(Math.max(1,Math.ceil(T/2)-1)),m=T-k,[e,name]=sp.bond||["🥁","drums"];
-  return {ask:`${T} ${name} needed. How many more?`,talk:`The soldiers need ${T} ${name}. They have ${k}. How many more do they need?`,board:card(`<div class="sbbig">${T}</div><div class="sbframe" style="grid-template-columns:repeat(${Math.min(5,T)},9.5cqw)">${Array.from({length:T},(_,i)=>i<k?`<b>${e}</b>`:'<b class="e it"></b>').join("")}</div>`),
+  return {ask:`${T} ${name} needed. How many more?`,talk:sp.btalk?sp.btalk(T,k):`The soldiers need ${T} ${name}. They have ${k}. How many more do they need?`,board:card(`<div class="sbbig">${T}</div><div class="sbframe" style="grid-template-columns:repeat(${Math.min(5,T)},9.5cqw)">${Array.from({length:T},(_,i)=>i<k?`<b>${e}</b>`:'<b class="e it"></b>').join("")}</div>`),
    ch:nums(m,0,T),ans:m,ok:`Yes! ${k} and ${m} make ${T}.`,key:`bond:${k}+${m}`,win(){$("sBoard").querySelectorAll(".sbframe b.e").forEach(b=>{b.className="a";b.textContent=e})},
    async hint(v,run){await line("Count the empty spaces.",run);await autoCount(run,".sbframe b.e");await line("So how many more?",run)}}},
  doubles(sp,d){const n=[1,2,3][d-1]+R(3),[e,name]=sp.of;
   return {ask:`Double ${n}! How many altogether?`,talk:`There are ${n} ${name} here, and ${n} ${name} there. Double ${n}! How many altogether?`,board:card(`<div class="sbpair"><div class="sbits">${tiles(n,e)}</div><div class="sbits">${tiles(n,e)}</div></div>`),ch:nums(2*n,1,12),ans:2*n,count:1,ok:`Yes! Double ${n} is ${2*n}.`,key:"double:"+n,
    async hint(v,run){await line("Let's count them all.",run);await autoCount(run);await line("So how many altogether?",run)}}},
- addsub(sp,d){const add=d<=2||Math.random()<.5,[e,name]=sp.of;let a,b;if(add){a=1+R(6);b=1+R(Math.min(4,10-a))}else{a=3+R(8);b=1+R(Math.min(4,a-1))}const ans=add?a+b:a-b;
+ addsub(sp,d){const add=d<=2||Math.random()<.5,[e,name]=sp.of,[go1,goN]=sp.away||["runs","run"];let a,b;if(add){a=1+R(6);b=1+R(Math.min(4,10-a))}else{a=3+R(8);b=1+R(Math.min(4,a-1))}const ans=add?a+b:a-b;
   return add?{ask:`${a} and ${b} more. How many altogether?`,talk:`There are ${a} ${name}, and ${b} more come. How many altogether?`,board:card(`<div class="sbpair"><div class="sbits">${tiles(a,e)}</div><div class="sbits">${tiles(b,e)}</div></div>`),ch:nums(ans,1,10),ans,count:1,ok:`Yes! ${a} add ${b} is ${ans}.`,key:`add:${a}+${b}`,
     async hint(v,run){await line("Let's count them all.",run);await autoCount(run);await line("So how many altogether?",run)}}
-   :{ask:`${b===1?"One runs":b+" run"} away. How many are left?`,talk:`There are ${a} ${name}. ${b===1?"One runs":cap1(numW(b))+" run"} away. How many are left?`,board:card(`<div class="sbits">${tiles(a,e,i=>i>=a-b?"gone":"")}</div>`),ch:nums(ans,0,10),ans,ok:`Yes! ${a} take away ${b} is ${ans}.`,key:`take:${a}-${b}`,
+   :{ask:`${b===1?"One "+go1:b+" "+goN} away. How many are left?`,talk:`There are ${a} ${name}. ${b===1?"One "+go1:cap1(numW(b))+" "+goN} away. How many are left?`,board:card(`<div class="sbits">${tiles(a,e,i=>i>=a-b?"gone":"")}</div>`),ch:nums(ans,0,10),ans,ok:`Yes! ${a} take away ${b} is ${ans}.`,key:`take:${a}-${b}`,
     async hint(v,run){await line("Let's count the ones that are left.",run);await autoCount(run);await line("So how many are left?",run)}}},
  shape(sp,d){const L=byLvl("shapes",SHAPE_L),vs=SHAPEQ[sp.obj],v=d>=3&&vs.slice(1).find(x=>L.includes(x[0]))||vs[0],others=shuffle(L.filter(x=>x!==v[0])).slice(0,2),cols=shuffle(COLS);
   return {ask:v[1],talk:v[1],ch:shuffle([v[0],...others]).map((k,i)=>({v:k,html:shapeSvg(k,cols[i]),cls:"shape",aria:k})),ans:v[0],ok:v[2],key:"shape:"+v[0],
@@ -1668,7 +1801,7 @@ const unlocked=i=>i===0||S.story.any||S.story.done[i-1]||S.story.done[i];
 function drawSMenu(fresh){$("sTreeBox").innerHTML=treeSVG(fresh);const t=contTarget(),n=Object.keys(S.story.done).length;
  $("sCont").lastChild.textContent=!t?"Watch it again":t[1]>0?"Carry on with the story":t[0]===0?"Start the story":`Chapter ${t[0]+1}`;
  $("sHi").textContent=!t?"You've seen every chapter so far!":n?`${n} decoration${n>1?"s":""} on our tree!`:"Watch the story and decorate our tree!";
- $("sTiles").innerHTML=CH.map((ch,i)=>`<button class="stile${S.story.done[i]?" done":""}${unlocked(i)?"":" lock"}" data-c="${i}"><i>${i+1}</i><b>${unlocked(i)?ch.ico:"🔒"}</b><span>${esc(ch.t)}</span></button>`).join("")
+ $("sTiles").style.setProperty("--cols",Math.max(3,Math.min(4,CH.length)));$("sTiles").innerHTML=CH.map((ch,i)=>`<button class="stile${S.story.done[i]?" done":""}${unlocked(i)?"":" lock"}" data-c="${i}"><i>${i+1}</i><b>${unlocked(i)?ch.ico:"🔒"}</b><span>${esc(ch.t)}</span></button>`).join("")
   +`<p class="ssoon">🌙 More chapters soon</p>`}
 function storyMenu(fresh){sStop();show("story");$("sMenu").hidden=false;$("sPlay").hidden=true;drawSMenu(fresh);fit()}
 function sContinue(){const t=contTarget()||[0,0],later=t[1]===0&&t[0]>0&&S.story.done[t[0]-1]&&Date.now()-S.story.t>30*60*1000;runChapter(t[0],t[1],later)}
