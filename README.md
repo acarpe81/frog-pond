@@ -4,6 +4,17 @@ Phonics and maths games for a Reception child. The phonics follows Read Write In
 
 It is one self-contained page (`index.html`). Open it in Chrome, Edge or Safari to use the microphone in the reading-aloud games. Progress is saved in that browser only.
 
+## For grown-ups
+
+Press and hold the Grown-ups button for the settings and her progress. "Strengths and things to
+practise" notes her first try at every question in the games and in the story, by skill (letter
+sounds, red words, Quick look, counting, number bonds, understanding the story and so on) and by
+item (each sound, word or number). It then shows what is going well, what is worth practising, with
+a tip for home, and what she is getting there with, using her most recent answers. It names her
+trickiest items and common mix-ups (such as b and d, or *the* and *they*), shows how far she is sure
+with numbers, and has a button to practise her trickiest items first. In the reading-aloud games
+one microphone mishear is forgiven. The record stays in that browser, like her stars.
+
 ## Car badges
 
 A just-for-fun section for spotting car badges seen on UK roads. Most badge shapes come from

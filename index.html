@@ -570,6 +570,24 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
 .stiles.n4{--cols:4}.stiles.n5{--cols:5}
 /* a tile too narrow for its longest word shows just its number and picture (the name stays for screen readers) */
 @container (max-width:72px){.stile span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* grown-ups: strengths and things to practise */
+#anBox .ansum{color:var(--ink);font-size:16px}
+.ang{margin:12px 0 6px;padding:8px 14px 10px;border-radius:16px;background:var(--chip);border-left:6px solid var(--gc)}
+.ang.good{--gc:#2e9e4f}.ang.ok{--gc:#f2b400}.ang.work{--gc:#e46a1c}
+.ang h4{margin:2px 0 2px;font-size:16px}
+.anrow{padding:8px 0;border-top:1px solid var(--line)}.ang h4+.anrow{border-top:0}
+.anhd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.anhd b{font-size:16px;min-width:min(12em,100%)}
+.anbar{flex:0 0 84px;height:10px;border-radius:5px;background:light-dark(#d4e0ea,#3a4d70);overflow:hidden}
+.anbar i{display:block;height:100%;background:var(--gc)}
+.annum{font-size:14px;color:var(--soft)}
+.antr{font-style:normal;font-size:13px;font-weight:600;padding:1px 8px;border-radius:8px;background:var(--card);color:var(--soft)}
+.antr.up{color:light-dark(#1f7a3a,#7fe0a0)}.antr.down{color:light-dark(#b5501c,#ffb38a)}
+.panel .anrow p{margin:4px 0 0;font-size:15px;color:var(--ink)}
+.panel .anrow p.antip{color:var(--soft)}
+.andet b{font:700 16px Andika,sans-serif}
+.anrow button{min-height:44px;margin-top:6px;padding:4px 14px;border-radius:12px;background:var(--card);font-weight:600;font-size:15px;box-shadow:0 2px 0 var(--line)}
+.panel p.annote{font-size:13px}
 </style>
 </head>
 <body>
@@ -614,7 +632,7 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
    <h2>For grown-ups</h2>
    <p id="engine">Checking the microphone…</p>
    <p>Each question is read aloud. Games with picture or number buttons mark themselves. The reading-aloud games listen through the microphone where the browser allows it. If listening gets it wrong, use the <b>✓ Got it</b> and <b>↺ Try again</b> buttons under the card.</p>
-   <h3>Her stage</h3><div id="stageInfo"></div><h3>Her progress</h3><div id="progress"></div>
+   <h3>Her stage</h3><div id="stageInfo"></div><h3>Strengths and things to practise</h3><div id="anBox"></div><h3>Her progress</h3><div id="progress"></div>
    <h3>Settings</h3>
    <div class="set">
     <div><label for="stageSel">Stage</label><select id="stageSel"><option value="auto">Automatic (follows the Reception year)</option><option value="1">Term 1 (Sept to Oct)</option><option value="2">Term 2 (Nov to Dec)</option><option value="3">Term 3 (Jan to Feb)</option><option value="4">Term 4 (Feb to Easter)</option><option value="5">Term 5 (Easter to May)</option><option value="6">Term 6 (June to July)</option></select></div>
@@ -720,8 +738,8 @@ const COLS=["#e2363b","#ff8a1f","#f2b400","#2e9e4f","#2f7fd6","#8a4fd6","#ff5c9a
 const DICE={1:[[50,50]],2:[[25,25],[75,75]],3:[[25,25],[50,50],[75,75]],4:[[25,25],[75,25],[25,75],[75,75]],5:[[25,25],[75,25],[50,50],[25,75],[75,75]],6:[[27,20],[73,20],[27,50],[73,50],[27,80],[73,80]]};
 
 let st={};try{st=JSON.parse(localStorage.getItem("frogpond")||localStorage.getItem("wordpond")||"{}")}catch(e){}
-const S={red:(!st.red||st.red.join()===RED_OLD.join())?RED0.slice():st.red,green:(!st.green||st.green.join()===GREEN_OLD.join())?GREEN0.slice():st.green,stars:st.stars||0,got:st.got||{},gs:st.gs||{},flash:st.flash??2000,talk:st.talk??true,stage:st.term||(/^[012]$/.test(st.stage||"")?String([1,3,5][+st.stage]):"auto"),adapt:st.adapt??true,off:st.off||{},hist:st.hist||{},story:Object.assign({done:{},at:null,t:0,mvol:.7,caps:true,only:false,any:false,qm:"auto",ql:0,qh:[],sv:{}},st.story||{}),decks:{},last:{}};
-const save=()=>{try{localStorage.setItem("frogpond",JSON.stringify({red:S.red,green:S.green,stars:S.stars,got:S.got,gs:S.gs,flash:S.flash,talk:S.talk,term:S.stage,adapt:S.adapt,off:S.off,hist:S.hist,story:S.story}))}catch(e){}};
+const S={red:(!st.red||st.red.join()===RED_OLD.join())?RED0.slice():st.red,green:(!st.green||st.green.join()===GREEN_OLD.join())?GREEN0.slice():st.green,stars:st.stars||0,got:st.got||{},gs:st.gs||{},flash:st.flash??2000,talk:st.talk??true,stage:st.term||(/^[012]$/.test(st.stage||"")?String([1,3,5][+st.stage]):"auto"),adapt:st.adapt??true,off:st.off||{},hist:st.hist||{},story:Object.assign({done:{},at:null,t:0,mvol:.7,caps:true,only:false,any:false,qm:"auto",ql:0,qh:[],sv:{}},st.story||{}),an:Object.assign({k:{},s:{},d:{},m:{},t0:0},st.an||{}),decks:{},last:{}};
+const save=()=>{try{localStorage.setItem("frogpond",JSON.stringify({red:S.red,green:S.green,stars:S.stars,got:S.got,gs:S.gs,flash:S.flash,talk:S.talk,term:S.stage,adapt:S.adapt,off:S.off,hist:S.hist,story:S.story,an:S.an}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const R=n=>Math.random()*n|0, pick=a=>a[R(a.length)];
@@ -941,13 +959,13 @@ document.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;co
 document.addEventListener("click",e=>{if(tapB&&tapB.contains(e.target))tapHit=true},true);
 document.addEventListener("pointerup",e=>{const b=tapB;if(!b)return;const u=document.elementFromPoint(e.clientX,e.clientY);if(!u||!b.contains(u))return;
  setTimeout(()=>{if(!tapHit&&tapB===b&&b.isConnected&&!b.disabled&&b.offsetParent)b.click()},150)},true);
-function splash(){quiet();gid=null;setStars();show("splash")}
-function home(){quiet();gid=null;drawHome();show("home")}
+function splash(){anSkip();quiet();gid=null;setStars();show("splash")}
+function home(){anSkip();quiet();gid=null;drawHome();show("home")}
 function drawHome(){const tile=([id,g])=>`<button class="tile${g.dk?" dk":""}" style="--c:${g.c}" data-g="${id}">${S.gs[id]?`<i>★ ${S.gs[id]}</i>`:""}<div class="tp">${g.tp}</div><span>${g.n}</span></button>`;
  $("grpTitle").textContent=GT[grp];const SECS=grp==="read"?[["Sounds and writing",["sounds","sf","set2","which","write"]],["Words",["green","dwords","match","red","spell","sent"]]]:[["",Object.keys(G).filter(id=>G[id].g===grp)]];
  $("tiles").innerHTML=SECS.map(([h,ids])=>(h?`<h2>${h}</h2>`:"")+`<div class="tiles">${ids.filter(id=>(G[id].min||0)<=base()).map(id=>tile([id,G[id]])).join("")}</div>`).join("");setStars()}
 function start(id){gid=id;const g=G[id];show("play");$("gTitle").textContent=g.n;$("stage").style.setProperty("--c",g.c);newQ()}
-function newQ(){stopListen();clearTimeout(timer);clearTimeout(peekT);fredT.forEach(clearTimeout);done=false;q=G[gid].make();draw();if(q.trace)speak(q.hear,.85);else if(S.talk)speak(q.talk)}
+function newQ(){anSkip();stopListen();clearTimeout(timer);clearTimeout(peekT);fredT.forEach(clearTimeout);done=false;q=G[gid].make();draw();if(q.trace)speak(q.hear,.85);else if(S.talk)speak(q.talk)}
 function draw(){
  $("prompt").textContent=q.prompt;const w=$("word");
  if(q.sent){w.hidden=false;w.className="word sent";q.hit=new Set();w.innerHTML=q.sent.map(x=>`<span class="sw">${esc(x)}</span>`).join(" ")}
@@ -1030,7 +1048,7 @@ function setupTrace(){
    $("tzap").setAttribute("d",ptsD(s.d.slice(Math.max(0,n-22),n+1).concat(n===0?[s.d[0]]:[])));const p=s.d[n];$("tspark").setAttribute("cx",p[0]);$("tspark").setAttribute("cy",p[1]);
    if(f>=1){i++;t0=ts+350}traceRAF=requestAnimationFrame(run)};
   traceRAF=requestAnimationFrame(run)};
- const oops=(m,miss)=>{drawing=false;ink=[];idx=0;inkD();boop();if(miss&&!q.missed){q.missed=1;if(track(false))save()}say("no",m);speak(m+" "+(myQ.hear||""),.85);
+ const oops=(m,miss)=>{drawing=false;ink=[];idx=0;inkD();boop();if(miss&&!q.missed){q.missed=1;anQ(0);if(track(false))save()}say("no",m);speak(m+" "+(myQ.hear||""),.85);
   $("stage").classList.remove("nope");void $("stage").offsetWidth;$("stage").classList.add("nope");setTimeout(()=>live()&&!drawing&&zap(k,true),1300)};
  const finish=()=>{drawing=false;const s=ST[k];$("tdone").insertAdjacentHTML("beforeend",s.d.length>1?`<path class="tdn" d="${ptsD(s.d)}"/>`:`<circle class="tdnd" cx="${s.d[0][0]}" cy="${s.d[0][1]}" r="5.5"/>`);
   ink=[];inkD();k++;idx=0;if(k>=ST.length){$("tcue").innerHTML="";correct(null);return}
@@ -1063,7 +1081,7 @@ const YAY=["Well done!","Brilliant!","Super!","Amazing!","You got it!","Fantasti
 function say(k,t){$("msg").textContent=t;$("msg").className="msg "+k}
 function answer(v,btn){if(done||!q)return;
  if(q.spell){if(v===q.spell[q.pos]){btn.disabled=true;btn.classList.add("used");document.querySelectorAll("#slots b")[q.pos].textContent=v;q.pos++;beep([[500+q.pos*60,0,.1]]);if(q.pos===q.spell.length)correct(null)}
-  else{wrong(null);btn.classList.remove("wrong");void btn.offsetWidth;btn.classList.add("wrong");setTimeout(()=>btn.classList.remove("wrong"),500)}return}if(String(v)===String(q.answer))correct(btn);else wrong(btn)}
+  else{q.wv=v;wrong(null);btn.classList.remove("wrong");void btn.offsetWidth;btn.classList.add("wrong");setTimeout(()=>btn.classList.remove("wrong"),500)}return}if(String(v)===String(q.answer))correct(btn);else wrong(btn)}
 function correct(btn){
  if(done||!q)return;done=true;stopListen();clearTimeout(peekT);fredT.forEach(clearTimeout);
  if(!btn)btn=[...document.querySelectorAll("#choices .ch,#board .pad")].find(b=>b.dataset.v===String(q.answer));
@@ -1071,11 +1089,11 @@ function correct(btn){
  if($("count"))$("count").classList.remove("hide");
  document.querySelectorAll("#word .snd").forEach(x=>x.classList.add("on"));document.querySelectorAll("#word .sw").forEach(x=>x.classList.add("ok"));
  S.stars++;S.gs[gid]=(S.gs[gid]||0)+1;if(q.key)S.got[q.key]=(S.got[q.key]||0)+1;save();setStars();
- const y=pick(YAY),lv=q.missed?"":track(true);save();say("ok","⭐ "+y+(lv==="up"?" Level up!":""));$("heard").textContent="";q.onWin&&q.onWin();
+ anQ(1);const y=pick(YAY),lv=q.missed?"":track(true);save();say("ok","⭐ "+y+(lv==="up"?" Level up!":""));$("heard").textContent="";q.onWin&&q.onWin();
  $("stage").classList.remove("win");void $("stage").offsetWidth;$("stage").classList.add("win");
  ding();burst(14);speak(y+" "+(q.say||"")+(lv==="up"?" Level up! Let's try some trickier ones.":""));
  timer=S.stars%10===0?setTimeout(party,1300):setTimeout(newQ,2800)}
-function wrong(btn,mic){if(done)return;if(q&&!q.missed&&!mic){q.missed=1;if(track(false))save()}boop();if(btn){btn.classList.add("wrong");btn.disabled=true}
+function wrong(btn,mic){if(done)return;if(q&&!q.missed&&!mic){q.missed=1;anQ(0,btn?btn.dataset.v:q.wv);if(track(false))save()}boop();if(btn){btn.classList.add("wrong");btn.disabled=true}
  say("no",pick(["Nearly! Try again.","Ooh, try again!","Have another go!"]));speak("Try again!");
  $("stage").classList.remove("nope");void $("stage").offsetWidth;$("stage").classList.add("nope")}
 function burst(n){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const b=$("burst");
@@ -1123,7 +1141,7 @@ function listen(){
 function noMic(){say("","Say it out loud! A grown-up can tap ✓ or ↺.");if(!q.choices)$("grown").hidden=false}
 function micOff(){listening=false;clearTimeout(ltimer);clearTimeout(finalT);$("mic").classList.remove("live");$("micLbl").textContent="Say it!"}
 function stopListen(){if(!listening)return;micOff();try{if(engine==="dict")dict.stop().catch(()=>{});else if(rec)rec.abort()}catch(e){}}
-function finish(){if(!listening)return;stopListen();if(done)return;wrong(null,1);$("heard").textContent=heard?`I heard “${heard.trim().slice(0,50)}”`:"I didn't hear you. Say it nice and loud!"}
+function finish(){if(!listening)return;stopListen();if(done)return;anMic();wrong(null,1);$("heard").textContent=heard?`I heard “${heard.trim().slice(0,50)}”`:"I didn't hear you. Say it nice and loud!"}
 function voiceWin(){if(!listening)return;stopListen();correct(null)}
 
 /* grown-ups */
@@ -1132,7 +1150,7 @@ const fill=()=>{$("redList").value=S.red.join(", ");$("greenList").value=S.green
  $("stageInfo").innerHTML=`<p>Reception, <b>${TERMS[base()-1]}</b>${S.stage==="auto"?" (worked out from today's date, using approximate Bristol term dates for 2026 to 2027)":" (chosen by you)"}. The games follow St John's EYFS plans: Red Words Sets 1 and 2 in the autumn, Sets 3 and 4 in the spring, Set 5 in the summer. In maths: subitising (Quick look) to 5 in Term 1, then up to 6 from Term 2, mostly 1 to 5; part, part, whole from Term 3; bonds to 10 and doubling from Term 4; adding and taking away from Term 5; counting to 20 in Terms 5 and 6.${TY>2027||TY===2027&&TM>=8?" She has now moved on from Reception, so the games stay at Term 6 level.":""}</p><p>${S.adapt?(adj.length?"Adjusted to how she's doing: "+esc(adj.join(", "))+".":"No games adjusted yet. A game steps up after 6 first-time right answers in a row, and eases back if she's finding it hard."):"Adjusting is off."}</p>`;
  const li=(label,n)=>`<li class="${n?"y":""}">${esc(label)}${n?`<small>★${n}</small>`:""}</li>`;
  const words=(pre,list)=>`<ul class="prog">${list.map(w=>li(plain(w),S.got[pre+plain(w).toLowerCase()]||0)).join("")}</ul>`;
- $("progress").innerHTML=`<p>Stars by game: ${Object.entries(G).map(([id,g])=>`${g.n} ${S.gs[id]||0}`).join(" · ")}</p><p><b>Red words</b> (green means read correctly)</p>${words("red:",S.red)}<p><b>Green words</b></p>${words("green:",S.green)}<p><b>Speed Sounds (Set 1)</b></p><ul class="prog">${SOUNDS1.map(s=>li(s[0],S.got["sound:"+s[0]]||0)).join("")}</ul><p><b>Special friends</b></p><ul class="prog">${DGS.map(d=>li(d,(S.got["dg:"+d]||0)+(S.got["dgw:"+d]||0))).join("")}</ul><p><b>Set 2 sounds</b></p><ul class="prog">${S2IDS.map(d=>li(d==="oo2"?"oo (book)":d==="oo"?"oo (moon)":d,S.got["set2:"+d]||0)).join("")}</ul><p><b>Car badges</b> (just for fun; harder ones unlock as she gets them right)</p><ul class="prog">${CARS.map(c=>li(c.n,S.got["car:"+c.id]||0)).join("")}</ul>`};
+ $("progress").innerHTML=`<p>Stars by game: ${Object.entries(G).map(([id,g])=>`${g.n} ${S.gs[id]||0}`).join(" · ")}</p><p><b>Red words</b> (green means read correctly)</p>${words("red:",S.red)}<p><b>Green words</b></p>${words("green:",S.green)}<p><b>Speed Sounds (Set 1)</b></p><ul class="prog">${SOUNDS1.map(s=>li(s[0],S.got["sound:"+s[0]]||0)).join("")}</ul><p><b>Special friends</b></p><ul class="prog">${DGS.map(d=>li(d,(S.got["dg:"+d]||0)+(S.got["dgw:"+d]||0))).join("")}</ul><p><b>Set 2 sounds</b></p><ul class="prog">${S2IDS.map(d=>li(d==="oo2"?"oo (book)":d==="oo"?"oo (moon)":d,S.got["set2:"+d]||0)).join("")}</ul><p><b>Car badges</b> (just for fun; harder ones unlock as she gets them right)</p><ul class="prog">${CARS.map(c=>li(c.n,S.got["car:"+c.id]||0)).join("")}</ul>`;anRender()};
 const parse=v=>v.split(/[,\n]/).map(s=>s.trim()).filter(Boolean);
 let holdT=0;const ab=$("adultBtn");
 const openPanel=()=>{fill();$("panel").hidden=false;fit();$("panel").scrollIntoView({behavior:"smooth"})};
@@ -1153,7 +1171,7 @@ $("backBtn").onclick=splash;
 $("clearT").onclick=()=>{q&&q.clear&&q.clear()};$("showT").onclick=()=>{q&&q.zap&&q.zap()};
 $("homeBtn").onclick=home;$("next").onclick=newQ;$("again").onclick=()=>q&&speak(q.talk);$("hear").onclick=()=>{stopListen();speak(q.hear,.75)};
 $("fred").onclick=()=>{stopListen();fredTalk()};$("peek").onclick=()=>{stopListen();peek()};$("mic").onclick=listen;
-$("okBtn").onclick=()=>correct(null);$("tryBtn").onclick=()=>{stopListen();wrong(null)};
+$("okBtn").onclick=()=>{if(q)q.gu=1;correct(null)};$("tryBtn").onclick=()=>{stopListen();wrong(null)};
 $("choices").onclick=e=>{const b=e.target.closest(".ch");if(b&&!b.disabled){stopListen();answer(b.dataset.v,b)}};
 $("board").onclick=e=>{const p=e.target.closest(".pad");if(p){if(!p.disabled)answer(p.dataset.v,p);return}
  const it=e.target.closest(".it");if(it&&gid==="count"&&!it.classList.contains("done")&&!done){q.tapped=(q.tapped||0)+1;it.dataset.n=q.tapped;it.classList.add("done");beep([[440+q.tapped*30,0,.08]])}};
@@ -1786,23 +1804,23 @@ const TASK={
   for(let i=0;i<3;i++){if(run!==STY.run)return;const [w,e]=picks[i],pw=plain(w);focusGift(i,pw);await sleep(1100,run);
    if(S.story.only)await line(`This tag says, ${pw}.`,run);
    else{const opts=shuffle([[w,e],...shuffle(pool.filter(p=>p[0]!==w)).slice(0,2)]).map(([v,h])=>({v,html:h,cls:"pic"}));
-    taskUI({ask:"Read the tag. What is inside?",word:w,ch:opts});
+    const A=anOnce("match:"+pw);taskUI({ask:"Read the tag. What is inside?",word:w,ch:opts});
     await line(i?"Read the next gift tag. What is inside?":"Read the gift tag. You can Fred Talk it! What is inside the present?",run);
     for(;;){const r=await waitPick();if(!r||run!==STY.run)return;
-     if(r.v===w){r.b.classList.add("right");$("sWord").querySelectorAll(".snd").forEach(x=>x.classList.add("on"));ding();burst(10);$("sMsg").textContent="⭐ "+pick(YAY);await sleep(1000,run);break}
-     r.b.classList.add("wrong");r.b.disabled=true;boop();$("sMsg").textContent="Nearly! Fred Talk it.";sFred();await line("Nearly! Let's Fred Talk the tag, then try again.",run)}
+     if(r.v===w){A.hit();r.b.classList.add("right");$("sWord").querySelectorAll(".snd").forEach(x=>x.classList.add("on"));ding();burst(10);$("sMsg").textContent="⭐ "+pick(YAY);await sleep(1000,run);break}
+     r.b.classList.add("wrong");r.b.disabled=true;boop();A.miss(r.v);$("sMsg").textContent="Nearly! Fred Talk it.";sFred();await line("Nearly! Let's Fred Talk the tag, then try again.",run)}
     taskUI(null)}
    openGift(i,e);FX.pop();await line(`${i===2?"And a":"A"} ${pw}! This one is for ${who[i]}.`,run);giveGift(i);await sleep(800,run)}},
  async box(run){if(S.story.only){await line("Uncle Drosselmeyer says the magic word. Box!",run);return}
   const opts=shuffle([["box","📦"],["fox","🦊"],lvl("story")?["sock","🧦"]:["bus","🚌"]]).map(([v,h])=>({v,html:h,cls:"pic"}));
-  taskUI({ask:"Tap each sound and say it. Fred Talk!",word:"box"});const tp=waitTaps();
+  const A=anOnce("match:box");taskUI({ask:"Tap each sound and say it. Fred Talk!",word:"box"});const tp=waitTaps();
   await line("The box is locked! Tap each sound button, and say the sounds. Fred Talk!",run);
   await tp;if(run!==STY.run)return;
   $("sMsg").textContent="Now read the word!";$("sCh").innerHTML=opts.map(c=>`<button class="ch pic" data-v="${c.v}">${c.html}</button>`).join("");
   await line("Now read the word. What is it?",run);
   for(;;){const r=await waitPick();if(!r||run!==STY.run)return;
-   if(r.v==="box"){r.b.classList.add("right");ding();burst(12);$("sMsg").textContent="⭐ Box! The lock clicks open.";await line("Box! The magic word opens the lock.",run);break}
-   r.b.classList.add("wrong");r.b.disabled=true;boop();$("sMsg").textContent="Nearly! Fred Talk it again.";sFred();await line("Nearly! Fred Talk it again: tap the sounds, then read the word.",run)}
+   if(r.v==="box"){A.hit();r.b.classList.add("right");ding();burst(12);$("sMsg").textContent="⭐ Box! The lock clicks open.";await line("Box! The magic word opens the lock.",run);break}
+   r.b.classList.add("wrong");r.b.disabled=true;boop();A.miss(r.v);$("sMsg").textContent="Nearly! Fred Talk it again.";sFred();await line("Nearly! Fred Talk it again: tap the sounds, then read the word.",run)}
   taskUI(null)},
  async drums(run){const L=lvl("green"),words=[];[0,Math.min(1,L),L].forEach(l=>{let w;do w=pick(SPELLW[l]);while(words.includes(w));words.push(w)});STY.drumW=words.map(w=>w[0]);
   if(S.story.only){words.forEach((w,i)=>setDrum(i,w[0]));await line("The soldiers put the letters back on their drums.",run);return}
@@ -1810,10 +1828,10 @@ const TASK={
    $("drum"+i).classList.add("ask");STY.cur={id:++STY.qn,k:"spell",seq:gs};
    taskUI({ask:"Spell the word for the drum. Tap the sounds in order.",board:`<div class="sbcard spell"><span class="sbpic" aria-hidden="true">${e}</span><div class="sslots">${gs.map(()=>"<b></b>").join("")}</div></div>`,ch:shuffle([...gs,...extra]).map(g=>({v:g,html:esc(g),cls:"tile"}))});
    await line(i?`Next drum! Can you spell ${w}?`:`Spell ${w}! Say the sounds in ${w}, then tap them in order.`,run);
-   let pos=0,miss=0;
+   let pos=0,miss=0;const A=anOnce("spellw:"+w);
    for(;;){const r=await waitPick();if(!r||run!==STY.run)return;
-    if(r.v===gs[pos]){r.b.disabled=true;r.b.classList.remove("glow");r.b.classList.add("used");const sl=$("sBoard").querySelectorAll(".sslots b")[pos];sl.textContent=gs[pos];sl.classList.add("on");MB.note(72+pos*4);pos++;miss=0;$("sMsg").textContent="";if(pos===gs.length)break;continue}
-    boop();r.b.classList.remove("wrong");void r.b.offsetWidth;r.b.classList.add("wrong");const rb=r.b;setTimeout(()=>rb.classList.remove("wrong"),500);miss++;
+    if(r.v===gs[pos]){r.b.disabled=true;r.b.classList.remove("glow");r.b.classList.add("used");const sl=$("sBoard").querySelectorAll(".sslots b")[pos];sl.textContent=gs[pos];sl.classList.add("on");MB.note(72+pos*4);pos++;miss=0;$("sMsg").textContent="";if(pos===gs.length){A.hit();break}continue}
+    boop();r.b.classList.remove("wrong");void r.b.offsetWidth;r.b.classList.add("wrong");const rb=r.b;setTimeout(()=>rb.classList.remove("wrong"),500);miss++;A.miss(r.v);
     $("sMsg").textContent=pos?"Nearly! What sound comes next?":"Nearly! What sound comes first?";
     if(miss>=2){const nx=[...$("sCh").querySelectorAll(".ch")].find(b=>!b.disabled&&b.dataset.v===gs[pos]);if(nx)nx.classList.add("glow")}
     await line(pos?`Say ${w} slowly. What sound comes next?`:`Say ${w} slowly. What sound do you hear first?`,run)}
@@ -1826,11 +1844,11 @@ const TASK={
    const fl=shuffle([R0.t,R0.t,R0.t,...R0.ds]);STY.cur={id:++STY.qn,k:"snow",d,ans:R0.t,n:3};
    taskUI({ask:"Catch the 3 snowflakes with this sound!",word:R0.t,wcls:"one",nohop:1,pips:d,ch:fl.map(g=>({v:g,html:`<svg class="fl" viewBox="-12 -12 24 24" aria-hidden="true"><path d="${FLK}"/></svg><span>${esc(g)}</span>`,cls:"flk",aria:g}))});
    await line(R0.say+(r?"":" Say the sound as you catch each one."),run);
-   let got=0,miss=0;
+   let got=0,miss=0;const A=anOnce((kinds[r]==="l"?"sound:":kinds[r]==="sf"?"dg:":"set2:")+R0.t);
    for(;;){const p=await waitPick();if(!p||run!==STY.run)return;
     if(p.v===R0.t){p.b.disabled=true;p.b.classList.remove("glow");p.b.classList.add("right");got++;miss=0;MB.note(76+lit*2,.6);const g=$("gs"+lit);if(g)g.classList.add("on");lit++;
-     $("sMsg").textContent="✨".repeat(got);if(got===3)break;continue}
-    boop();p.b.classList.remove("wrong");void p.b.offsetWidth;p.b.classList.add("wrong");const pb=p.b;setTimeout(()=>pb.classList.remove("wrong"),500);miss++;
+     $("sMsg").textContent="✨".repeat(got);if(got===3){A.hit();break}continue}
+    boop();p.b.classList.remove("wrong");void p.b.offsetWidth;p.b.classList.add("wrong");const pb=p.b;setTimeout(()=>pb.classList.remove("wrong"),500);miss++;A.miss(p.v);
     if(miss>=2){const nx=[...$("sCh").querySelectorAll(".ch.flk")].find(x=>!x.disabled&&x.dataset.v===R0.t);if(nx)nx.classList.add("glow")}
     const part=R0.t.length>1&&R0.t.includes(p.v);$("sMsg").textContent=part?"Look for the letters together!":"Nearly! Look for this sound.";
     await line(part?"That one has just one letter. Look for the letters that go together!":"Not that one. Look for the snowflakes with this sound.",run)}
@@ -1842,11 +1860,11 @@ const TASK={
   const d=qLevel(2),rounds=sweetRounds(b,d);
   for(let r=0;r<3;r++){if(run!==STY.run)return;const R0=rounds[r];STY.cur={id:++STY.qn,k:"sweets",d,ans:R0.ans,n:3,label:R0.say};
    taskUI({ask:R0.ask,word:R0.word,wordH:R0.html,wcls:R0.wcls,nohop:R0.nohop,pips:d,ch:R0.ch.map(([n,c])=>({v:plain(n)+"-"+c,html:sweetSvg(n,c),cls:"swt",aria:(b>=3?c+" ":"")+plain(n)}))});
-   await line(r?R0.next:R0.first,run);let miss=0;
+   await line(r?R0.next:R0.first,run);let miss=0;const A=anOnce(b<=2?"match:"+plain(R0.n):"sent:"+R0.say);
    for(;;){const p=await waitPick();if(!p||run!==STY.run)return;
-    if(p.v===R0.ans){p.b.classList.remove("glow");p.b.classList.add("right");$("sWord").querySelectorAll(".snd").forEach(x=>x.classList.add("on"));ding();burst(12);S.stars++;save();setStars();$("sMsg").textContent="⭐ "+pick(YAY);
+    if(p.v===R0.ans){A.hit();p.b.classList.remove("glow");p.b.classList.add("right");$("sWord").querySelectorAll(".snd").forEach(x=>x.classList.add("on"));ding();burst(12);S.stars++;save();setStars();$("sMsg").textContent="⭐ "+pick(YAY);
      putSweet(r,R0.n,R0.c,true);tb.push([R0.n,R0.c]);FX.pop();await sleep(800,run);break}
-    p.b.classList.add("wrong");p.b.disabled=true;boop();miss++;
+    p.b.classList.add("wrong");p.b.disabled=true;boop();miss++;A.miss(p.v);
     const [wn,wc]=p.v.split("-"),sameN=b>=3&&wn===plain(R0.n),sameC=b>=3&&wc===R0.c;
     if(miss>=2){const nx=[...$("sCh").querySelectorAll(".ch")].find(x=>!x.disabled&&x.dataset.v===R0.ans);if(nx)nx.classList.add("glow")}
     $("sMsg").textContent=sameN?"Look at the colour!":sameC?"Now read what it is!":"Nearly! Fred Talk it.";sFred(R0.fsel);
@@ -1924,7 +1942,7 @@ const QG={
   return {ask:"Which picture starts with this sound?",talk:"Which picture starts with this sound?",word:t[2],wcls:"one",nohop:1,ch:shuffle([t,...ds]).map(x=>({v:x[0],html:x[1],cls:"pic",aria:x[0]})),ans:t[0],ok:`Yes! ${cap1(t[0])}!`,key:"sound:"+t[2],
    async hint(v,run){sLabels();await line(RHYME[t[2]]?`Listen. ${RHYME[t[2]]} Which picture starts with this sound?`:"Look at the sound again. Which picture starts with it?",run)}}},
  match(sp,d){const lv=Math.min(lvl("match"),d-1),P=SQW.filter(x=>x[2]===lv),t=pick(P),ds=shuffle(SQW.filter(x=>x[2]<=Math.max(1,lv)&&x[0]!==t[0])).slice(0,2);
-  return {ask:"Read the word. Which picture is it?",talk:"Read the word. You can Fred Talk it! Which picture is it?",word:t[0],ch:shuffle([t,...ds]).map(x=>({v:x[0],html:x[1],cls:"pic",aria:x[0]})),ans:t[0],ok:`Yes! It says ${t[0]}.`,
+  return {ask:"Read the word. Which picture is it?",talk:"Read the word. You can Fred Talk it! Which picture is it?",word:t[0],ch:shuffle([t,...ds]).map(x=>({v:x[0],html:x[1],cls:"pic",aria:x[0]})),ans:t[0],key:"match:"+t[0],ok:`Yes! It says ${t[0]}.`,
    win(){$("sWord").querySelectorAll(".snd").forEach(x=>x.classList.add("on"))},async hint(v,run){sFred();await line("Nearly! Let's Fred Talk it, then try again.",run)}}},
  red(sp,d){const L=[...new Set(redList().map(w=>plain(w).toLowerCase()))].filter(w=>w.length>1);if(L.length<3)return null;
   if(d>=3){const os=SRED.map(s=>{const ws=s.split(" "),lw=ws.map(w=>w.replace(/[^A-Za-z']/g,"").toLowerCase());return {ws,lw,t:lw.filter(w=>L.includes(w)&&lw.indexOf(w)===lw.lastIndexOf(w))}}).filter(o=>o.t.length);
@@ -1951,7 +1969,7 @@ const QG={
  compare(sp,d){const cmx=Math.min(8,[5,5,8,10,10,10][term("compare")-1]),gap=[3,2,1][d-1];let a,b,t=0;do{a=1+R(cmx);b=1+R(cmx);t++}while((a===b||Math.abs(a-b)<gap||d>=3&&Math.abs(a-b)>2)&&t<200);
   const more=d<=1||Math.random()<.6,word=more?"more":"fewer",win=(more?a>b:a<b)?"A":"B",[eA,nA]=sp.a,[eB,nB]=sp.b;
   const grp=(v,e,n,nm)=>`<button class="ch grp" data-v="${v}" aria-label="${n} ${nm}"><span class="g">${Array(n).fill(`<i>${e}</i>`).join("")}</span><span>${cap1(nm)}</span></button>`;
-  return {ask:`Which group has ${word}?`,talk:`Look carefully. Which group has ${word}? The ${nA}, or the ${nB}?`,board:card(`<div class="sbgrp">${grp("A",eA,a,nA)}${grp("B",eB,b,nB)}</div>`,"cmp"),ans:win,ok:`Yes! There are ${word} ${win==="A"?nA:nB}. ${a} ${nA}, and ${b} ${nB}.`,
+  return {ask:`Which group has ${word}?`,talk:`Look carefully. Which group has ${word}? The ${nA}, or the ${nB}?`,board:card(`<div class="sbgrp">${grp("A",eA,a,nA)}${grp("B",eB,b,nB)}</div>`,"cmp"),ans:win,key:word,ok:`Yes! There are ${word} ${win==="A"?nA:nB}. ${a} ${nA}, and ${b} ${nB}.`,
    async hint(v,run){await line(`Let's count. ${cap1(nA)}: ${countW(a)}. ${cap1(nB)}: ${countW(b)}. Which has ${word}?`,run)}}},
  bonds(sp,d){const tb=term("bonds"),T=tb<=3?(d<=1?pick([3,4,5]):5):tb===4?[5,pick([6,7,8]),pick([8,9,10])][d-1]:[pick([5,6,7]),pick([7,8,9,10]),10][d-1];
   const k=d<=1?Math.max(1,T-1-R(Math.min(2,T-2))):d===2?1+R(T-1):1+R(Math.max(1,Math.ceil(T/2)-1)),m=T-k,[e,name]=sp.bond||["🥁","drums"];
@@ -1975,7 +1993,7 @@ const QG={
   return {ask:"What comes next?",talk:"Look at the pattern. What comes next?",board:card(`<div class="sbseq">${seq.map(x=>`<b>${x[0]}</b>`).join("")}<b class="qm" id="sqm">?</b></div>`),ch:shuffle([a,...ops]).map(x=>({v:x[1],html:x[0],cls:"pic",aria:x[1]})),ans:a[1],ok:`Yes! ${cap1(a[1])} comes next.`,key:"pattern:"+u,
    win(){const q=$("sqm");if(q){q.textContent=a[0];q.className=""}},async hint(v,run){await line(`Let's say it together. ${seq.map(x=>x[1]).join(", ")}... What comes next?`,run)}}},
  listen(sp,d){const n=sp.n||3;
-  return {ask:"How many times did the clock go bong?",talk:"Did you count? How many times did the clock go bong?",ch:nums(n,1,6),ans:n,ok:`Yes! The clock went bong ${numW(n)} times.`,
+  return {ask:"How many times did the clock go bong?",talk:"Did you count? How many times did the clock go bong?",ch:nums(n,1,6),ans:n,key:"listen:"+n,ok:`Yes! The clock went bong ${numW(n)} times.`,
    async hint(v,run){$("sBoard").hidden=false;$("sBoard").innerHTML=card(`<div class="sbbong"><span aria-hidden="true">🕰️</span><i id="sbn"></i></div>`);await line("Let's listen again, and count the bongs.",run);
     for(let i=1;i<=n;i++){if(run!==STY.run)return;MB.bells(1);$("sbn").textContent=i;speak(numW(i));await sleep(1150,run)}await sleep(600,run);$("sBoard").hidden=true;await line("So how many bongs?",run)}}}};
 function sLabels(){document.querySelectorAll("#sCh .ch.pic").forEach(b=>{if(!b.querySelector(".lab"))b.insertAdjacentHTML("beforeend",`<span class="lab">${esc(b.dataset.v)}</span>`)})}
@@ -1990,33 +2008,33 @@ async function quiz(sp,c,run){const d=qLevel(sp.d);
  if(S.story.only)return;
  if(sp.k==="order")return orderQ(pickV(sp,c),c,run,d);
  let k=sp.k;if(sp.alt&&d>=3){const b=base();for(const [t,g] of Object.entries(sp.alt).sort((x,y)=>y[0]-x[0]))if(b>=+t){k=g;break}}
- const Q=QG[k](sp,d,c);if(!Q)return;STY.cur={id:++STY.qn,k,d,ans:String(Q.ans)};
+ const Q=QG[k](sp,d,c);if(!Q)return;const A=anOnce(Q.key||k);STY.cur={id:++STY.qn,k,d,ans:String(Q.ans)};
  if(sp.lead)await line(sp.lead,run);if(run!==STY.run)return;
  let first=true;STY.cnt=0;STY.counting=!!Q.count;
  taskUI({ask:Q.ask,word:Q.word,wcls:Q.wcls,nohop:Q.nohop,ch:Q.ch,board:Q.board,pips:d});if(Q.start)Q.start(run);
  await line(Q.talk,run);
  for(;;){const r=await waitPick();if(!r||run!==STY.run)return;
-  if(String(r.v)===String(Q.ans)){if(Q.win)Q.win();await qRight(r.b,Q,first,run);return}
-  r.b.classList.add("wrong");r.b.disabled=true;boop();if(first){first=false;qAdapt(false)}
+  if(String(r.v)===String(Q.ans)){if(Q.win)Q.win();A.hit();await qRight(r.b,Q,first,run);return}
+  r.b.classList.add("wrong");r.b.disabled=true;boop();A.miss(r.v);if(first){first=false;qAdapt(false)}
   $("sMsg").textContent=pick(["Nearly! Try again.","Ooh, have another go!","Nearly!"]);
   if(Q.hint)await Q.hint(r.v,run);else await line("Nearly! Have another go.",run);if(run!==STY.run)return}}
 async function orderQ(sp,c,run,d){
- if(d<=1)return ask({q:"What happened first?",say:"What happened first?",ch:sp.ch.map(([e,l],i)=>[e,l,i===0?1:0]),ok:`Yes! First, ${sp.ch[0][1].toLowerCase()}.`,back:sp.back},c,run,false,2);
+ if(d<=1)return ask({kind:"order",q:"What happened first?",say:"What happened first?",ch:sp.ch.map(([e,l],i)=>[e,l,i===0?1:0]),ok:`Yes! First, ${sp.ch[0][1].toLowerCase()}.`,back:sp.back},c,run,false,2);
  const items=shuffle(sp.ch.map(([e,l],i)=>({v:String(i),html:`<span class="e">${e}</span><span>${esc(l)}</span>`,cls:"qa"})));let k=0,first=true;STY.cur={id:++STY.qn,k:"order",d,seq:sp.ch.map((_,i)=>String(i))};
  if(sp.lead)await line(sp.lead,run);if(run!==STY.run)return;
- taskUI({ask:sp.q,ch:items,pips:d});await line(sp.say,run);
+ const A=anOnce("order:"+c);taskUI({ask:sp.q,ch:items,pips:d});await line(sp.say,run);
  for(;;){const r=await waitPick();if(!r||run!==STY.run)return;
-  if(+r.v===k){r.b.classList.add("done");r.b.disabled=true;r.b.dataset.n=k+1;MB.note(72+k*4);k++;if(k===items.length){await qRight(null,{ok:sp.ok},first,run);return}$("sMsg").textContent=k===items.length-1?"And last?":"What happened next?";continue}
-  boop();r.b.classList.remove("wrong");void r.b.offsetWidth;r.b.classList.add("wrong");const rb=r.b;setTimeout(()=>rb.classList.remove("wrong"),500);if(first){first=false;qAdapt(false)}
+  if(+r.v===k){r.b.classList.add("done");r.b.disabled=true;r.b.dataset.n=k+1;MB.note(72+k*4);k++;if(k===items.length){A.hit();await qRight(null,{ok:sp.ok},first,run);return}$("sMsg").textContent=k===items.length-1?"And last?":"What happened next?";continue}
+  boop();r.b.classList.remove("wrong");void r.b.offsetWidth;r.b.classList.add("wrong");const rb=r.b;setTimeout(()=>rb.classList.remove("wrong"),500);A.miss();if(first){first=false;qAdapt(false)}
   $("sMsg").textContent=k?"Hmm. What happened next?":"Hmm. What happened first?";await line(k?"Hmm. Think about the story. What happened next?":"Hmm. Think about the story. What happened first?",run)}}
 async function ask(qd,c,run,recap,d=2){
  if(S.story.only){if(!recap&&qd.ok)await line(qd.ok.replace(/^Yes[!.,]?\s*/,""),run);return}
  let ch=qd.ch.map(([e,l,ok])=>({e,l,ok}));if(d<=1&&ch.length>2){const w=ch.filter(x=>!x.ok);ch.splice(ch.indexOf(w[w.length-1]),1)}
- const items=shuffle(ch).map((x,i)=>({v:String(i),html:`<span class="e">${x.e}</span><span>${esc(x.l)}</span>`,cls:"qa",ok:x.ok}));let first=true;STY.cur={id:++STY.qn,k:recap?"recap":"story",d,ans:String(items.findIndex(x=>x.ok)),n:items.length};
+ const items=shuffle(ch).map((x,i)=>({v:String(i),html:`<span class="e">${x.e}</span><span>${esc(x.l)}</span>`,cls:"qa",ok:x.ok}));let first=true;STY.cur={id:++STY.qn,k:recap?"recap":"story",d,ans:String(items.findIndex(x=>x.ok)),n:items.length};const A=anOnce((qd.kind||(recap?"recap":"story"))+":"+c);
  for(;;){if(run!==STY.run)return;taskUI({ask:qd.q,ch:items,pips:recap?0:d});await line(qd.say,run);
   const r=await waitPick();if(!r||run!==STY.run)return;const it=items[+r.v];
-  if(it.ok){await qRight(r.b,{ok:qd.ok},first&&!recap,run);return}
-  r.b.classList.add("wrong");it.off=true;boop();if(first){first=false;if(!recap)qAdapt(false)}await sleep(500,run);taskUI(null);
+  if(it.ok){A.hit();await qRight(r.b,{ok:qd.ok},first&&!recap,run);return}
+  r.b.classList.add("wrong");it.off=true;boop();A.miss();if(first){first=false;if(!recap)qAdapt(false)}await sleep(500,run);taskUI(null);
   if(recap){await line(qd.sum,run);return}
   await line(pick(["Hmm, let's look again!","Let's watch that bit again."]),run);
   for(const k of qd.back||[]){const p=CH[c].pages[k],t=p.rsay||p.say;if(p.hl)hl(p.hl);if(p.rfx)FX[p.rfx]();if(t)await line(t,run)}}}
@@ -2087,6 +2105,144 @@ $("sq").onchange=()=>{S.story.qm=$("sq").value;S.story.qh=[];save()};
 $("mvol").oninput=()=>{S.story.mvol=$("mvol").value/100;MB.vol(S.story.mvol);save()};
 $("caps").onchange=()=>{S.story.caps=$("caps").checked;save()};$("sonly").onchange=()=>{S.story.only=$("sonly").checked;save()};$("sany").onchange=()=>{S.story.any=$("sany").checked;save()};
 $("sreset").onclick=()=>{S.story.done={};S.story.at=null;S.story.t=0;save();$("sreset").textContent="Story reset ✓";setTimeout(()=>$("sreset").textContent="Start the story again",1500)};
+/* ---------- Strengths and things to practise, for grown-ups ----------
+   Each question's first try is noted, in the games and in the Nutcracker story, by skill and by item (a word, a sound, a number).
+   It stays on this device, in S.an:
+    k: item  -> [tries, right first time, last 6 results, day last seen]
+    s: skill -> [tries, right first time, last 40 results]
+    d: day   -> [tries, right first time]
+    m: item  -> {what she picked instead: times}
+    t0: when the record began */
+const AN_SK=[
+ ["snd","Letter sounds",["sounds"],"Practise two or three sounds a day with their pictures and rhymes, like “Maisie, mountain, mountain” for m. Little and often works best."],
+ ["sf","Special friends",["sf","which"],"Special friends are two letters that make one sound. Hunt for them in books and on signs: “Can you find sh?”"],
+ ["s2","Set 2 sounds",["set2"],"Practise one Set 2 sound a day with its phrase, like “ay: may I play?” or “ee: what can you see?”"],
+ ["rw","Reading words",["green","match","dwords"],"Fred Talk it first (say each sound), then say the sounds faster and faster until the word pops out."],
+ ["red","Red words",["red"],"Red words can't be sounded out. Look at the word, say it, then spot it in a book or on a sign."],
+ ["sent","Reading sentences",["sent"],"Point under each word as she reads, then read it again so it sounds like talking."],
+ ["spl","Spelling",["spell"],"Say the word, hold up a finger for each sound (Fred Fingers), then spell it sound by sound."],
+ ["wl","Writing letters",["write"],"Say the letter's rhyme while she writes it, and start at the dot."],
+ ["ql","Quick look (how many?)",["sub"],"Flash dice, dominoes or fingers for two seconds and ask how many, without counting."],
+ ["cnt","Counting",["count"],"Touch or move each one as she counts, one number for each, then ask: “So how many?”"],
+ ["wn","Writing numbers",["numwrite"],"Say the number's rhyme while she writes it, starting at the top."],
+ ["om","One more, one less",["onemore"],"Use the stairs or a number track: one more is one step up, one less is one step down."],
+ ["cmp","More or fewer",["compare"],"Compare real things: which plate has more grapes? Which has fewer? Line them up to check."],
+ ["bnd","Number bonds",["bonds"],"Use fingers: show 5, fold some down. How many are up? How many are down?"],
+ ["dbl","Doubles",["doubles"],"Play mirror games: 3 on this side, 3 on that side. Double 3 is 6."],
+ ["as","Adding and taking away",["addsub"],"Act it out with toys: 4 teddies, and 2 more come. How many now? Then 1 goes home."],
+ ["shp","Shapes",["shapes"],"Go on a shape hunt at home. What's round? What has 3 sides and 3 corners?"],
+ ["pat","Patterns",["pattern"],"Make patterns with blocks, beads or fruit, then ask what comes next."],
+ ["st","Understanding the story",[],"When you read together, stop and ask who, what and why: “Why did Clara throw her slipper?”"],
+ ["rc","Remembering what happened",[],"Before each new chapter, ask her to tell you what happened last time."],
+ ["ord","Putting events in order",[],"Retell a favourite story together, using first, next and last."]];
+/* which skill each item belongs to (by the start of its key), and which game practises it */
+const AN_PRE={sound:"snd",dg:"sf",dgw:"sf",set2:"s2",green:"rw",match:"rw",dw:"rw",red:"red",sent:"sent",spell:"spl",spellw:"spl",write:"wl",
+ sub:"ql",count:"cnt",listen:"cnt",nwrite:"wn",more:"om",less:"om",bond:"bnd",double:"dbl",add:"as",take:"as",shape:"shp",pattern:"pat",story:"st",recap:"rc",order:"ord"};
+const AN_GAME={sound:"sounds",dg:"sf",dgw:"which",set2:"set2",green:"green",match:"match",dw:"dwords",red:"red",sent:"sent",spell:"spell",write:"write",nwrite:"numwrite"};
+const anPre=k=>{const i=k.indexOf(":");return i<0?k:k.slice(0,i)},anVal=k=>{const i=k.indexOf(":");return i<0?"":k.slice(i+1)};
+const anSkill=k=>k==="more"||k==="fewer"?"cmp":AN_PRE[anPre(k)]||null;
+const anDay=(t=Date.now())=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5);
+const anOnes=s=>[...s].filter(c=>c==="1").length,anRate=s=>s.length?anOnes(s)/s.length:1;
+const anJoin=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+
+function anLog(key,ok,wv){key=key==null?"":String(key);const sk=key&&anSkill(key);if(!sk)return;const A=S.an,day=anDay();ok=ok?1:0;if(!A.t0)A.t0=Date.now();
+ const k=A.k[key]||(A.k[key]=[0,0,"",day]);k[0]++;k[1]+=ok;k[2]=(k[2]+ok).slice(-6);k[3]=day;
+ const s=A.s[sk]||(A.s[sk]=[0,0,""]);s[0]++;s[1]+=ok;s[2]=(s[2]+ok).slice(-40);
+ const d=A.d[day]||(A.d[day]=[0,0]);d[0]++;d[1]+=ok;
+ if(!ok&&wv!=null&&wv!==""){const m=A.m[key]||(A.m[key]={});m[wv]=(m[wv]||0)+1}
+ for(const x in A.d)if(day-x>180)delete A.d[x];
+ const ks=Object.keys(A.k);if(ks.length>600)ks.sort((a,b)=>A.k[a][3]-A.k[b][3]).slice(0,100).forEach(x=>{delete A.k[x];delete A.m[x]});
+ save()}
+/* a game question counts as right first time unless she tapped a wrong answer, a grown-up tapped ↺, she said a wrong number,
+   or the microphone needed several goes (one mishear is forgiven, two for a sentence; ✓ Got it from a grown-up always counts) */
+function anQ(r,wv){if(!q||q.logged||!gid)return;q.logged=1;anLog(q.key,r&&!q.missed&&(q.gu||(q.mt||0)<(q.sent?3:2)),wv)}
+function anSkip(){if(q&&!done&&!q.logged&&q.mt)anQ(0)}
+function anMic(){if(!q)return;q.mt=(q.mt||0)+1;if(!q.num||q.logged)return;const ns=tokens(heard).filter(isNum);if(!ns.length)return;
+ const t=ns[ns.length-1],v=NW.findIndex((a,i)=>String(i)===t||a[0]===t);if(v>=0&&String(v)!==String(q.answer))anQ(0,String(v))}
+/* a story question or task round: noted once, right first time or not */
+const anOnce=key=>{let d=0;return {miss(v){if(!d){d=1;anLog(key,0,v)}},hit(){if(!d){d=1;anLog(key,1)}}}};
+
+/* ---- reading the record ---- */
+const anItems=id=>Object.entries(S.an.k).filter(([k])=>anSkill(k)===id).map(([k,v])=>({k,n:v[0],f:v[1],r:v[2]}));
+const anTricky=its=>its.filter(x=>x.n>=2&&anRate(x.r.slice(-4))<=.5).sort((a,b)=>(b.n-b.f)-(a.n-a.f)||b.n-a.n);
+const AN_S2={oo:"oo (moon)",oo2:"oo (book)"};
+function anLabel(k){const p=anPre(k),v=anVal(k);
+ if(p==="set2")return AN_S2[v]||v;if(p==="pattern")return v+" patterns";if(p==="double")return "double "+v;
+ if(p==="bond"){const [a,b]=v.split("+").map(Number);return `${a} and ${b} make ${a+b}`}
+ if(p==="add")return v.replace("+"," + ");if(p==="take")return v.replace("-"," − ");
+ if(p==="more"&&v)return "one more than "+v;if(p==="less")return "one less than "+v;return v==="i"?"I":v||k}
+/* what a wrongly picked picture stands for, so picking the dog for b reads as a mix-up of b and d; only real sounds (or red words) count */
+function anMap(id){const m={},known=new Set();
+ if(id==="snd"){SOUNDS.forEach(x=>{m[x[1]]=x[0];known.add(x[0])});SQS.flat().concat(SQX).forEach(x=>{m[x[0]]=x[2];known.add(x[2])})}
+ else if(id==="sf"){DG.forEach(x=>{m[x[1]]=x[0];known.add(x[0])});DGS.forEach(d=>known.add(d))}
+ else if(id==="s2")SET2.forEach(x=>{m[x[2]]=x[0];known.add(x[0]);known.add(x[1])});
+ else if(id==="red")RED0.concat(S.red).forEach(w=>known.add(plain(w).toLowerCase()));return {m,known}}
+/* her most common mix-ups, each named the way round it happens most (the sound asked for first) */
+function anMix(id){const {m:map,known}=anMap(id),lab=v=>id==="s2"?(AN_S2[v]||v):v,P={};
+ for(const [k,mm] of Object.entries(S.an.m)){if(anSkill(k)!==id)continue;const t=anVal(k);
+  for(const [v,c] of Object.entries(mm)){const w=map[v]||v;if(!w||w===t||!known.has(w))continue;const e=P[[t,w].sort().join("|")]||(P[[t,w].sort().join("|")]={c:0,d:{}});e.c+=c;e.d[t+"|"+w]=(e.d[t+"|"+w]||0)+c}}
+ return Object.values(P).filter(e=>e.c>=2).sort((a,b)=>b.c-a.c).slice(0,3).map(e=>{const [a,b]=Object.entries(e.d).sort((x,y)=>y[1]-x[1])[0][0].split("|");return [lab(a),lab(b),e.c]})}
+function anNums(its){const by={};for(const x of its){const n=+anVal(x.k);if(!Number.isFinite(n))continue;const b=by[n]||(by[n]={n:0,r:""});b.n+=x.n;b.r+=x.r}
+ const ns=Object.keys(by).map(Number).sort((a,b)=>a-b);if(!ns.length)return "";let up=0;for(const n of ns){if(anRate(by[n].r.slice(-4))>=.75)up=n;else break}
+ const hard=ns.filter(n=>by[n].n>=2&&anRate(by[n].r.slice(-4))<=.5);
+ return [up>ns[0]?`Sure with ${ns[0]} to ${up}.`:"",hard.length?`Trickier: ${anJoin(hard.map(String))}.`:""].filter(Boolean).join(" ")}
+function anSlips(id){let one=0,all=0;for(const [k,m] of Object.entries(S.an.m)){if(anSkill(k)!==id)continue;const n=+anVal(k);if(!Number.isFinite(n))continue;
+ for(const [v,c] of Object.entries(m)){if(!Number.isFinite(+v))continue;all+=c;if(Math.abs(+v-n)===1)one+=c}}return all>=3&&one/all>=.6}
+function anSplit(its,inA,inB,aHard,bHard){const agg=f=>{const g=its.filter(x=>f(x.k));return {n:g.reduce((s,x)=>s+x.n,0),r:g.map(x=>x.r).join("")}},A=agg(inA),B=agg(inB);
+ if(A.n<3||B.n<3)return "";const pa=anRate(A.r.slice(-8)),pb=anRate(B.r.slice(-8));return pa-pb>=.25?bHard:pb-pa>=.25?aHard:""}
+function anBonds(its){const by={};for(const x of its){const [a,b]=anVal(x.k).split("+").map(Number),T=a+b;if(!Number.isFinite(T))continue;const g=by[T]||(by[T]={n:0,r:""});g.n+=x.n;g.r+=x.r}
+ const Ts=Object.keys(by).map(Number).sort((a,b)=>a-b),sure=Ts.filter(T=>by[T].n>=2&&anRate(by[T].r.slice(-4))>=.75),hard=Ts.filter(T=>by[T].n>=2&&anRate(by[T].r.slice(-4))<=.5);
+ return [sure.length?`Sure making ${anJoin(sure.map(String))}.`:"",hard.length?`Trickier: making ${anJoin(hard.map(String))}.`:""].filter(Boolean).join(" ")}
+function anDetail(x,its,tk){const id=x.id,out=[];
+ if(id==="ql"||id==="cnt"){out.push(anNums(its));if(id==="cnt"&&anSlips(id))out.push("Most slips are one out, which usually means missing one or counting one twice. Touching each one helps.")}
+ else if(id==="om")out.push(anSplit(its,k=>k.startsWith("more:"),k=>k.startsWith("less:"),"One more is trickier than one less.","One less is trickier than one more."));
+ else if(id==="cmp")out.push(anSplit(its,k=>k==="more",k=>k==="fewer","“More” is trickier than “fewer”.","“Fewer” is trickier than “more”."));
+ else if(id==="as")out.push(anSplit(its,k=>k.startsWith("add:"),k=>k.startsWith("take:"),"Adding is trickier than taking away.","Taking away is trickier than adding."));
+ else if(id==="bnd")out.push(anBonds(its));
+ else if(!["sent","st","rc","ord"].includes(id)){
+  if(tk.length)out.push(`${x.st==="good"?"Still tricky":"Trickiest"}: ${tk.slice(0,6).map(t=>`<b>${esc(anLabel(t.k))}</b>`).join(", ")}.`);
+  if(["snd","sf","s2","red"].includes(id)){const mx=anMix(id);if(mx.length)out.push("Mixes up "+anJoin(mx.map(([a,b,c])=>`<b>${esc(a)}</b> and <b>${esc(b)}</b> (${c} times)`))+".")}
+  const sure=its.filter(t=>t.r.length>=2&&anRate(t.r.slice(-3))===1).length;if(sure>=3&&!["dbl","shp","pat"].includes(id))out.push(`Sure of ${sure} so far.`)}
+ return out.filter(Boolean).join(" ")}
+/* the game to practise a skill in, and which of her trickiest items that game can bring up first */
+const AN_FOCUS={red:()=>[redList(),w=>plain(w).toLowerCase()],green:()=>[greenList(),w=>plain(w).toLowerCase()],sounds:()=>[SOUNDS1,t=>t[0]],sf:()=>[DGS,d=>d],which:()=>[DG,e=>e[0]],
+ set2:()=>[byLvl("set2",S2_L),id=>id],dwords:()=>[byLvl("dwords",DGW_L),w=>w],match:()=>[byLvl("match",PICS_L),t=>t[0]],write:()=>[LETTERS,c=>c],numwrite:()=>[NUMS,n=>String(n)]};
+function anPlan(id){const sk=AN_SK.find(x=>x[0]===id),tk=anTricky(anItems(id)),gs=sk?sk[2].filter(g=>G[g]&&(G[g].min||0)<=base()):[];if(!gs.length)return null;
+ const c={};tk.forEach(x=>{const g=AN_GAME[anPre(x.k)];if(gs.includes(g))c[g]=(c[g]||0)+1});const g=(Object.entries(c).sort((a,b)=>b[1]-a[1])[0]||[gs[0]])[0];
+ const plan={g,L:null,f:[],names:[]};if(!AN_FOCUS[g]||!tk.length)return plan;const [L,val]=AN_FOCUS[g](),seen=new Set();plan.L=L;
+ for(const t of tk.slice(0,4)){const v=anVal(t.k).toLowerCase();if(seen.has(v))continue;const e=L.find(e=>String(val(e)).toLowerCase()===v);if(e){seen.add(v);plan.f.push(e);plan.names.push(anLabel(t.k))}}
+ return plan}
+function anPlay(id){const p=anPlan(id);if(!p)return;
+ if(p.f.length){const o=shuffle(p.L.filter(e=>!p.f.includes(e))),order=[];for(let r=0;r<2;r++)for(const e of shuffle(p.f)){order.push(e);if(o.length)order.push(o.shift())}
+  S.decks[p.g]={list:p.L,order:order.concat(o),pos:0}}
+ $("panel").hidden=true;grp=G[p.g].g;start(p.g)}
+
+function anRender(){const box=$("anBox");if(!box)return;const A=S.an,now=anDay(),sum=l=>l.reduce((a,[,v])=>[a[0]+v[0],a[1]+v[1]],[0,0]),pc=([n,f])=>Math.round(100*f/n)+"%",dd=n=>n===1?"day":"days";
+ const days=Object.entries(A.d).map(([d,v])=>[+d,v]),tot=sum(days);
+ if(!tot[0]){box.innerHTML=`<p>Nothing noted yet. From now on, each answer in the games and in the Nutcracker story is noted here, so after a few games you'll see what she finds easy and what to practise.</p>`;return}
+ const wk=days.filter(([d])=>now-d<7),wt=sum(wk),since=new Date(A.t0).toLocaleDateString("en-GB",{day:"numeric",month:"long"});
+ const rows=AN_SK.map(([id,name,games,tip])=>{const s=A.s[id];if(!s||!s[0])return {id,name,games,tip,n:0};const r=s[2],w=r.slice(-20),p=anRate(w);
+  let tr="";if(r.length>=24){const a=anRate(r.slice(-12)),b=anRate(r.slice(-24,-12));tr=a-b>=.2?"up":b-a>=.2?"down":""}
+  return {id,name,games,tip,n:s[0],w,p,tr,st:s[0]<5?"new":p>=.85?"good":p<.65?"work":"ok"}});
+ const row=x=>{const its=anItems(x.id),tk=anTricky(its),det=anDetail(x,its,tk),plan0=tk.length||x.st==="work"?anPlan(x.id):null,plan=plan0&&(x.st==="work"||plan0.f.length)?plan0:null,lv=S.adapt?x.games.map(g=>S.off[g]||0).find(Boolean)||0:0;
+  const btn=plan?`<button data-an="${x.id}">${plan.f.length?"Practise "+esc(anJoin(plan.names)):"Play “"+esc(G[plan.g].n)+"”"}</button>`:"";
+  return `<div class="anrow"><div class="anhd"><b>${esc(x.name)}</b><span class="anbar" aria-hidden="true"><i style="width:${Math.round(x.p*100)}%"></i></span><span class="annum">${anOnes(x.w)} of ${x.n>20?"her last 20":x.w.length} right first time</span>`+
+   (x.tr?`<em class="antr ${x.tr}">${x.tr==="up"?"↑ getting better":"↓ trickier lately"}</em>`:"")+(lv?`<em class="antr">${lv>0?"on harder questions now":"on easier questions for now"}</em>`:"")+
+   `</div>${det?`<p class="andet">${det}</p>`:""}${x.st==="work"?`<p class="antip">Try this: ${esc(x.tip)}</p>`:""}${btn}</div>`};
+ const good=rows.filter(r=>r.st==="good").sort((a,b)=>b.p-a.p||b.n-a.n),work=rows.filter(r=>r.st==="work").sort((a,b)=>a.p-b.p||b.n-a.n),
+  ok=rows.filter(r=>r.st==="ok").sort((a,b)=>a.p-b.p),fresh=rows.filter(r=>r.st==="new"),none=rows.filter(r=>!r.n&&r.games.some(g=>G[g]&&(G[g].min||0)<=base()));
+ const part=(cls,title,list)=>list.length?`<div class="ang ${cls}"><h4>${title}</h4>${list.map(row).join("")}</div>`:"";
+ box.innerHTML=`<p class="ansum">Since ${since}: <b>${tot[0]}</b> answers on ${days.length} ${dd(days.length)}, ${pc(tot)} right first time.`+
+   (wt[0]&&wk.length<days.length?` In the last 7 days: ${wt[0]} answers on ${wk.length} ${dd(wk.length)}, ${pc(wt)} right first time.`:"")+(tot[0]<40?" Early days: this gets clearer the more she plays.":"")+`</p>`+
+  (good.length||work.length?`<p class="ansum">${good.length?`<b>Going well:</b> ${esc(anJoin(good.slice(0,4).map(r=>r.name)))}. `:""}${work.length?`<b>Worth practising:</b> ${esc(anJoin(work.slice(0,3).map(r=>r.name)))}.`:""}</p>`:"")+
+  part("good","Going well",good)+part("work","Worth practising",work)+part("ok","Getting there",ok)+
+  (fresh.length?`<p><b>Just started</b> (too few answers to tell yet): ${esc(anJoin(fresh.map(r=>r.name)))}.</p>`:"")+
+  (none.length?`<p><b>Not tried yet:</b> ${esc(anJoin(none.map(r=>r.name)))}.</p>`:"")+
+  `<p class="annote">The questions match her stage, ${esc(TERMS[base()-1].split(" (")[0])} of Reception, so this shows how she's doing with work for her stage. “Right first time” means no wrong answer before the right one. Recent answers count most, so this changes as she learns. In the reading-aloud games one microphone mishear is forgiven; if she read it right and the microphone didn't hear, tap ✓ Got it. All of this stays on this device.</p><div class="row"><button id="anClr">Clear this record</button></div>`}
+$("anBox").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.an)anPlay(b.dataset.an);
+ else if(b.id==="anClr"){if(b.dataset.sure){S.an={k:{},s:{},d:{},m:{},t0:0};save();anRender()}
+  else{b.dataset.sure=1;b.textContent="Tap again to clear it";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Clear this record"}},4000)}}});
 $("storyBtn").insertAdjacentHTML("afterbegin",`<svg viewBox="-30 -146 60 152" aria-hidden="true">${nutcracker()}</svg>`);
 setStars();
 }
