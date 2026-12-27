@@ -676,7 +676,7 @@ const COLS=["#e2363b","#ff8a1f","#f2b400","#2e9e4f","#2f7fd6","#8a4fd6","#ff5c9a
 const DICE={1:[[50,50]],2:[[25,25],[75,75]],3:[[25,25],[50,50],[75,75]],4:[[25,25],[75,25],[25,75],[75,75]],5:[[25,25],[75,25],[50,50],[25,75],[75,75]],6:[[27,20],[73,20],[27,50],[73,50],[27,80],[73,80]]};
 
 let st={};try{st=JSON.parse(localStorage.getItem("frogpond")||localStorage.getItem("wordpond")||"{}")}catch(e){}
-const S={red:(!st.red||st.red.join()===RED_OLD.join())?RED0.slice():st.red,green:(!st.green||st.green.join()===GREEN_OLD.join())?GREEN0.slice():st.green,stars:st.stars||0,got:st.got||{},gs:st.gs||{},flash:st.flash??2000,talk:st.talk??true,stage:st.term||(/^[012]$/.test(st.stage||"")?String([1,3,5][+st.stage]):"auto"),adapt:st.adapt??true,off:st.off||{},hist:st.hist||{},story:Object.assign({done:{},at:null,t:0,mvol:.7,caps:true,only:false,any:false,qm:"auto",ql:0,qh:[]},st.story||{}),decks:{},last:{}};
+const S={red:(!st.red||st.red.join()===RED_OLD.join())?RED0.slice():st.red,green:(!st.green||st.green.join()===GREEN_OLD.join())?GREEN0.slice():st.green,stars:st.stars||0,got:st.got||{},gs:st.gs||{},flash:st.flash??2000,talk:st.talk??true,stage:st.term||(/^[012]$/.test(st.stage||"")?String([1,3,5][+st.stage]):"auto"),adapt:st.adapt??true,off:st.off||{},hist:st.hist||{},story:Object.assign({done:{},at:null,t:0,mvol:.7,caps:true,only:false,any:false,qm:"auto",ql:0,qh:[],sv:{}},st.story||{}),decks:{},last:{}};
 const save=()=>{try{localStorage.setItem("frogpond",JSON.stringify({red:S.red,green:S.green,stars:S.stars,got:S.got,gs:S.gs,flash:S.flash,talk:S.talk,term:S.stage,adapt:S.adapt,off:S.off,hist:S.hist,story:S.story}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -1416,11 +1416,17 @@ function stageSVG(){
 /* ---- the chapters. A page sets the scene (add/rm/set), plays music and effects, and the narrator speaks; tasks and questions sit between pages ---- */
 const BAUB=[["#e2363b","⭐"],["#7b3fc4","🎁"],["#2f7fd6","🐭"],["#9ad0ec","❄️"],["#ff5c9a","🍬"],["#8d5a3b","🍫"],["#00a0a8","🍵"],["#2e9e4f","🍭"],["#ff8fb1","🌸"],["#e9b949","🧚"]];
 const CH=[
- {t:"The party",ico:"🎄",recap:{q:"What happened last time?",say:"Do you remember what happened last time? Did Clara have a Christmas party, a day at the beach, or a trip to the moon?",ch:[["🎄","A Christmas party",1],["🏖️","A day at the beach"],["🚀","A trip to the moon"]],ok:"Yes! Clara had a Christmas party, with presents and marching.",sum:"Last time, Clara had a Christmas party. Everyone marched round the tree, and you read the gift tags!"},
+ {t:"The party",ico:"🎄",recap:{sum:"Last time, Clara had a Christmas party. Everyone marched round the tree, and you read the gift tags!",vs:[
+  {q:"What happened last time?",say:"Do you remember what happened last time? Did Clara have a Christmas party, a day at the beach, or a trip to the moon?",ch:[["🎄","A Christmas party",1],["🏖️","A day at the beach"],["🚀","A trip to the moon"]],ok:"Yes! Clara had a Christmas party, with presents and marching."},
+  {q:"What did everyone get at the party?",say:"Do you remember? Last time, what did everyone get at the party?",ch:[["🎁","A present",1],["🐶","A puppy"],["🍦","An ice cream"]],ok:"Yes! Everyone got a present, and you read the gift tags."},
+  {q:"What did the children do round the tree?",say:"Do you remember? Last time, what did the children do, round and round the Christmas tree?",ch:[["🚶","They marched",1],["🏊","They swam"],["😴","They slept"]],ok:"Yes! The children marched round and round the tree. Left, right, left, right!"}]},
   pages:[
   {add:"open",song:"march",fx:"whoosh",wait:1600,hl:"hlWin",say:"It is Christmas Eve. Outside, the snow is falling."},
   {add:"kids",say:"This is Clara, and her little brother Fritz."},
-  {qz:[{k:"story",d:1,q:"Who is Clara's little brother?",say:"Who is Clara's little brother?",ch:[["👦","Fritz",1],["👴","Grandad"],["🐶","A puppy"]],ok:"Yes! Fritz is Clara's little brother.",back:[1]}]},
+  {qz:[{k:"story",d:1,vs:[
+   {q:"Who is Clara's little brother?",say:"Who is Clara's little brother?",ch:[["👦","Fritz",1],["👴","Grandad"],["🐶","A puppy"]],ok:"Yes! Fritz is Clara's little brother.",back:[1]},
+   {q:"Who is Fritz's big sister?",say:"Fritz has a big sister. Who is she?",ch:[["👧","Clara",1],["👵","Granny"],["🐱","A cat"]],ok:"Yes! Clara is Fritz's big sister.",back:[1]},
+   {q:"What is falling outside?",say:"Look out of the window. What is falling outside?",ch:[["❄️","Snow",1],["🌧️","Rain"],["🍂","Leaves"]],ok:"Yes! Snow is falling outside, on Christmas Eve.",back:[0]}]}]},
   {add:"guests",say:"Mum and Dad are having a party. Here come all their friends!"},
   {add:"lights",hl:"hlTree",say:"Look at the big Christmas tree! The lights twinkle and shine."},
   {qz:[{k:"quick",d:1,of:["🔔","bells","bell"],lead:"There are shiny bells on the tree. Let's play quick look!"}]},
@@ -1431,17 +1437,26 @@ const CH=[
   {task:"gifts"},
   {add:"held",say:"Everyone has a present. Thank you for helping!"},
   {qz:[{k:"count",d:1,of:["🎁","presents","present"],lead:"There are even more presents under the tree."},
-   {k:"story",d:1,q:"What special day is it?",say:"What special day is it? Is it Christmas, a birthday, or a day at the beach?",ch:[["🎄","Christmas",1],["🎂","A birthday"],["🏖️","Beach day"]],ok:"Yes! It is Christmas Eve, the night before Christmas.",back:[0,4]},
+   {k:"story",d:1,vs:[
+   {q:"What special day is it?",say:"What special day is it? Is it Christmas, a birthday, or a day at the beach?",ch:[["🎄","Christmas",1],["🎂","A birthday"],["🏖️","Beach day"]],ok:"Yes! It is Christmas Eve, the night before Christmas.",back:[0,4]},
+   {q:"Who is having a party?",say:"Who is having a party?",ch:[["👪","Mum and Dad",1],["🐭","The mice"],["⛄","The snowmen"]],ok:"Yes! Mum and Dad are having a party, with all their friends.",back:[3]},
+   {q:"What twinkles on the tree?",say:"What twinkles and shines on the Christmas tree?",ch:[["✨","Lights",1],["🍌","Bananas"],["🧦","Socks"]],ok:"Yes! The lights twinkle and shine on the Christmas tree.",back:[4]}]},
    {k:"red",d:2,lead:"Let's find a red word. Red words are tricky words we just have to know!"}]},
   {add:"knock",song:null,fx:"knock",wait:1500,say:"Knock, knock! Who can that be at the door? Find out next time!",hold:800},
   {end:1}]},
- {t:"Uncle Drosselmeyer",ico:"🎁",recap:{q:"What broke last time?",say:"Do you remember? Last time, what did Fritz break?",ch:[["💂","The Nutcracker",1],["🚗","A car"],["🥁","A drum"]],ok:"Yes! Fritz broke the Nutcracker, and Clara rocked him to sleep.",sum:"Last time, Fritz broke the Nutcracker. Uncle Drosselmeyer mended him with a hanky, and Clara rocked him to sleep."},
+ {t:"Uncle Drosselmeyer",ico:"🎁",recap:{sum:"Last time, Fritz broke the Nutcracker. Uncle Drosselmeyer mended him with a hanky, and Clara rocked him to sleep.",vs:[
+  {q:"What broke last time?",say:"Do you remember? Last time, what did Fritz break?",ch:[["💂","The Nutcracker",1],["🚗","A car"],["🥁","A drum"]],ok:"Yes! Fritz broke the Nutcracker, and Clara rocked him to sleep."},
+  {q:"What was in the magic box?",say:"Do you remember? Last time, Uncle Drosselmeyer gave Clara a magic box. What was inside?",ch:[["💂","A Nutcracker",1],["🚲","A bike"],["🎈","A balloon"]],ok:"Yes! There was a Nutcracker inside the magic box."},
+  {q:"Where did the Nutcracker sleep?",say:"Do you remember? Last time, where did Clara put the Nutcracker to sleep?",ch:[["🛏️","In the dolls' bed",1],["🛁","In the bath"],["🚗","In a car"]],ok:"Yes! Clara rocked him to sleep in the dolls' bed."}]},
   pages:[
   {set:"open kids lights",song:"march",fx:"whoosh",wait:1600,say:"Clara's Christmas party is still going on."},
   {add:"clock",song:null,fx:"bells",wait:3400,say:"Bong, bong, bong! The old clock strikes, and the owl on top flaps its wings."},
   {qz:[{k:"listen",d:1,n:3}]},
   {rm:"clock",add:"dross",song:"dross",fx:"whoosh",wait:900,say:"In comes Uncle Drosselmeyer, with his swirly cape. He makes magic toys!"},
-  {qz:[{k:"story",d:1,q:"What does Uncle Drosselmeyer make?",say:"What does Uncle Drosselmeyer make? Magic toys, cakes, or cars?",ch:[["🧸","Magic toys",1],["🍰","Cakes"],["🚗","Cars"]],ok:"Yes! He makes magic toys.",back:[3]}]},
+  {qz:[{k:"story",d:1,vs:[
+   {q:"What does Uncle Drosselmeyer make?",say:"What does Uncle Drosselmeyer make? Magic toys, cakes, or cars?",ch:[["🧸","Magic toys",1],["🍰","Cakes"],["🚗","Cars"]],ok:"Yes! He makes magic toys.",back:[3]},
+   {q:"What sits on top of the clock?",say:"Look at the old clock. What sits on top, and flaps its wings?",ch:[["🦉","An owl",1],["🐱","A cat"],["🐸","A frog"]],ok:"Yes! An owl sits on top of the clock, and flaps its wings.",back:[1]},
+   {q:"Who has come to the party?",say:"Who has come to the party, in a swirly cape?",ch:[["🧙","Uncle Drosselmeyer",1],["🦖","A dinosaur"],["🐻","A big bear"]],ok:"Yes! Uncle Drosselmeyer has come to the party.",back:[3]}]}]},
   {add:"dolls",song:"waltz",fx:"sparkle",say:"He has brought two magic dolls. Look! They can dance all by themselves."},
   {add:"waltz",say:"One, two, three. One, two, three. Can you sway like a dancing doll?",hold:6000},
   {qz:[{k:"pattern",d:2,set:"dance",lead:"The dolls are dancing in a pattern."}]},
@@ -1452,15 +1467,24 @@ const CH=[
   {qz:[{k:"more",d:2,dir:-1,of:["🌰","nuts","nut"],gone:"The Nutcracker cracks one!",lead:"Crunch! The Nutcracker loves cracking nuts."}]},
   {rm:"crack",add:"grab",say:"But Fritz grabs the Nutcracker. He pulls, and pulls..."},
   {rm:"grab",add:"broken sad",song:null,fx:"crack",rfx:"crack",wait:700,hl:"hlNut",say:"Crack! Oh no! The Nutcracker is broken."},
-  {qz:[{k:"story",d:2,q:"How does Clara feel?",say:"How does Clara feel when the Nutcracker breaks? Is she sad, happy, or sleepy?",ch:[["😢","Sad",1],["😄","Happy"],["😴","Sleepy"]],ok:"Yes. Clara feels sad.",back:[14]},
-   {k:"story",d:3,q:"Why is Clara sad?",say:"Why is Clara sad?",ch:[["💔","Her toy broke",1],["🌧️","It is raining"],["🍰","There's no cake"]],ok:"Yes! Clara is sad because Fritz broke her new Nutcracker.",back:[13,14]}]},
+  {qz:[{k:"story",d:2,vs:[
+   {q:"How does Clara feel?",say:"How does Clara feel when the Nutcracker breaks? Is she sad, happy, or sleepy?",ch:[["😢","Sad",1],["😄","Happy"],["😴","Sleepy"]],ok:"Yes. Clara feels sad.",back:[14]},
+   {q:"Who broke the Nutcracker?",say:"Oh dear. Who broke the Nutcracker?",ch:[["👦","Fritz",1],["👧","Clara"],["🧙","Uncle Drosselmeyer"]],ok:"Yes. Fritz pulled too hard, and the Nutcracker broke.",back:[13,14]},
+   {q:"Who was inside the magic box?",say:"Who was inside the magic box?",ch:[["💂","The Nutcracker",1],["🐰","A rabbit"],["🦖","A dinosaur"]],ok:"Yes! The Nutcracker was inside the magic box.",back:[10,11]}]},
+   {k:"story",d:3,vs:[
+   {q:"Why is Clara sad?",say:"Why is Clara sad?",ch:[["💔","Her toy broke",1],["🌧️","It is raining"],["🍰","There's no cake"]],ok:"Yes! Clara is sad because Fritz broke her new Nutcracker.",back:[13,14]},
+   {q:"Why couldn't Clara open the box?",say:"At first, why couldn't Clara open the magic box?",ch:[["🔒","It was locked",1],["🧊","It was frozen"],["🐭","A mouse sat on it"]],ok:"Yes! The box was locked, until you read the magic word.",back:[8]},
+   {q:"Why are the dolls magic?",say:"Why are Uncle Drosselmeyer's dolls magic?",ch:[["💃","They dance by themselves",1],["🍪","They are made of biscuit"],["🎈","They can fly"]],ok:"Yes! The magic dolls can dance, all by themselves.",back:[5]}]}]},
   {rm:"sad",add:"hanky",fx:"sparkle",say:"Fritz says sorry. Uncle Drosselmeyer ties his hanky round the Nutcracker, like a bandage."},
   {qz:[{k:"sound",d:2,lead:"That's better! Let's play a sounds game."}]},
   {rm:"broken hanky dross",add:"bed night rock",song:"lullaby",wait:600,say:"Clara lays him in the dolls' bed, and rocks him gently to sleep. Night night, Nutcracker.",hold:6000},
   {qz:[{k:"match",d:3,lead:"Shh! While the Nutcracker sleeps, let's read a word."}]},
   {fx:"bell1",say:"But when the clock strikes midnight, something magic will happen. Find out next time!",hold:1200},
   {end:1}]},
- {t:"The Mouse King",ico:"🐭",recap:{q:"Who did Clara bonk last time?",say:"Do you remember? Last time, who did Clara bonk with her slipper?",ch:[["🐭","The Mouse King",1],["🧙","Uncle Drosselmeyer"],["👦","Fritz"]],ok:"Yes! Clara bonked the Mouse King, and the Nutcracker turned into a prince.",sum:"Last time, the mice came out at midnight. Clara threw her slipper at the Mouse King, and the Nutcracker turned into a prince!"},
+ {t:"The Mouse King",ico:"🐭",recap:{sum:"Last time, the mice came out at midnight. Clara threw her slipper at the Mouse King, and the Nutcracker turned into a prince!",vs:[
+  {q:"Who did Clara bonk last time?",say:"Do you remember? Last time, who did Clara bonk with her slipper?",ch:[["🐭","The Mouse King",1],["🧙","Uncle Drosselmeyer"],["👦","Fritz"]],ok:"Yes! Clara bonked the Mouse King, and the Nutcracker turned into a prince."},
+  {q:"What did the Nutcracker turn into?",say:"Do you remember? Last time, what did the Nutcracker turn into?",ch:[["🤴","A prince",1],["🐸","A frog"],["🐭","A mouse"]],ok:"Yes! The Nutcracker turned into a real prince."},
+  {q:"What did Clara throw?",say:"Do you remember? Last time, what did Clara throw at the Mouse King?",ch:[["🥿","Her slipper",1],["🍰","A cake"],["⚽","A ball"]],ok:"Yes! Clara threw her slipper. Bonk!"}]},
   pages:[
   {set:"open night bed lights holes",song:"lullaby",fx:"whoosh",wait:1600,say:"It is the middle of the night. Everyone in the house is fast asleep."},
   {add:"clara",say:"But Clara can't sleep. She tiptoes downstairs, to see her Nutcracker."},
@@ -1470,7 +1494,10 @@ const CH=[
   {add:"mice",song:"mice",fx:"squeak",wait:700,say:"Squeak, squeak! Out of their holes come lots of little grey mice, with twitchy noses and long pink tails."},
   {qz:[{k:"quick",d:2,of:["🐭","mice","mouse"],lead:"Let's play quick look with the mice!"}]},
   {add:"king",fx:"squeak",hl:"hlKing",say:"And here comes the Mouse King! He has a golden crown, a purple cape, and a big piece of cheese. He wants all the Christmas sweets for himself!"},
-  {qz:[{k:"story",d:2,q:"Who is the leader of the mice?",say:"Who is the leader of the mice?",ch:[["🐭","The Mouse King",1],["🧙","Uncle Drosselmeyer"],["👦","Fritz"]],ok:"Yes! The Mouse King is the leader of the mice.",back:[7]}]},
+  {qz:[{k:"story",d:2,vs:[
+   {q:"Who is the leader of the mice?",say:"Who is the leader of the mice?",ch:[["🐭","The Mouse King",1],["🧙","Uncle Drosselmeyer"],["👦","Fritz"]],ok:"Yes! The Mouse King is the leader of the mice.",back:[7]},
+   {q:"What does the Mouse King want?",say:"What does the Mouse King want, all for himself?",ch:[["🍬","All the sweets",1],["🧦","All the socks"],["📚","All the books"]],ok:"Yes! The Mouse King wants all the Christmas sweets for himself.",back:[7]},
+   {q:"What time was it?",say:"The clock went bong, twelve times, in the middle of the night. What time was it?",ch:[["🕛","Midnight",1],["🥣","Breakfast time"],["☀️","Lunchtime"]],ok:"Yes! It was midnight, when the magic began.",back:[2]}]}]},
   {rm:"bed",add:"alive hanky",fx:"fanfare",say:"But look! The Nutcracker jumps out of bed. He is awake! Soldiers, come and help, he calls."},
   {add:"soldiers",say:"Out march the toy soldiers. Left, right, left, right!",hold:1500},
   {qz:[{k:"compare",d:2,a:["💂","soldiers"],b:["🐭","mice"]}]},
@@ -1482,37 +1509,53 @@ const CH=[
   {rm:"rat",add:"fight",say:"The Mouse King waves his cheese at the Nutcracker. The Nutcracker waves his little wooden sword. Swish! Swoosh!"},
   {add:"throw",fx:"whoosh",wait:300,say:"Clara wants to help. She takes off her slipper, and throws it as hard as she can!"},
   {rm:"fight",add:"dizzy",fx:"bonk",rfx:"bonk",hl:"hlKing",say:"Bonk! It lands right on the Mouse King's crown. Now he is so dizzy, he can't stand up straight!"},
-  {qz:[{k:"story",d:3,q:"Why did the Mouse King get dizzy?",say:"Why did the Mouse King get dizzy?",ch:[["🥿","A slipper bonked him",1],["🍰","He ate too much cake"],["🎠","He went on a ride"]],ok:"Yes! Clara's slipper bonked him on his crown.",back:[17,18]}]},
+  {qz:[{k:"story",d:3,vs:[
+   {q:"Why did the Mouse King get dizzy?",say:"Why did the Mouse King get dizzy?",ch:[["🥿","A slipper bonked him",1],["🍰","He ate too much cake"],["🎠","He went on a ride"]],ok:"Yes! Clara's slipper bonked him on his crown.",back:[17,18]},
+   {q:"Why couldn't the soldiers play their drums?",say:"At first, why couldn't the soldiers play their drums?",ch:[["🐭","Mice nibbled the letters",1],["🌧️","The drums got wet"],["😴","The soldiers were asleep"]],ok:"Yes! The mice nibbled the letters off, and you put them back.",back:[12]},
+   {q:"Why did Clara throw her slipper?",say:"Why did Clara throw her slipper?",ch:[["🤝","To help the Nutcracker",1],["⚽","To play a game"],["👟","It was too small"]],ok:"Yes! Clara wanted to help the Nutcracker.",back:[17]}]}]},
   {add:"run",fx:"squeak",song:null,say:"Squeak! The Mouse King runs away, and all the mice run after him, back into their holes."},
   {qz:[{k:"sound",d:3,lead:"Hooray! The mice have gone. Let's play a sounds game."}]},
   {rm:"alive soldiers drums mice king dizzy throw run hanky",add:"prince",song:"forest",fx:"magic",wait:600,say:"Then something magic happens. Sparkle, sparkle! The Nutcracker turns into a real prince!"},
-  {qz:[{k:"order",d:3,q:"What happened first?",say:"Can you put the story in order? Tap what happened first, then next, then last.",
-   ch:[["🐭","The mice came"],["🥿","Clara threw her slipper"],["🤴","The Nutcracker became a prince"]],ok:"Yes! First the mice came. Next, Clara threw her slipper. Last, the Nutcracker became a prince.",back:[5,17,22]}]},
+  {qz:[{k:"order",d:3,q:"What happened first?",say:"Can you put the story in order? Tap what happened first, then next, then last.",vs:[
+   {ch:[["🐭","The mice came"],["🥿","Clara threw her slipper"],["🤴","The Nutcracker became a prince"]],ok:"Yes! First the mice came. Next, Clara threw her slipper. Last, the Nutcracker became a prince.",back:[5,17,22]},
+   {ch:[["🕛","The clock struck twelve"],["💂","The soldiers marched in"],["🥿","Clara threw her slipper"]],ok:"Yes! First the clock struck twelve. Next, the soldiers marched in. Last, Clara threw her slipper.",back:[2,10,17]},
+   {ch:[["🎄","The tree grew"],["🐭","The Mouse King came"],["🤴","The Nutcracker became a prince"]],ok:"Yes! First the tree grew. Next, the Mouse King came. Last, the Nutcracker became a prince.",back:[3,7,22]}]}]},
   {rm:"dim grow small holes",add:"forest",say:"Thank you, Clara, says the Prince. You were so brave! He takes her hand, and together they set off through a magical, snowy forest."},
   {add:"go",say:"Where will they go next? Find out next time!",hold:2500},
   {end:1}]},
- {t:"The Snowflakes",ico:"❄️",recap:{q:"How did Clara and the Prince travel?",say:"Do you remember? Last time, how did Clara and the Prince travel to the Land of Sweets?",ch:[["⛵","In a walnut boat",1],["🚂","On a train"],["🚗","In a car"]],ok:"Yes! They sailed in a little golden walnut boat.",sum:"Last time, the snowflakes danced in the snowy forest. Then Clara and the Prince sailed away in a little walnut boat, to the Land of Sweets!"},
+ {t:"The Snowflakes",ico:"❄️",recap:{sum:"Last time, the snowflakes danced in the snowy forest. Then Clara and the Prince sailed away in a little walnut boat, to the Land of Sweets!",vs:[
+  {q:"How did Clara and the Prince travel?",say:"Do you remember? Last time, how did Clara and the Prince travel to the Land of Sweets?",ch:[["⛵","In a walnut boat",1],["🚂","On a train"],["🚗","In a car"]],ok:"Yes! They sailed in a little golden walnut boat."},
+  {q:"Who danced in the snowy forest?",say:"Do you remember? Last time, who danced in the snowy forest?",ch:[["❄️","The snowflakes",1],["🐭","The mice"],["🦌","Some reindeer"]],ok:"Yes! The snowflakes danced the Waltz of the Snowflakes."},
+  {q:"What lit up to show the way?",say:"Do you remember? Last time, what lit up in the sky, to show the way?",ch:[["⭐","The stars",1],["🔦","A torch"],["🚦","Traffic lights"]],ok:"Yes! The stars lit up, to show the way to the river."}]},
   pages:[
   {set:"open forest clara prince c4",song:"forest",fx:"whoosh",wait:1800,say:"Clara and the Prince walk through the snowy forest. Crunch, crunch, crunch, go their feet in the snow."},
   {add:"flurry",fx:"flurry",wait:600,say:"Look up! Snowflakes are falling. Soft, white snowflakes, floating down from the sky."},
   {qz:[{k:"quick",d:2,of:["❄️","snowflakes","snowflake"],lead:"Let's play quick look with the snowflakes!"}]},
   {add:"dancers watch",song:"snow",fx:"sparkle",wait:900,hl:"hlSnow",say:"Then something magic happens. The snowflakes turn into dancers! They twirl, and whirl, and float, just like snow."},
   {say:"Clara and the Prince watch the Waltz of the Snowflakes. One, two, three. One, two, three.",hold:1200},
-  {qz:[{k:"story",d:2,q:"Who is dancing in the snow?",say:"Who is dancing in the snow?",ch:[["❄️","The snowflakes",1],["🐭","The mice"],["💂","The soldiers"]],ok:"Yes! The snowflakes are dancing.",back:[3]}]},
+  {qz:[{k:"story",d:2,vs:[
+   {q:"Who is dancing in the snow?",say:"Who is dancing in the snow?",ch:[["❄️","The snowflakes",1],["🐭","The mice"],["💂","The soldiers"]],ok:"Yes! The snowflakes are dancing.",back:[3]},
+   {q:"What sound do their feet make?",say:"What sound do their feet make, in the snow?",ch:[["👣","Crunch, crunch",1],["🦆","Quack, quack"],["🐄","Moo, moo"]],ok:"Yes! Crunch, crunch, crunch, go their feet in the snow.",back:[0]},
+   {q:"Where are Clara and the Prince?",say:"Where are Clara and the Prince?",ch:[["🌲","In a snowy forest",1],["🏖️","At the beach"],["🏫","At school"]],ok:"Yes! They are in a snowy forest.",back:[0]}]}]},
   {qz:[{k:"count",d:2,of:["🌲","trees"],lead:"There are lots of trees in this forest. Let's count some!"}]},
   {add:"storm",fx:"whoosh",say:"Whoosh! The wind blows, and the snow falls faster and faster. Now Clara can't see the way!"},
-  {add:"gst",fx:"sparkle",say:"The snowflakes want to help. Catch the snowflakes with the right sound, and they will light up the stars, to show the way!"},
+  {add:"gst",fx:"sparkle",rsay:"The snowflakes wanted to help. They lit up the stars, one by one, to show the way.",say:"The snowflakes want to help. Catch the snowflakes with the right sound, and they will light up the stars, to show the way!"},
   {task:"snow"},
   {rm:"storm gst",add:"path river",fx:"magic",wait:600,say:"Twinkle, twinkle! The stars shine bright, and show the way to a silver river."},
   {qz:[{k:"pattern",d:3,set:"snow",lead:"Look! The snowflakes and the stars are making a pattern."},{k:"red",d:3,lead:"Let's find a red word, by the river."}]},
   {add:"boat",fx:"sail",wait:2600,hl:"hlBoat",say:"And look! A little golden boat comes sailing down the river. It is made from a walnut shell!"},
-  {qz:[{k:"story",d:3,q:"What is the boat made from?",say:"What is the little boat made from?",ch:[["🌰","A walnut shell",1],["🧀","A big cheese"],["🎁","A present box"]],ok:"Yes! The boat is made from a golden walnut shell.",back:[12]}]},
+  {qz:[{k:"story",d:3,vs:[
+   {q:"What is the boat made from?",say:"What is the little boat made from?",ch:[["🌰","A walnut shell",1],["🧀","A big cheese"],["🎁","A present box"]],ok:"Yes! The boat is made from a golden walnut shell.",back:[12]},
+   {q:"Why couldn't Clara see the way?",say:"In the storm, why couldn't Clara see the way?",ch:[["🌨️","The snow fell so fast",1],["🌙","She was sleepy"],["👓","She lost her glasses"]],ok:"Yes! The snow fell so fast, Clara couldn't see the way.",back:[7]},
+   {q:"How did the snowflakes help?",say:"How did the snowflakes help Clara and the Prince?",ch:[["⭐","They lit up the stars",1],["🍪","They baked biscuits"],["🎵","They sang a song"]],ok:"Yes! The snowflakes lit up the stars, to show the way.",back:[8,10]}]}]},
   {qz:[{k:"more",d:3,dir:-1,of:["❄️","snowflakes","snowflake"],gone:"One snowflake melts away!",away:["melts","melt"],bond:["❄️","snowflakes"],btalk:(T,k)=>`${cap1(numW(T))} snowflakes want to dance. ${cap1(numW(k))} ${k===1?"is":"are"} here. How many more are coming?`,alt:{3:"bonds",4:"doubles",5:"addsub"},lead:"Let's play a number game with the snowflakes."}]},
   {add:"aboard",say:"Clara and the Prince climb into the boat. Goodbye, snowflakes! Thank you for showing us the way!"},
   {qz:[{k:"compare",d:3,a:["❄️","snowflakes"],b:["⭐","stars"]},{k:"sound",d:3,lead:"Before they sail away, let's play a sounds game."}]},
   {add:"sail",fx:"sail",say:"Off they sail, down the silver river, all the way to the Land of Sweets!",hold:1500},
-  {qz:[{k:"order",d:3,q:"What happened first?",say:"Can you put the story in order? Tap what happened first, then next, then last.",
-   ch:[["🌨️","The snow fell"],["❄️","The snowflakes danced"],["⛵","They sailed away"]],ok:"Yes! First the snow fell. Next, the snowflakes danced. Last, they sailed away in the boat.",back:[1,3,17]}]},
+  {qz:[{k:"order",d:3,q:"What happened first?",say:"Can you put the story in order? Tap what happened first, then next, then last.",vs:[
+   {ch:[["🌨️","The snow fell"],["❄️","The snowflakes danced"],["⛵","They sailed away"]],ok:"Yes! First the snow fell. Next, the snowflakes danced. Last, they sailed away in the boat.",back:[1,3,17]},
+   {ch:[["❄️","The snowflakes danced"],["⭐","The stars lit up"],["⛵","The boat came"]],ok:"Yes! First the snowflakes danced. Next, the stars lit up. Last, the boat came.",back:[3,10,12]},
+   {ch:[["🌲","They walked in the forest"],["🌨️","A snow storm came"],["🏞️","They found the river"]],ok:"Yes! First they walked in the forest. Next, a snow storm came. Last, they found the river.",back:[0,7,10]}]}]},
   {say:"What will they find in the Land of Sweets? Find out next time!",hold:2500},
   {end:1}]}
 ];
@@ -1727,10 +1770,13 @@ function sLabels(){document.querySelectorAll("#sCh .ch.pic").forEach(b=>{if(!b.q
 async function qRight(b,Q,first,run){if(b)b.classList.add("right");ding();burst(12);S.stars++;if(Q.key)S.got[Q.key]=(S.got[Q.key]||0)+1;const up=first?qAdapt(true):"";save();setStars();
  $("sMsg").textContent="⭐ "+pick(YAY)+(up==="up"?" Level up!":"");await sleep(900,run);if(run!==STY.run)return;
  await line((Q.ok||pick(YAY))+(up==="up"?" Level up! Here come some trickier ones.":""),run);if(run===STY.run)taskUI(null)}
+/* each story question comes in a few versions: ask a different one from last time */
+function pickV(sp,c){if(!sp.vs)return sp;const n=sp.vs.length,key=c+":"+(sp.k||"recap")+":"+(sp.vs[0].q||sp.vs[0].ch[0][1]),sv=S.story.sv||(S.story.sv={}),last=sv[key];
+ let i=R(n);if(n>1&&i===last)i=(last+1+R(n-1))%n;sv[key]=i;save();return Object.assign({},sp,sp.vs[i])}
 async function quiz(sp,c,run){const d=qLevel(sp.d);
- if(sp.k==="story")return ask(sp,c,run,false,d);
+ if(sp.k==="story")return ask(pickV(sp,c),c,run,false,d);
  if(S.story.only)return;
- if(sp.k==="order")return orderQ(sp,c,run,d);
+ if(sp.k==="order")return orderQ(pickV(sp,c),c,run,d);
  let k=sp.k;if(sp.alt&&d>=3){const b=base();for(const [t,g] of Object.entries(sp.alt).sort((x,y)=>y[0]-x[0]))if(b>=+t){k=g;break}}
  const Q=QG[k](sp,d,c);if(!Q)return;STY.cur={id:++STY.qn,k,d,ans:String(Q.ans)};
  if(sp.lead)await line(sp.lead,run);if(run!==STY.run)return;
@@ -1761,7 +1807,7 @@ async function ask(qd,c,run,recap,d=2){
   r.b.classList.add("wrong");it.off=true;boop();if(first){first=false;if(!recap)qAdapt(false)}await sleep(500,run);taskUI(null);
   if(recap){await line(qd.sum,run);return}
   await line(pick(["Hmm, let's look again!","Let's watch that bit again."]),run);
-  for(const k of qd.back||[]){const p=CH[c].pages[k];if(p.hl)hl(p.hl);if(p.rfx)FX[p.rfx]();if(p.say)await line(p.say,run)}}}
+  for(const k of qd.back||[]){const p=CH[c].pages[k],t=p.rsay||p.say;if(p.hl)hl(p.hl);if(p.rfx)FX[p.rfx]();if(t)await line(t,run)}}}
 async function endChapter(c,run){const first=!S.story.done[c],earn=first&&!S.story.only;S.story.done[c]=1;S.story.at=null;S.story.t=Date.now();if(earn)S.stars+=3;save();setStars();
  const f=new Set(STY.flags);f.delete("open");setFlags(f);MB.stop();STY.song=null;await sleep(2000,run);if(run!==STY.run)return;
  const nx=c+1<CH.length,[bc,be]=BAUB[c];
@@ -1779,7 +1825,7 @@ function openPlay(c){if(!$("stg").firstChild)$("stg").innerHTML=stageSVG();show(
  $("sTitle").textContent=`${c+1}. ${CH[c].t}`;$("ttlN").textContent=`Chapter ${c+1}`;$("ttlT").textContent=CH[c].t;resetStage();taskUI(null);setCap("");STY.on=true;STY.paused=false;sPauseIcon();fit()}
 async function runChapter(c,k=0,recap=false){const run=++STY.run;STY.ch=c;STY.song=null;MB.init();openPlay(c);if(k>0){const th=$("stg").parentNode;th.classList.add("snap");setFlags(flagsAt(c,k));setTimeout(()=>th.classList.remove("snap"),80)}
  if(k===0){setFlags(new Set());MB.stop();await sleep(1400,run)}
- if(recap&&c>0&&run===STY.run)await ask(CH[c-1].recap,c-1,run,true);
+ if(recap&&c>0&&run===STY.run)await ask(pickV(CH[c-1].recap,c-1),c-1,run,true);
  for(let i=k;i<CH[c].pages.length;i++){if(run!==STY.run)return;STY.pg=i;if(!CH[c].pages[i].end){S.story.at=[c,i];save()}await doPage(c,i,run)}}
 function sStop(){STY.run++;if(STY.pick)STY.pick(null);STY.tapW=null;sHush();MB.stop();MB.resume();STY.song=null;STY.paused=false;STY.on=false;STY.task=false}
 function sPauseIcon(){$("sPause").innerHTML=STY.paused?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.6v15H7zM13.4 4.5H17v15h-3.6z" fill="currentColor"/></svg>';$("sPause").setAttribute("aria-label",STY.paused?"Carry on":"Pause")}

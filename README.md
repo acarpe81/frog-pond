@@ -19,7 +19,8 @@ decoration for the story's Christmas tree. Chapters 1 to 4 are ready (The party,
 The Mouse King, The Snowflakes); more are coming.
 
 The phonics and maths questions are made fresh each time (new numbers, pictures, sounds and
-words), while the story questions stay the same but shuffle their answers.
+words). Each story question, story-order question and recap comes in three versions, and each play
+asks a different one from last time, with the answers shuffled.
 The questions use the same stage settings as the rest of the app (her term, red word sets, number
 range, Quick look time) and get harder through each chapter. Each shows 1 to 3 dots for how hard it
 is. By default the level also moves with her answers: up after four first-try answers in a row, down
