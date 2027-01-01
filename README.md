@@ -26,12 +26,14 @@ The car brands own their logos and trademarks; this is a personal, non-commercia
 An interactive Nutcracker story in a toy theatre, told in short chapters. Each chapter has music,
 a task (gift tags, sound buttons, spelling words for the soldiers' drums, catching the
 snowflakes that show a sound, reading the labels on the Sugar Plum Fairy's party table, counting
-Mother Ginger's children), then 7 to 10 questions mixing phonics, maths and the story, then a decoration for the story's Christmas tree.
-Chapters 1 to 6 are ready (The party, Uncle Drosselmeyer, The Mouse King, The Snowflakes, The Land of
-Sweets, The Waltz of the Flowers); more are coming. The party-table labels follow her stage: one word to Fred Talk at first,
+Mother Ginger's children, finding rhymes to ring the sleigh bells), then 7 to 10 questions mixing phonics, maths and the story, then a decoration for the story's Christmas tree.
+The whole story is ready, in seven chapters: The party, Uncle Drosselmeyer, The Mouse King, The
+Snowflakes, The Land of Sweets, The Waltz of the Flowers and Home Again. The party-table labels follow her stage: one word to Fred Talk at first,
 then a colour and a word ("a red bun"), then a short sentence with its red words in red. Mother
 Ginger's children follow her maths stage too: counting the children who come out in Terms 1 and 2,
-then working out how many are still hiding under her skirt (number bonds) from Term 3.
+then working out how many are still hiding under her skirt (number bonds) from Term 3. The sleigh-bell
+rhymes are picture-and-listening questions ("Which one rhymes with cat?"); in Terms 5 and 6 the hardest
+ones ask which word does not rhyme.
 
 The phonics and maths questions are made fresh each time (new numbers, pictures, sounds and
 words). Each story question, story-order question and recap comes in three versions, and each play
@@ -45,7 +47,7 @@ A wrong story answer replays that part of the story.
 The tunes are short music-box arrangements of Tchaikovsky's *The Nutcracker* (the March, the dolls'
 waltz, Clara's lullaby, Drosselmeyer's entrance, the growing Christmas tree, the battle with the
 mice, the pine forest, the Waltz of the Snowflakes, the Dance of the Sugar Plum Fairy, the
-Trepak, Mother Ginger's dance and the Waltz of the Flowers), taken from Tchaikovsky's own simplified piano arrangement of the ballet, which is in the
+Trepak, Mother Ginger's dance, the Waltz of the Flowers and the Final Waltz), taken from Tchaikovsky's own simplified piano arrangement of the ballet, which is in the
 public domain
 ([IMSLP](https://imslp.org/wiki/The_Nutcracker,_Op.71_(Tchaikovsky,_Pyotr)), arrangement for piano).
 All the pictures are drawn in the page.
