@@ -64,15 +64,15 @@ public domain
 ([IMSLP](https://imslp.org/wiki/The_Nutcracker,_Op.71_(Tchaikovsky,_Pyotr)), arrangement for piano).
 All the pictures are drawn in the page.
 
-The Grand Finale's music (`nutcracker-flowers.mp3`) is Tchaikovsky's Waltz of the Flowers from
-*The Nutcracker Suite*, Op. 71a, in a computer performance by Quinn Mason (Virtual Symphony
-Orchestra, 2018), shared under
-[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)
-([IMSLP #549302](https://imslp.org/wiki/The_Nutcracker_(suite),_Op.71a_(Tchaikovsky,_Pyotr))).
-It has been changed for the app: shortened from 6 min 51 s to 2 min 25 s (the end of the harp
-cadenza and the first horn waltz, joined on the beat to the same bar in the reprise, then the coda),
-with the harp opening made louder and the whole gently compressed and evened in level. The licence
-allows this, including commercial use, as long as the credit stays.
+The Grand Finale's music (`waltz-of-the-flowers.mp3`) is the app's own orchestral rendition of
+Tchaikovsky's Waltz of the Flowers from *The Nutcracker* (public domain). It was orchestrated from the
+score and played by computer with the
+[Versilian Studios Chamber Orchestra 2 Community Edition](https://github.com/sgossner/VSCO-2-CE)
+samples (recorded by Sam Gossner and Simon Dalzell), which are public domain under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): strings, woodwinds, horns, trumpets,
+trombones, tuba, harp, timpani and cymbals, with added hall reverb. It lasts 2 min 35 s in one
+unbroken performance: the harp opening and cadenza, the horn waltz, the violin tune, the
+full-orchestra reprise and the coda. No recording by anyone else is used.
 
 ### Swan Lake
 

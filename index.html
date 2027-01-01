@@ -2582,16 +2582,17 @@ function sPauseIcon(){$("sPause").innerHTML=STY.paused?'<svg viewBox="0 0 24 24"
 function sPause(on){if(!STY.on)return;STY.paused=on;$("sResume").hidden=!on;sPauseIcon();if(on){sHush();MB.pause()}else MB.resume()}
 
 /* ---- the Grand Finale: the Waltz of the Flowers, with everyone back for a curtain call ----
-   The recording is cut from Quinn Mason's Virtual Symphony Orchestra performance (IMSLP #549302, CC BY 4.0):
-   the end of the harp cadenza and the horn waltz (53.95-112.01 s), joined on the beat to the same bar in the
-   reprise (323.93 s) and played on through the coda. The harp opening is lifted 7 dB, the whole gently compressed. */
-const FIN_MP3="nutcracker-flowers.mp3",FIN_LEN=144.6,
- FIN_CREDIT="Music: Tchaikovsky, Waltz of the Flowers from The Nutcracker Suite. Computer performance by Quinn Mason (Virtual Symphony Orchestra), licence CC BY 4.0, from IMSLP; shortened for this app.";
+   The music is this app's own orchestral rendition, played from Tchaikovsky's score (public domain) with the
+   Versilian Studios Chamber Orchestra 2 Community Edition samples (CC0): the harp opening and cadenza, the horn
+   waltz, the violin tune, the full-orchestra reprise and the coda, about 2 min 35 s, in one unbroken performance.
+   Cue times are the bar starts of that performance. */
+const FIN_MP3="waltz-of-the-flowers.mp3",FIN_LEN=154.6,
+ FIN_CREDIT="Music: Tchaikovsky, Waltz of the Flowers from The Nutcracker. Orchestrated and played by computer for this app, with the Versilian Studios Chamber Orchestra 2 samples (CC0).";
 const FINQ=[ /* [seconds into the recording, what happens] */
- [0,"open fbeams"],[1,"w0","Here come Fritz and the party children!"],[9,"w1","Uncle Drosselmeyer!"],[18,"w2","The brave toy soldiers!"],[27,"w3","The Mouse King and his mice. Boo!"],
- [38,"w4 fsnow","The snowflakes!"],[48,"w5","The candy canes and the gumdrops!"],[57,"w6","The Sugar Plum Fairy!"],[66,"w7","Mother Ginger and her children!"],[74,"w8","The dancing flowers! This is their waltz."],
- [81,"-fsnow"],[88,"w9","And here are Clara and the Nutcracker Prince!"],[96.5,"fbow","Everybody, take a bow!"],[98.5,"*"],[101,"*"],[105,"* blaze"],[108,"-fbow"],[111,"* fconf"],[116,"*"],
- [122,"bravo"],[126,"**"],[130,"*"],[133,"*"],[136.5,"**"],[139,"**"],[141.5,"***"]];
+ [0,"open fbeams"],[1,"w0","Here come Fritz and the party children!"],[11.5,"w1","Uncle Drosselmeyer!"],[25.9,"w2","The brave toy soldiers!"],[32.5,"w3","The Mouse King and his mice. Boo!"],
+ [40,"w4 fsnow","The snowflakes!"],[47.3,"w5","The candy canes and the gumdrops!"],[56.8,"w6","The Sugar Plum Fairy!"],[64.9,"w7","Mother Ginger and her children!"],[73.1,"w8","The dancing flowers! This is their waltz."],
+ [81.8,"-fsnow"],[82,"w9","And here are Clara and the Nutcracker Prince!"],[98.5,"fbow","Everybody, take a bow!"],[100.5,"*"],[102.6,"*"],[106.7,"* blaze"],[110,"-fbow"],[110.7,"* fconf"],[114.7,"*"],
+ [122.8,"bravo"],[126.8,"**"],[130.8,"*"],[133,"*"],[138.8,"**"],[142.7,"**"],[146.6,"***"],[150.4,"***"]];
 const FIN={ab:null,p:null};
 function finLoad(){if(!FIN.p)FIN.p=fetch(FIN_MP3).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);return FIN.p}
 async function finBuffer(){const a=await finLoad();if(!a)return null;if(FIN.ab)return FIN.ab;if(!MB.init())return null;
