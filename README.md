@@ -26,7 +26,7 @@ The car brands own their logos and trademarks; this is a personal, non-commercia
 An interactive Nutcracker story in a toy theatre, told in short chapters. Each chapter has music,
 a task (gift tags, sound buttons, spelling words for the soldiers' drums, catching the
 snowflakes that show a sound, reading the labels on the Sugar Plum Fairy's party table, counting
-Mother Ginger's children, finding rhymes to ring the sleigh bells), then 7 to 10 questions mixing phonics, maths and the story, then a decoration for the story's Christmas tree.
+Mother Ginger's children, finding rhymes to ring the sleigh bells), then 7 to 10 questions mixing phonics, maths and the story, then a decoration for the story's Christmas tree (seven bauble spaces, one for each chapter).
 The whole story is ready, in seven chapters: The party, Uncle Drosselmeyer, The Mouse King, The
 Snowflakes, The Land of Sweets, The Waltz of the Flowers and Home Again. The party-table labels follow her stage: one word to Fred Talk at first,
 then a colour and a word ("a red bun"), then a short sentence with its red words in red. Mother
@@ -34,6 +34,13 @@ Ginger's children follow her maths stage too: counting the children who come out
 then working out how many are still hiding under her skirt (number bonds) from Term 3. The sleigh-bell
 rhymes are picture-and-listening questions ("Which one rhymes with cat?"); in Terms 5 and 6 the hardest
 ones ask which word does not rhyme.
+
+After all seven chapters comes the **Grand Finale**, a reward with no questions: a curtain call on a
+golden stage with a giant Christmas tree, sunbeams and spotlights, set to a real orchestral recording
+of the March. Everyone from the story comes back, group by group in time with the music, to take a
+bow, then Clara and the Nutcracker Prince, then fireworks, confetti and "Bravo!". She can tap the stage
+to set off her own fireworks. Watching it lights the star on top of the tree. If the recording
+can't load (for example offline), the show plays with the music-box March instead.
 
 The phonics and maths questions are made fresh each time (new numbers, pictures, sounds and
 words). Each story question, story-order question and recap comes in three versions, and each play
@@ -51,3 +58,11 @@ Trepak, Mother Ginger's dance, the Waltz of the Flowers and the Final Waltz), ta
 public domain
 ([IMSLP](https://imslp.org/wiki/The_Nutcracker,_Op.71_(Tchaikovsky,_Pyotr)), arrangement for piano).
 All the pictures are drawn in the page.
+
+The Grand Finale's music (`nutcracker-march.mp3`, unedited) is Tchaikovsky's March from *The
+Nutcracker Suite*, Op. 71a, played live by the DuPage Symphony Orchestra, conducted by Barbara
+Schubert, at Wentz Concert Hall, Naperville, on 12 December 2010. It is shared under
+[Creative Commons Attribution-NonCommercial-NoDerivs 3.0](https://creativecommons.org/licenses/by-nc-nd/3.0/)
+([IMSLP](https://imslp.org/wiki/The_Nutcracker_(suite),_Op.71a_(Tchaikovsky,_Pyotr)),
+[Internet Archive](https://archive.org/details/dso20101212)). The licence allows free, non-commercial
+use only: if the app is ever sold, this recording must be replaced.

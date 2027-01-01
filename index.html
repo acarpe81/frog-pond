@@ -625,6 +625,49 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
 #stg.c7 #pspk{display:none}
 .rhyT{display:flex;flex-direction:column;align-items:center;gap:.2em}.rhyT .e{font-size:15cqw;line-height:1.1}.rhyT b{font-size:6cqw;color:#5b2a86}
 #sleighG .rsh{transition:opacity .6s}#stg.fly #sleighG .rsh,#stg.soar #sleighG .rsh{opacity:0}
+/* the Grand Finale */
+#finale{display:none}
+#stg.fin #finale{display:inline}
+#finale .rays{animation:frays 60s linear infinite}
+@keyframes frays{to{transform:rotate(360deg)}}
+#finale .ftw{transform-box:fill-box;transform-origin:50% 50%;animation:ftw 2.4s ease-in-out infinite alternate}
+@keyframes ftw{to{opacity:.3;transform:scale(.5)}}
+#finale .fl{animation:fl 1.6s steps(2,jump-none) infinite}
+@keyframes fl{50%{opacity:.35}}
+#finale .beam{transform-origin:0 0;opacity:0;transition:opacity 2s;animation:beam 7s ease-in-out infinite alternate}
+#stg.fbeams #finale .beam{opacity:.55}
+@keyframes beam{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+#finStar{transform-box:fill-box;transform-origin:50% 50%}
+#finStar .sg{opacity:.35;transform-box:fill-box;transform-origin:50% 50%;transition:opacity 2s}
+#stg.blaze #finStar .sg{opacity:1;animation:sgb 1.2s ease-in-out infinite alternate}
+@keyframes sgb{to{transform:scale(1.5)}}
+#stg.blaze #finStar{animation:fstar 3s ease-in-out infinite}
+@keyframes fstar{50%{transform:scale(1.25) rotate(18deg)}}
+#finale .fwv{opacity:0;transform:translate(var(--fx),var(--fy));transition:transform 2.4s cubic-bezier(.2,.85,.3,1.08),opacity .8s}
+#finale .fwv.on{opacity:1;transform:none}
+#finale .fb{transform-box:fill-box;transform-origin:50% 100%}
+#finale .fwv.on .fb{animation:fsway 1s ease-in-out infinite alternate}
+#finale .fwv.bow .fb,#stg.fbow #finale .fwv.on .fb{animation:fbow 1.6s ease-in-out 2}
+@keyframes fsway{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-2%)}}
+@keyframes fbow{0%,100%{transform:none}45%,60%{transform:scaleY(.84) skewX(-4deg)}}
+#fsnow,#fconf{opacity:0;transition:opacity 1.2s}
+#stg.fsnow #fsnow,#stg.fconf #fconf{opacity:1}
+#finale .fsn{animation:fsn 7s linear infinite}
+@keyframes fsn{to{transform:translate(-30px,470px)}}
+#finale .fcf{transform-box:fill-box;transform-origin:50% 50%;animation:fcf 4s linear infinite}
+@keyframes fcf{to{transform:translate(40px,480px) rotate(720deg)}}
+#bravo{opacity:0;transform-box:fill-box;transform-origin:50% 50%;transform:scale(.2);transition:transform 1.4s cubic-bezier(.2,1.6,.4,1),opacity .6s}
+#stg.bravo #bravo{opacity:1;transform:none}
+#fwk .fp{animation:fwp 1.5s cubic-bezier(.1,.8,.3,1) forwards}
+@keyframes fwp{0%{transform:translate(0,0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
+#fwk .fr{transform-box:fill-box;transform-origin:50% 50%;animation:fwr .7s ease-out forwards}
+@keyframes fwr{from{transform:scale(.1);opacity:.9}to{transform:scale(2.4);opacity:0}}
+#stg.fin{cursor:pointer}
+.sfin{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:.4em;width:100%;margin-top:10px;padding:12px 16px;border:0;border-radius:18px;font:700 clamp(18px,2.6dvh,24px) Fredoka,sans-serif;color:#4a1763;
+ background:linear-gradient(135deg,#ffe27a,#ffd23f 45%,#f2a900);box-shadow:0 5px 0 #b87a00,0 0 24px rgba(255,210,63,.55);cursor:pointer}
+.sfin.done::after{content:"✓";margin-left:.3em}
+.finote{font-size:12px;opacity:.75;margin:.6em 0 0;line-height:1.35}
+@media(prefers-reduced-motion:reduce){#finale .rays,#finale .ftw,#finale .fl,#finale .beam,#stg.blaze #finStar,#stg.blaze #finStar .sg,#finale .fwv.on .fb,#finale .fsn,#finale .fcf{animation:none!important}}
 /* grown-ups: strengths and things to practise */
 #anBox .ansum{color:var(--ink);font-size:16px}
 .ang{margin:12px 0 6px;padding:8px 14px 10px;border-radius:16px;background:var(--chip);border-left:6px solid var(--gc)}
@@ -1293,7 +1336,7 @@ const SONGS={
   "r:24 D3+F3+A#3:24 D3+F3+A#3:24 r:24 E3+G3+A#3:24 E3+G3+A#3:24 r:24 C3+D#3+F3:24 C3+D#3+F3:24 r:24 D3+F3+A#3:24 D3+F3+A#3:24 r:24 D3+F3+A#3:24 D3+F3+A#3:24 r:24 D#3+F3+A3:24 D#3+F3+A3:24 r:24 E3+G3+A#3:24 E3+G3+A#3:24 r:24 F3+A3+D#4:24 F3+A3+D#4:24 r:24 D3+F3+A#3:24 r:24"]}
 };
 /* the music box: sine "tines" with a bright, quick overtone, a little reverb, and a gain that dips under the narrator */
-const MB=(()=>{let ctx=null,out=null,duck=null,rev=null,bus=null,timer=0,cur=null;const hz=m=>440*Math.pow(2,(m-69)/12);
+const MB=(()=>{let recS=null,ctx=null,out=null,duck=null,rev=null,bus=null,timer=0,cur=null;const hz=m=>440*Math.pow(2,(m-69)/12);
  function init(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ctx=ac}catch(e){return false}
   if(ctx.state!=="running")ctx.resume().catch(()=>{});if(out)return true;
   out=ctx.createGain();out.gain.value=S.story.mvol;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(out);out.connect(ctx.destination);
@@ -1317,6 +1360,9 @@ const MB=(()=>{let ctx=null,out=null,duck=null,rev=null,bus=null,timer=0,cur=nul
   try{$("stg").style.setProperty("--beat",(60/s.bpm).toFixed(3)+"s")}catch(e){}}
  const fx=f=>{if(!init())return;const b=newBus();f(ctx.currentTime+.03,b);setTimeout(()=>{try{b.disconnect()}catch(e){}},6000)};
  return{init,play,stop,
+  rec(b,v=1){if(!init())return null;this.recStop();const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;g.gain.value=v;s.connect(g);g.connect(duck);const t0=ctx.currentTime+.15;s.start(t0);recS={s,g,t0};return recS},
+  recStop(){if(!recS)return;const {s,g}=recS;recS=null;try{g.gain.setTargetAtTime(0,ctx.currentTime,.3);setTimeout(()=>{try{s.stop();s.disconnect()}catch(e){}},1600)}catch(e){}},
+  recT(){return recS&&ctx?ctx.currentTime-recS.t0:0},
   duck(l){if(duck)duck.gain.setTargetAtTime([1,.26,.5][l]??1,ctx.currentTime,.12)},
   vol(v){if(out)out.gain.setTargetAtTime(v,ctx.currentTime,.05)},
   pause(){if(ctx&&ctx.state==="running")ctx.suspend().catch(()=>{})},
@@ -1642,6 +1688,45 @@ function sleighG(K){const clara=(({held,...o})=>o)(K.clara);
  return `<g transform="translate(316 446) scale(.95)"><g id="sleighG">${sleigh(`<g class="riders"><g transform="translate(-30 -30) scale(.5)">${kid(clara)}</g><g transform="translate(8 -30) scale(.48)">${prince()}</g></g>`)}</g></g>`}
 const winkG=()=>`<g id="wink">${Array.from({length:10},(_,i)=>{const a=-Math.PI*(i/5),d=34+(i%3)*12;return star5(218,362,i%2?4:6,i%3?"#ffe27a":"#fff",` style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;animation-delay:${(i*.07).toFixed(2)}s"`)}).join("")}</g>`;
 function ringBells(n){for(let i=0;i<3;i++){const b=$("bl"+i);if(b)b.classList.toggle("on",i<n)}}
+/* the Grand Finale: a golden stage with a great tree, sunbeams, spotlights and everyone from the story coming back to bow */
+const FINW=[ /* each wave: [id, entrance side, members as [x, y, scale, markup]] */
+ ["fw0",-1,K=>[[160,384,.72,kid((({held,...o})=>o)(K.fritz))],[205,380,.7,kid((({held,...o})=>o)(K.gGirl))],[250,384,.7,kid((({held,...o})=>o)(K.gBoy))]]],
+ ["fw1",1,K=>[[96,388,.7,drossel()]]],
+ ["fw2",-1,K=>[196,232,268].map((x,i)=>[x,326,.58,drummer(i)])],
+ ["fw3",1,K=>[[532,326,.72,mouse()],[562,330,.72,mouse()],[606,326,.4,mouseKing()]]],
+ ["fw4",-1,K=>[[64,326,.46,snowDancer("#f7d5bd","#c47a33")],[104,328,.46,snowDancer("#6d4a33","#1d1210")],[144,326,.46,snowDancer("#e8b48f","#3b2418")]]],
+ ["fw5",1,K=>[[90,448,.85,caneD()],[712,448,.85,caneD()],[184,446,.75,gumdrop("#e2363b")],[620,446,.75,gumdrop("#2f7fd6")]]],
+ ["fw6",1,K=>[[566,394,.62,plumFairy()]]],
+ ["fw7",1,K=>[[692,326,.36,motherGinger()],...[[632,330],[652,334],[734,334],[754,330]].map(([x,y],i)=>[x,y,.27,gingerKid(i)])]],
+ ["fw8",1,K=>[[640,394,.5,flowerDancer("#ff8fb1","#e0457b")],[688,398,.5,flowerDancer("#ffd23f","#e0a200")],[736,394,.5,flowerDancer("#b388eb","#7b3fc4")]]],
+ ["fw9",0,K=>[[356,446,.95,kid((({held,...o})=>o)(K.clara))],[446,446,.95,prince()]]]];
+function finaleG(K){
+ const rays=Array.from({length:24},(_,i)=>{const a=i*Math.PI/12,b=a+Math.PI/24,r=900;return `<path d="M0 0L${(Math.cos(a)*r).toFixed(0)} ${(Math.sin(a)*r).toFixed(0)}L${(Math.cos(b)*r).toFixed(0)} ${(Math.sin(b)*r).toFixed(0)}Z"/>`}).join("");
+ const stars=Array.from({length:34},(_,i)=>star5((i*97+31)%800,(i*53+17)%230,2+(i%3)*1.6,i%4?"#fff6c8":"#ffd23f",` class="ftw" style="animation-delay:${(-(i*.37)%2.4).toFixed(2)}s"`)).join("");
+ const tier=(y0,y1,w0,w1,c)=>sP(`M${400-w0} ${y0}Q400 ${y0-10} ${400+w0} ${y0}L${400+w1} ${y1}Q400 ${y1+16} ${400-w1} ${y1}Z`,c);
+ const lights=Array.from({length:30},(_,i)=>{const row=i%5,y=100+row*42,w=30+row*26,x=400+((i*37)%(2*w))-w;return sC(x,y+((i*7)%14),3.6,["#ff5252","#ffd740","#40c4ff","#ff80ab","#b2ff59"][i%5],` class="fl" style="animation-delay:${(-(i*.29)%1.6).toFixed(2)}s"`)}).join("");
+ const tree=`<g id="ftree">${sR(388,290,24,34,"#6d4527")}${tier(230,300,70,124,"#1e7a3c")}${tier(176,246,56,104,"#27904a")}${tier(124,192,42,84,"#2fa356")}${tier(78,140,28,62,"#38b862")}
+  ${sL("M300 284Q400 306 500 282M314 228Q400 250 486 226M332 176Q400 194 468 174M352 126Q400 140 448 124","#f2c14e",2.6,' opacity=".85"')}${lights}
+  <g transform="translate(400 66)"><g id="finStar">${sC(0,0,46,"url(#gFinGlow)",' class="sg"')}${star5(0,0,22,"#ffd23f",' stroke="#e0a200" stroke-width="2.5"')}</g></g></g>`;
+ const beam=(x,d)=>`<g transform="translate(${x} -30)"><g class="beam" style="animation-delay:${d}s">${sP("M-14 0L14 0L120 420L-120 420Z","url(#gBeam)")}</g></g>`;
+ const waves=FINW.map(([id,side,f])=>`<g id="${id}" class="fwv" style="--fx:${side*760}px;--fy:${side?0:160}px">${f(K).map(([x,y,k,m],i)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="fb" style="animation-delay:${(i*.18).toFixed(2)}s">${m.replace(/ id="[^"]*"/g,"")}</g></g>`).join("")}</g>`).join("");
+ const snow=Array.from({length:30},(_,i)=>sC((i*61+13)%800,-10,1.6+(i%3),"#fff",` class="fsn" style="animation-delay:${(-(i*.43)%7).toFixed(2)}s;animation-duration:${6+(i%4)}s"`)).join("");
+ const conf=Array.from({length:46},(_,i)=>sR((i*71+9)%800,-14,6,10,["#ffd23f","#ff5c9a","#40c4ff","#b2ff59","#ffffff","#ff7a45"][i%6],1,` class="fcf" style="animation-delay:${(-(i*.29)%4).toFixed(2)}s;animation-duration:${3.2+(i%5)*.5}s"`)).join("");
+ return `<g id="finale"><defs>
+  <linearGradient id="gFin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#150a33"/><stop offset=".55" stop-color="#4a1763"/><stop offset="1" stop-color="#a8325e"/></linearGradient>
+  <linearGradient id="gBoard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3b1c"/><stop offset="1" stop-color="#3d1a0c"/></linearGradient>
+  <linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8d6" stop-opacity=".75"/><stop offset="1" stop-color="#fff8d6" stop-opacity="0"/></linearGradient>
+  <radialGradient id="gFinGlow"><stop offset="0" stop-color="#fff7c2"/><stop offset=".45" stop-color="#ffe27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient></defs>
+  ${sR(0,0,800,450,"url(#gFin)")}<g transform="translate(400 66)"><g class="rays" fill="#ffd77a" opacity=".13">${rays}</g></g>${stars}
+  ${tree}
+  ${sP("M0 316H800V450H0Z","url(#gBoard)")}${sP("M0 316H800V322H0Z","#e9b949")}${sL("M0 376H800M0 420H800","#2b1208",1.5,' opacity=".6"')}
+  ${beam(160,0)}${beam(400,-1.3)}${beam(640,-2.6)}
+  ${waves}
+  <g id="fsnow">${snow}</g><g id="fconf">${conf}</g>
+  ${[60,180,300,420,540,660,760].map(x=>sE(x,452,44,14,"url(#gFinGlow)",' opacity=".7"')).join("")}
+  <g id="fwk"></g>
+  <g id="bravo"><text x="400" y="200" text-anchor="middle" style="font:700 92px Fredoka,sans-serif;fill:#ffd23f;stroke:#7a1238;stroke-width:6;paint-order:stroke">Bravo!</text></g>
+ </g>`}
 function stageSVG(){
  const qpt=(a,b,c,t)=>[(1-t)*(1-t)*a[0]+2*(1-t)*t*b[0]+t*t*c[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*b[1]+t*t*c[1]];
  const GAR=[[[545,300],[610,336],[690,300]],[[560,240],[612,268],[672,236]],[[576,178],[612,200],[648,174]],[[592,126],[610,138],[630,124]]],LC=["#ff5252","#ffd740","#40c4ff","#ff80ab","#b2ff59"];
@@ -1704,6 +1789,7 @@ function stageSVG(){
  <g id="flurry">${Array.from({length:28},(_,i)=>`<use href="#flkP" class="fk" x="${(i*59+23)%800}" y="${-24-(i%7)*12}" style="animation-delay:${(-(i*.47)%6).toFixed(2)}s;animation-duration:${(5+(i%5)*.8).toFixed(1)}s;--s:${(.55+(i%4)*.2).toFixed(2)}"/>`).join("")}</g>
  <g id="gstars">${[[112,156],[200,118],[296,92],[400,82],[504,92],[596,124]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="gs" id="gs${i}">${sC(0,0,26,"url(#gGlow)",' class="gg"')}${star5(0,0,11,"#9fb0dd",' class="st"')}</g></g>`).join("")}</g>
  ${[70,190,310,430,550,670,760].map(x=>sE(x,456,40,14,"url(#gGlow)",' opacity=".55"')+sE(x,451,11,6,"#ffe9a8")).join("")}
+ ${finaleG(K)}
  <g id="curL">${sP("M0 0H408V430Q300 446 204 432Q100 446 0 432Z","url(#gCur)")}${sP("M0 428Q100 442 204 428Q300 442 408 426","none",' stroke="#e9b949" stroke-width="5"')}</g>
  <g id="curR">${sP("M392 0H800V432Q700 446 596 432Q500 446 392 430Z","url(#gCur)")}${sP("M392 426Q500 442 596 428Q700 442 800 428","none",' stroke="#e9b949" stroke-width="5"')}</g>
  <g id="ttl">${sR(250,148,300,126,"#4a0a18",18,' stroke="#e9b949" stroke-width="4"')}<text id="ttlN" x="400" y="194" text-anchor="middle" style="font:600 26px Fredoka,sans-serif;fill:#f6d77a"></text><text id="ttlT" x="400" y="246" text-anchor="middle" style="font:700 40px Fredoka,sans-serif;fill:#fff3c4"></text></g>
@@ -1966,7 +2052,7 @@ const giftPool=()=>{const l=lvl("story");return GIFT_L.concat(l>=1?GIFT_L1:[],l>
 function narrate(t){return new Promise(res=>{const est=1400+t.length*68;let fin=false,to=0;
  const done=()=>{if(fin)return;fin=true;clearTimeout(to);STY.speaking=false;if(STY.cut===done)STY.cut=null;MB.duck(STY.task?2:0);res()};
  const fall=()=>{clearTimeout(to);to=setTimeout(done,est*STY.fast)};
- STY.speaking=true;STY.cut=done;MB.duck(1);to=setTimeout(done,(est+5000)*STY.fast);
+ STY.speaking=true;STY.cut=done;MB.duck(STY.fin?2:1);to=setTimeout(done,(est+5000)*STY.fast);
  if(tts){tts.speak(t,{rate:.95,language:"en"}).then(done,fall);return}
  try{const ss=speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;u.pitch=1.1;if(voice)u.voice=voice;
   u.onend=done;u.onerror=e=>{e.error==="interrupted"||e.error==="canceled"?done():fall()};lastU=u;ss.speak(u);if(ss.paused)ss.resume()}catch(e){fall()}})}
@@ -2289,29 +2375,70 @@ async function endChapter(c,run){const first=!S.story.done[c],earn=first&&!S.sto
  const nx=c+1<CH.length,[bc,be]=BAUB[c];
  $("sDoneIn").innerHTML=`<svg viewBox="0 0 100 112" aria-hidden="true">${sL("M50 4v12","#c9a227",3)}${sR(40,14,20,12,"#e9b949",3)}${sC(50,64,40,bc)}${sC(36,48,11,"#fff",' opacity=".4"')}<text x="50" y="80" font-size="42" text-anchor="middle">${be}</text></svg>
   <h2>Chapter ${c+1} done!</h2><p>${first?"A new decoration for our tree"+(earn?" and 3 stars ⭐":"")+"!":"The end of chapter "+(c+1)+"."}</p>
-  <div class="row">${nx?`<button class="main" id="sNext">Next chapter ▶</button>`:""}<button id="sTreeB">Our tree 🎄</button></div>${nx?"":`<p>More chapters coming soon!</p>`}`;
+  <div class="row">${nx?`<button class="main" id="sNext">Next chapter ▶</button>`:`<button class="main" id="sFinB">Grand Finale ✨</button>`}<button id="sTreeB">Our tree 🎄</button></div>`;
  $("sDone").hidden=false;FX.fanfare();burst(26);
- await line(first?`Hooray! You finished chapter ${c+1}. Here is a new decoration for our Christmas tree!`:`Hooray! That is the end of chapter ${c+1}.`,run)}
+ if(!nx)finLoad();await line(!nx?(first?"Hooray! You finished the whole story, and here is the last decoration for our tree. Now tap the golden button for the Grand Finale!":"Hooray! That is the end of the story. Tap the golden button for the Grand Finale!"):first?`Hooray! You finished chapter ${c+1}. Here is a new decoration for our Christmas tree!`:`Hooray! That is the end of chapter ${c+1}.`,run)}
 
 /* ---- running a chapter ---- */
 async function doPage(c,i,run){const p=CH[c].pages[i];setFlags(flagsAt(c,i));const s=songAt(c,i);if(s!==STY.song){STY.song=s;s?MB.play(s):MB.stop()}
  if(p.fx)FX[p.fx]();if(p.wait)await sleep(p.wait,run);if(p.say&&run===STY.run)await line(p.say,run);if(p.hold)await sleep(p.hold,run);
  if(p.task&&run===STY.run)await TASK[p.task](run);for(const sp of p.qz||[]){if(run!==STY.run)return;await quiz(sp,c,run)}if(p.end&&run===STY.run)await endChapter(c,run)}
-function openPlay(c){if(!$("stg").firstChild)$("stg").innerHTML=stageSVG();show("story");$("sMenu").hidden=true;$("sPlay").hidden=false;$("sDone").hidden=true;$("sResume").hidden=true;
+function openPlay(c){STY.fin=false;MB.recStop();if(!$("stg").firstChild)$("stg").innerHTML=stageSVG();show("story");$("sMenu").hidden=true;$("sPlay").hidden=false;$("sDone").hidden=true;$("sResume").hidden=true;
  $("sTitle").textContent=`${c+1}. ${CH[c].t}`;$("ttlN").textContent=`Chapter ${c+1}`;$("ttlT").textContent=CH[c].t;resetStage();taskUI(null);setCap("");STY.on=true;STY.paused=false;sPauseIcon();fit()}
 async function runChapter(c,k=0,recap=false){const run=++STY.run;STY.ch=c;STY.song=null;MB.init();openPlay(c);if(k>0){const th=$("stg").parentNode;th.classList.add("snap");setFlags(flagsAt(c,k));setTimeout(()=>th.classList.remove("snap"),80)}
  if(k===0){setFlags(new Set());MB.stop();await sleep(1400,run)}
  if(recap&&c>0&&run===STY.run)await ask(pickV(CH[c-1].recap,c-1),c-1,run,true);
  for(let i=k;i<CH[c].pages.length;i++){if(run!==STY.run)return;STY.pg=i;if(!CH[c].pages[i].end){S.story.at=[c,i];save()}await doPage(c,i,run)}}
-function sStop(){STY.run++;if(STY.pick)STY.pick(null);STY.tapW=null;sHush();MB.stop();MB.resume();STY.song=null;STY.paused=false;STY.on=false;STY.task=false}
+function sStop(){STY.run++;STY.fin=false;MB.recStop();if(STY.pick)STY.pick(null);STY.tapW=null;sHush();MB.stop();MB.resume();STY.song=null;STY.paused=false;STY.on=false;STY.task=false}
 function sPauseIcon(){$("sPause").innerHTML=STY.paused?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.6v15H7zM13.4 4.5H17v15h-3.6z" fill="currentColor"/></svg>';$("sPause").setAttribute("aria-label",STY.paused?"Carry on":"Pause")}
 function sPause(on){if(!STY.on)return;STY.paused=on;$("sResume").hidden=!on;sPauseIcon();if(on){sHush();MB.pause()}else MB.resume()}
 
+/* ---- the Grand Finale: the March from the Nutcracker Suite, played by a real orchestra, with everyone back for a curtain call ---- */
+const FIN_MP3="nutcracker-march.mp3",FIN_LEN=166,
+ FIN_CREDIT="Music: Tchaikovsky, March from The Nutcracker Suite, played live by the DuPage Symphony Orchestra, conducted by Barbara Schubert (12 December 2010). Licence CC BY-NC-ND 3.0, from IMSLP.";
+const FINQ=[ /* [seconds into the March, what happens] */
+ [0,"open fbeams"],[1,"w0","Here come Fritz and the party children!"],[9,"w1","Uncle Drosselmeyer!"],[20,"w2","The brave toy soldiers!"],[31,"w3","The Mouse King and his mice. Boo!"],
+ [45,"w4 fsnow","The snowflakes!"],[60,"w5","The candy canes and the gumdrops!"],[81,"w6","The Sugar Plum Fairy!"],[94,"w7","Mother Ginger and her children!"],[108,"w8","The dancing flowers!"],
+ [118,"-fsnow"],[124,"w9","And here are Clara and the Nutcracker Prince!"],[133,"fbow","Everybody, take a bow!"],[135,"*"],[137,"*"],[141,"* blaze"],[144,"-fbow"],[147,"* fconf"],[151,"*"],
+ [152,"bravo"],[155,"**"],[158,"*"],[160,"*"],[162,"**"],[163.6,"***"]];
+const FIN={ab:null,p:null};
+function finLoad(){if(!FIN.p)FIN.p=fetch(FIN_MP3).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);return FIN.p}
+async function finBuffer(){const a=await finLoad();if(!a)return null;if(FIN.ab)return FIN.ab;if(!MB.init())return null;
+ try{FIN.ab=await new Promise((res,rej)=>{const p=ac.decodeAudioData(a.slice(0),res,rej);if(p&&p.then)p.then(res,rej)})}catch(e){FIN.ab=null}return FIN.ab}
+function firework(x,y,big){const g=$("fwk");if(!g||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const cs=["#ffd23f","#ff5c9a","#40c4ff","#b2ff59","#ffffff","#ff7a45","#c39bff"],c=cs[Math.random()*cs.length|0],c2=cs[Math.random()*cs.length|0],n=big?22:14,r=big?120:80;
+ let h=sC(x,y,big?30:20,c,' class="fr" opacity=".6"');for(let i=0;i<n;i++){const a=i/n*Math.PI*2+Math.random()*.2,d=r*(.6+Math.random()*.5);h+=star5(x,y,big?6:4.5,i%2?c:c2,` class="fp" style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d+18).toFixed(0)}px;animation-delay:${(Math.random()*.08).toFixed(2)}s"`)}
+ const w=document.createElementNS("http://www.w3.org/2000/svg","g");w.innerHTML=h;g.appendChild(w);setTimeout(()=>w.remove(),1700)}
+function finBursts(k){for(let i=0;i<k;i++)setTimeout(()=>{if(STY.fin)firework(110+Math.random()*580,60+Math.random()*170,k>1)},i*260)}
+async function runFinale(){const run=++STY.run;STY.ch=CH.length;STY.fin=true;STY.song=null;MB.init();finLoad();
+ if(!$("stg").firstChild)$("stg").innerHTML=stageSVG();show("story");$("sMenu").hidden=true;$("sPlay").hidden=false;$("sDone").hidden=true;$("sResume").hidden=true;
+ $("sTitle").textContent="✨ The Grand Finale";$("ttlN").textContent="The Nutcracker";$("ttlT").textContent="Grand Finale!";resetStage();taskUI(null);setCap("");STY.on=true;STY.paused=false;sPauseIcon();fit();
+ document.querySelectorAll("#finale .fwv").forEach(w=>w.classList.remove("on","bow"));$("fwk").innerHTML="";
+ setFlags(new Set(["fin"]));MB.stop();await sleep(1200,run);if(run!==STY.run)return;
+ const bp=finBuffer();
+ await line("Welcome to the Grand Finale! Everyone from the story is coming back to take a bow. You can tap the stage to make fireworks!",run);if(run!==STY.run)return;
+ const buf=await Promise.race([bp,new Promise(r=>setTimeout(()=>r(null),9000))]);if(run!==STY.run)return;
+ let clock,real=false;const f=new Set(STY.flags);
+ const src=buf&&MB.rec(buf,1.5);if(src){real=true;clock=()=>MB.recT()}else{let t=0;STY.fclk=()=>t;clock=()=>t;MB.play("march");(async()=>{while(run===STY.run&&t<FIN_LEN+4){await sleep(100,run);t+=.1}})()}
+ STY.finReal=real;setCap("");
+ for(const [t,what,say] of FINQ){while(run===STY.run&&clock()<t)await sleep(real?80:50,run);if(run!==STY.run)return;
+  for(const w of what.split(" ")){if(/^w\d$/.test(w)){const g=$("f"+w);g.classList.add("on");setTimeout(()=>{if(run===STY.run){g.classList.add("bow");setTimeout(()=>g.classList.remove("bow"),3400)}},2600*Math.min(1,STY.fast*4))}
+   else if(/^\*+$/.test(w))finBursts(w.length);else if(w[0]==="-")f.delete(w.slice(1));else f.add(w)}
+  setFlags(new Set(f));
+  if(say){setCap(say);narrate(say)}}
+ while(run===STY.run&&clock()<FIN_LEN)await sleep(100,run);if(run!==STY.run)return;
+ MB.recStop();MB.stop();f.delete("open");setFlags(new Set(f));await sleep(1800,run);if(run!==STY.run)return;
+ const first=!S.story.fin;S.story.fin=1;if(first&&!S.story.only)S.stars+=5;save();setStars();
+ $("sDoneIn").innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${sC(50,50,46,"url(#gFinGlow)")}${star5(50,50,30,"#ffd23f",' stroke="#e0a200" stroke-width="3"')}</svg>
+  <h2>Bravo!</h2><p>${first?"The star on top of our tree is shining"+(S.story.only?"!":", and here are 5 stars ⭐!"):"What a wonderful show!"}</p>
+  <div class="row"><button class="main" id="sTreeB">Our tree 🎄</button><button id="sFinB">Watch again ↻</button></div><p class="finote">${esc(FIN_CREDIT)}</p>`;
+ $("sDone").hidden=false;FX.fanfare();burst(40);
+ await line(first?"Bravo! You watched the whole story. The star on top of our Christmas tree is shining, just for you. Merry Christmas!":"Bravo! What a wonderful show. Merry Christmas!",run)}
+
 /* ---- the story menu and our tree ---- */
-const SLOT=[[92,262],[132,268],[170,268],[210,262],[110,206],[150,212],[190,206],[126,152],[174,152],[150,102]];
+const SLOT=[[100,262],[150,272],[200,262],[112,204],[150,212],[188,204],[150,146]];
 function baub(x,y,i,cls=""){const [c,e]=BAUB[i],r=15;return `<g class="bb ${cls}">${sL(`M${x} ${y-r-8}v5`,"#c9a227",2)}${sR(x-4,y-r-4,8,6,"#e9b949",1.5)}${sC(x,y,r,c)}${sC(x-5,y-6,4,"#fff",' opacity=".45"')}<text x="${x}" y="${y+5.5}" font-size="15" text-anchor="middle">${e}</text></g>`}
-function treeSVG(fresh){const all=SLOT.every((_,i)=>S.story.done[i]);
- return `<svg viewBox="0 0 300 334" role="img" aria-label="Our Christmas tree, with a decoration for each chapter finished"><ellipse cx="150" cy="320" rx="120" ry="12" fill="#000" opacity=".25"/>
+function treeSVG(fresh){const all=!!S.story.fin;
+ return `<svg viewBox="0 0 300 334" role="img" aria-label="Our Christmas tree, with a decoration for each chapter finished, and a star that shines after the Grand Finale"><ellipse cx="150" cy="320" rx="120" ry="12" fill="#000" opacity=".25"/>
  ${sR(140,290,20,18,"#6d4527")}${sP("M150 70L52 290Q101 306 150 294Q199 306 248 290Z","#1e7a3c")}${sP("M150 50L66 222Q108 236 150 226Q192 236 234 222Z","#27904a")}${sP("M150 32L82 158Q116 170 150 162Q184 170 218 158Z","#2fa356")}${sP("M150 18L104 104Q127 114 150 108Q173 114 196 104Z","#38b862")}
  ${sL("M70 246Q150 280 232 244","#f2c14e",2.4,' opacity=".8"')}${sL("M86 184Q150 210 214 182","#f2c14e",2.4,' opacity=".8"')}${sL("M104 128Q150 146 196 126","#f2c14e",2.4,' opacity=".8"')}
  ${sP("M118 306H182L176 332H124Z","#b71c1c")}${sR(115,302,70,7,"#e9b949",2)}
@@ -2319,12 +2446,13 @@ function treeSVG(fresh){const all=SLOT.every((_,i)=>S.story.done[i]);
  ${all?sC(150,16,26,"url(#gGlowM)",' class="glow"'):""}${star5(150,16,16,all?"#ffd23f":"#c8b98a",' stroke="#e0a200" stroke-width="2"')}
  <defs><radialGradient id="gGlowM"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient></defs></svg>`}
 const contTarget=()=>{if(S.story.at&&CH[S.story.at[0]])return S.story.at;const n=CH.findIndex((_,i)=>!S.story.done[i]);return n<0?null:[n,0]};
+const finOpen=()=>S.story.any||CH.every((_,i)=>S.story.done[i]);
 const unlocked=i=>i===0||S.story.any||S.story.done[i-1]||S.story.done[i];
 function drawSMenu(fresh){$("sTreeBox").innerHTML=treeSVG(fresh);const t=contTarget(),n=Object.keys(S.story.done).length;
  $("sCont").lastChild.textContent=!t?"Watch it again":t[1]>0?"Carry on with the story":t[0]===0?"Start the story":`Chapter ${t[0]+1}`;
- $("sHi").textContent=!t?CH.length>=7?"You've seen the whole story!":"You've seen every chapter so far!":n?`${n} decoration${n>1?"s":""} on our tree!`:"Watch the story and decorate our tree!";
+ $("sHi").textContent=!t?(S.story.fin?"The star on our tree is shining!":"You've seen the whole story! Now watch the Grand Finale."):n?`${n} decoration${n>1?"s":""} on our tree!`:"Watch the story and decorate our tree!";
  $("sTiles").className="stiles n"+CH.length;$("sTiles").innerHTML=CH.map((ch,i)=>`<button class="stile${S.story.done[i]?" done":""}${unlocked(i)?"":" lock"}" data-c="${i}"><i>${i+1}</i><b>${unlocked(i)?ch.ico:"🔒"}</b><span>${esc(ch.t)}</span></button>`).join("")
-  +`<p class="ssoon">${CH.length<7?"🌙 More chapters soon":S.story.done[CH.length-1]?"🎄 The end. Merry Christmas!":"🎄 Seven chapters, the whole story"}</p>`}
+  +(finOpen()?`<button class="sfin${S.story.fin?" done":""}" id="sFinM">✨ Grand Finale</button>`:`<p class="ssoon">✨ Finish all ${CH.length} chapters for the Grand Finale</p>`);if(finOpen())finLoad()}
 function storyMenu(fresh){sStop();show("story");$("sMenu").hidden=false;$("sPlay").hidden=true;drawSMenu(fresh);fit()}
 function sContinue(){const t=contTarget()||[0,0],later=t[1]===0&&t[0]>0&&S.story.done[t[0]-1]&&Date.now()-S.story.t>30*60*1000;runChapter(t[0],t[1],later)}
 
@@ -2333,7 +2461,8 @@ $("storyBtn").onclick=()=>{MB.init();beep([[660,0,.1],[880,.1,.15]]);storyMenu()
 $("sBack").onclick=()=>{sStop();splash()};
 $("sX").onclick=()=>{const fr=$("sDone").hidden?undefined:STY.ch;storyMenu(fr)};
 $("sCont").onclick=()=>{beep([[660,0,.1]]);sContinue()};
-$("sTiles").onclick=e=>{const b=e.target.closest(".stile[data-c]");if(!b)return;const i=+b.dataset.c;if(!unlocked(i)){boop();speak(`Watch chapter ${i} first!`);return}beep([[660,0,.1]]);runChapter(i,0,false)};
+$("sTiles").onclick=e=>{if(e.target.closest("#sFinM")){beep([[660,0,.1],[880,.1,.15]]);runFinale();return}const b=e.target.closest(".stile[data-c]");if(!b)return;const i=+b.dataset.c;if(!unlocked(i)){boop();speak(`Watch chapter ${i} first!`);return}beep([[660,0,.1]]);runChapter(i,0,false)};
+$("stg").addEventListener("pointerdown",e=>{if(!STY.fin||STY.paused)return;const sv=$("stg"),m=sv.getScreenCTM&&sv.getScreenCTM();if(!m)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());firework(p.x,p.y,false);MB.note(84+(Math.random()*12|0),.5)});
 $("sPause").onclick=()=>sPause(!STY.paused);$("sResume").onclick=()=>sPause(false);
 $("sAgain").onclick=()=>{if(!STY.on)return;if(STY.paused)sPause(false);if(STY.speaking){STY.again=true;sHush()}else if(STY.line)narrate(STY.line)};
 $("sCh").onclick=e=>{const b=e.target.closest(".ch");if(!b||b.disabled||!STY.pick)return;STY.pick({v:b.dataset.v,b})};
@@ -2344,7 +2473,7 @@ $("sWord").onclick=e=>{const s=e.target.closest(".snd");if(!s)return;const all=[
  if(!STY.tapW){s.classList.add("on");sHop(i);MB.note(76+i*3,.5);setTimeout(()=>s.classList.remove("on"),700);return}
  if(i!==STY.tapI){const x=all[STY.tapI];x.classList.remove("hint");void x.offsetWidth;x.classList.add("hint");return}
  s.classList.add("on");sHop(i);MB.note(76+i*4);STY.tapI++;if(STY.tapI>=all.length){const f=STY.tapW;STY.tapW=null;setTimeout(()=>{all.forEach(x=>x.classList.add("on"));sHop(-1);f()},450)}};
-$("sDone").onclick=e=>{if(e.target.closest("#sNext")){$("sDone").hidden=true;runChapter(STY.ch+1,0,false)}else if(e.target.closest("#sTreeB")){const f=STY.ch;storyMenu(f)}};
+$("sDone").onclick=e=>{if(e.target.closest("#sFinB")){$("sDone").hidden=true;beep([[660,0,.1],[880,.1,.15]]);runFinale()}else if(e.target.closest("#sNext")){$("sDone").hidden=true;runChapter(STY.ch+1,0,false)}else if(e.target.closest("#sTreeB")){const f=STY.ch;storyMenu(f)}};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&STY.on&&!STY.paused)sPause(true)});
 const sSet=()=>{$("mvol").value=Math.round(S.story.mvol*100);$("caps").checked=S.story.caps;$("sonly").checked=S.story.only;$("sany").checked=S.story.any;$("sq").value=S.story.qm||"auto"};sSet();
 $("sq").onchange=()=>{S.story.qm=$("sq").value;S.story.qh=[];save()};
