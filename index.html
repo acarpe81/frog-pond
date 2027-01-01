@@ -570,6 +570,29 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
 .stiles.n4{--cols:4}.stiles.n5{--cols:5}
 /* a tile too narrow for its longest word shows just its number and picture (the name stays for screen readers) */
 @container (max-width:72px){.stile span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* chapter 6: Mother Ginger stomps in, her children pop out from under her skirt, then the flowers dance a waltz and petals fall */
+#stg.c6 #pspk{display:none}
+#ginger{transform:translateX(520px)}#stg.ginger #ginger{opacity:1;transform:none;transition:opacity .6s,transform 3.2s cubic-bezier(.35,.1,.3,1)}
+#stg.ginger #ginger{animation:stomp calc(var(--beat)*2) ease-in-out infinite}
+@keyframes stomp{0%,100%{translate:0 0}25%{translate:0 -5px}50%{translate:0 0}75%{translate:0 -5px}}
+#ginger .flap{transform-box:fill-box;transform-origin:50% 0;transition:transform .5s}#stg.peek #ginger .flap,#ginger.lift .flap{transform:scaleY(.55)}
+#stg.gone #ginger{opacity:0;transform:translateX(520px);transition:opacity 1.6s 1.4s,transform 3s ease-in}
+#gkids .kd{opacity:0;transform:translate(var(--hx),var(--hy)) scale(.15);transition:opacity .35s,transform .7s cubic-bezier(.3,1.5,.5,1)}
+#gkids .kd.out,#stg.kids #gkids .kd{opacity:1;transform:none}
+#stg.gone #gkids .kd{opacity:0;transform:translateX(560px);transition:opacity 1.4s 1.5s,transform 3s ease-in}
+#gkids .kj{transform-box:fill-box;transform-origin:50% 100%}#stg.jig #gkids .kj{animation:gjump calc(var(--beat)) ease-in-out infinite alternate}
+#stg.hlKids #gkids .kd.out,#stg.hlKids.kids #gkids .kd,#stg.hlGin #ginger .mgs{animation:hl .7s ease-in-out 4}
+#flws .fw{opacity:0;transform:translateY(26px) scale(.3);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .8s,transform 1.4s cubic-bezier(.3,1.4,.5,1)}#stg.flowers #flws .fw{opacity:1;transform:none}
+#flws .fz{transform-box:fill-box;transform-origin:50% 100%}
+#stg.flowers #flws .fz{animation:fwaltz calc(var(--beat)*6) ease-in-out infinite}#stg.flowers #flws .fz.tw{animation-delay:calc(var(--beat)*-3)}
+@keyframes fwaltz{0%,100%{transform:rotate(-7deg)}17%{transform:translateY(-12px) rotate(0)}33%{transform:rotate(7deg)}50%{transform:rotate(7deg)}67%{transform:translateY(-12px) rotate(0)}83%{transform:rotate(-7deg)}}
+#stg.twirl #flws .fz{animation:ftwirl calc(var(--beat)*6) ease-in-out infinite}
+#stg.hlFlw #flws .fw{animation:hl .7s ease-in-out 4}
+#petals{opacity:0;transition:opacity 1.6s;pointer-events:none}#stg.petals #petals{opacity:1}
+#stg .pt{transform-box:fill-box;transform-origin:50% 50%}#stg.petals .pt{animation:pfall 7s linear infinite}
+@keyframes pfall{from{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,240px) rotate(180deg)}to{transform:translate(-6px,490px) rotate(360deg)}}
+.stiles.n6{--cols:6}
+@media(prefers-reduced-motion:reduce){#stg.ginger #ginger,#stg.jig #gkids .kj,#stg.flowers #flws .fz,#stg.twirl #flws .fz,#stg.petals .pt{animation:none!important}}
 /* grown-ups: strengths and things to practise */
 #anBox .ansum{color:var(--ink);font-size:16px}
 .ang{margin:12px 0 6px;padding:8px 14px 10px;border-radius:16px;background:var(--chip);border-left:6px solid var(--gc)}
@@ -1223,7 +1246,15 @@ const SONGS={
  trepak:{bpm:140,tr:12,vel:[1,.36,.5],v:[ /* No. 12, Trepak, the Russian dance: bars 1 to 8 */
   "B4+G5:12 G5:6 F#5:6 G5:12 G5:12 E5:12 D5:12 C5:12 E5:12 D5:12 D5:6 C#5:6 D5:12 D5:12 B4:12 A4:12 G4:12 B4:6 D5:6 A4:12 A4:6 D5:6 G4:12 G4:6 D5:6 F#4:12 F#4:6 D5:6 A4:12 A4:6 D5:6 B4:12 B4:6 D5:6 G4:12 G4:6 D5:6 F#4:12 E4:12 F#4:6 D5:6 E5:6 F#5:6",
   "G4+D5:12 r:36 C5:12 B4:12 A4:12 C5:12 G4+B4:12 r:36 C#4:12 C4:12 B3:12 G4:6 B4:6 F#4:12 F#4:6 A4:6 E4:12 E4:6 G4:6 D4:12 D4:6 F#4:6 F#4:12 F#4:6 A4:6 G4:12 G4:6 B4:6 E4:12 E4:6 G4:6 r:48",
-  "G2+D3:12 r:36 A3:12 B3:12 C4:12 r:12 G2+D3:12 r:36 E3:12 F#3:12 G3:12 G2+D3:12 "+rep("r:12 G2+D3:12 r:12 G2+D3:12",3)+" r:12 G2+D3:12 r:24"]}
+  "G2+D3:12 r:36 A3:12 B3:12 C4:12 r:12 G2+D3:12 r:36 E3:12 F#3:12 G3:12 G2+D3:12 "+rep("r:12 G2+D3:12 r:12 G2+D3:12",3)+" r:12 G2+D3:12 r:24"]},
+ ginger:{bpm:132,tr:0,vel:[.95,.5,.42],v:[ /* No. 12e, Mother Gigogne and the Polichinelles: bars 4 to 11 (the folk song Cadet Rousselle), ending on A */
+  "r:24 E5:24 E5:18 F#5:6 E5:12 D5:12 C#5:12 B4:12 C#5:12 C#5:12 C#5:24 A4:12 G#4:12 A4:24 E5:24 E5:18 F#5:6 E5:12 D5:12 C#5:12 B4:12 C#5:12 D5:12 E5:24 D#5:24 E5:24 r:24 A4:24 r:24",
+  "r:24 C#5:24 C#5:18 D5:6 C#5:12 B4:12 A4:12 G#4:12 A4:12 A4:12 A4:24 F#4:12 E4:12 E4:24 C#5:24 C#5:18 D5:6 C#5:12 B4:12 A4:12 G#4:12 A4:12 B4:12 C#5:24 A4:24 G#4:24 r:24 C#4+E4:24 r:24",
+  "A2:12 E3:12 A2:12 E3:12 A2:12 E3:12 A2:12 E3:12 A2:12 E3:12 E2:12 B2:12 A2:12 E3:12 E2:12 B2:12 A2:12 E3:12 A2:12 E3:12 A2:12 E3:12 A2:12 E3:12 A2:12 E3:12 E2:12 B2:12 E2:12 B2:12 B1:12 F#2:12 E2:12 B2:12 E2:12 B2:12 A2:12 E3:12 A1+A2:24"]},
+ flowers:{bpm:156,tr:12,vel:[1,.42,.34],v:[ /* No. 13, Waltz of the Flowers: bars 45 to 52, the answering tune, with a last bar to close on D */
+  "r:24 A3:12 B3:12 C#4:12 D4:12 D#4:12 F#4:12 D#4:12 F#4:12 E4:12 r:12 r:24 C4:12 D4:12 D#4:12 E4:12 F#4:12 A4:12 F#4:12 A4:12 G4:12 r:12 r:24 E4:12 F#4:12 G4:12 A4:12 A#4:12 C#5:12 B4:12 A#4:12 B4:12 C#5:12 E5:12 D5:12 C#5:12 D5:12 B4:12 G4:12 F#4:48 E4:24 D4:72",
+  "D2:24 r:48 A2:24 r:48 C3:24 r:48 B2:24 r:48 A2:24 r:48 E2:24 r:48 B2:24 r:48 A#2:24 r:48 D2:24 r:48",
+  "r:24 F#3+A3:24 F#3+A3:24 r:24 C#3+G3:24 C#3+G3:24 r:24 D#3+F#3+A3:24 D#3+F#3+A3:24 r:24 D3+F#3+A3:24 D3+F#3+A3:24 r:24 E3+G3+C#4:24 E3+G3+C#4:24 r:24 A#3+C#4+E4:24 A#3+C#4+E4:24 r:24 D3+F#3:24 D3+F#3:24 r:24 C#3+E3+G3:24 C#3+E3+G3:24 r:24 F#3+A3:24 F#3+A3:24"]}
 };
 /* the music box: sine "tines" with a bright, quick overtone, a little reverb, and a gain that dips under the narrator */
 const MB=(()=>{let ctx=null,out=null,duck=null,rev=null,bus=null,timer=0,cur=null;const hz=m=>440*Math.pow(2,(m-69)/12);
@@ -1499,6 +1530,48 @@ function sweetInner(n,c){
  case "tart":return sP("M-28-12V-5Q0 6 28-5V-12Z","#d99550")+sE(0,-12,28,10,"#eab676")+Array.from({length:14},(_,i)=>{const t=i/14*Math.PI*2;return sC((Math.cos(t)*26).toFixed(1),(-12+Math.sin(t)*9).toFixed(1),3.2,"#e0a15e")}).join("")+sE(0,-13,18,6.4,c)+sE(-6,-15,5,1.8,"#fff",' opacity=".55"')}
  return ""}
 const sweetSvg=(n,c)=>`<svg viewBox="-34 -62 68 68" aria-hidden="true">${sweetInner(n,SWC[c]||c)}</svg>`;
+/* chapter 6: Mother Ginger and her children, the dancing flowers and the falling petals */
+const KIDP=[[268,446],[306,440],[344,446],[382,440],[458,440],[496,446],[534,440],[572,446],[230,440],[610,440]];
+function motherGinger(){let s=sE(0,2,128,9,"#000",' opacity=".18"');
+ const sk="#f0c4a0";
+ // the great skirt: a striped bell with a scalloped hem, and a curtain at the front where the children hide
+ s+=`<g class="mgs">${sP("M-124 0C-126-64-92-118-34-132H34C92-118 126-64 124 0Z","#f2b400")}`;
+ s+=[-96,-64,-32,0,32,64,96].map(x=>sP(`M${x-8} 0C${x*.86-6}-60 ${x*.42-4}-110 ${x*.3-3}-128H${x*.3+3}C${x*.42+4}-110 ${x*.86+6}-60 ${x+8} 0Z`,"#e2363b",' opacity=".85"')).join("");
+ s+=Array.from({length:12},(_,i)=>{const a=-124+i*248/12,b=a+248/12;return sP(`M${a.toFixed(1)} 0Q${((a+b)/2).toFixed(1)} 16 ${b.toFixed(1)} 0Z`,"#2e9e4f")}).join("");
+ s+=`<g class="flap">${sP("M-36 0C-38-34-26-62 0-70C26-62 38-34 36 0Z","#ffd9ec")}${sL("M0-70V0","#f48fb1",2)}${sC(-8,-34,2.4,"#e2363b")}${sC(8,-34,2.4,"#e2363b")}</g></g>`;
+ // her top: a red bodice, big puffed sleeves, hands on hips
+ s+=sP("M-30-130C-34-160-22-188 0-192C22-188 34-160 30-130Z","#c4161c")+sP("M-30-134Q0-124 30-134L32-126Q0-116-32-126Z","#f2b400");
+ s+=sC(-34,-178,13,"#ff5fa8")+sC(34,-178,13,"#ff5fa8")+sL("M-40-170Q-58-150-36-138","#ff5fa8",9)+sL("M40-170Q58-150 36-138","#ff5fa8",9)+sC(-34,-138,6,sk)+sC(34,-138,6,sk);
+ s+=sR(-6,-204,12,14,sk)+sC(0,-218,20,sk);
+ // a tall hat with a bow and a feather
+ s+=sP("M-28-228Q0-244 28-228L22-262Q0-272-22-262Z","#8a4fd6")+sE(0,-228,32,7,"#6f3bb0")+sP("M-10-250l-12-8v16zM-10-250l8-8v16z","#ffd23f")+sL("M16-262q14-22 30-20","#e2363b",4);
+ // face: rosy cheeks and a big smile
+ s+=sC(-7,-221,2.6,"#2a1d1d")+sC(7,-221,2.6,"#2a1d1d")+sC(-12,-212,4,"#ff8fb1",' opacity=".7"')+sC(12,-212,4,"#ff8fb1",' opacity=".7"')+sL("M-7-210q7 7 14 0","#8b2d2d",2.4);
+ return s}
+function gingerKid(i){const c=[["#e2363b","#2f7fd6"],["#f2b400","#8a4fd6"],["#2e9e4f","#e2363b"],["#ff5fa8","#00a0a8"],["#8a4fd6","#f2b400"]][i%5],sk=["#f7d5bd","#9c6b4a","#e8b48f","#6d4a33","#f3cfb3"][i%5],hc=["#5d3a1a","#1d1210","#c47a33","#2a1a12","#f2c14e"][i%5];
+ let s=kid({skin:sk,top:c[0],bottom:c[1],sleeve:c[0],legs:"#fff",hair:i%2?"curly":"short",hc});
+ // a clown's ruff, and a pointed hat with a pompom
+ s+=Array.from({length:9},(_,j)=>sC(-16+j*4,-98+(j%2?2:0),4.2,"#fff",' stroke="#e0e0e0" stroke-width=".8"')).join("");
+ s+=sP("M-15-132L0-172L15-132Z",c[1])+sL("M-9-146H9M-5-158H5","#fff",2.4)+sC(0,-174,5,c[0]);
+ return s}
+const gingerG=()=>`<g transform="translate(420 432)"><g id="ginger" class="pz">${motherGinger()}</g></g>
+ <g id="gkids">${KIDP.map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(.4)"><g class="kd" id="kd${i}" style="--hx:${((420-x)/.4).toFixed(0)}px;--hy:${((428-y)/.4).toFixed(0)}px;transition-delay:${(i*.06).toFixed(2)}s"><g class="kj" style="animation-delay:${(-i*.17).toFixed(2)}s">${gingerKid(i)}</g></g></g>`).join("")}</g>`;
+function flowerDancer(c,d){let s=shadowE(20);
+ s+=sL("M-6-44v38M6-44v38","#ffe0ec",5.5)+sE(-7,-4,6,3.2,d)+sE(7,-4,6,3.2,d);
+ s+=Array.from({length:7},(_,j)=>{const a=-60+j*20;return `<ellipse cx="0" cy="-58" rx="8" ry="20" fill="${j%2?c:d}" transform="rotate(${a} 0 -46)"/>`}).join("");
+ s+=sP("M-10-86C-13-74-12-60-9-52H9C12-60 13-74 10-86Z","#4caf50")+sP("M-9-64Q0-60 9-64L9-58Q0-54-9-58Z","#2e7d32");
+ s+=sL("M-9-82Q-26-92-24-112","#4caf50",5)+sL("M9-82Q26-92 24-112","#4caf50",5)+sP("M-24-112q-10-10-4-22q10 8 4 22z","#66bb6a")+sP("M24-112q10-10 4-22q-10 8-4 22z","#66bb6a");
+ s+=Array.from({length:8},(_,j)=>`<ellipse cx="0" cy="-118" rx="7" ry="12" fill="${c}" transform="rotate(${j*45} 0 -100)"/>`).join("");
+ s+=sC(0,-100,12.5,"#f7d5bd")+sC(0,-100,12.5,"none",' stroke="'+d+'" stroke-width="2.4"');
+ s+=sC(-4.5,-102,1.9,"#2a1d1d")+sC(4.5,-102,1.9,"#2a1d1d")+sC(-8,-96,2.6,"#ff8fb1",' opacity=".7"')+sC(8,-96,2.6,"#ff8fb1",' opacity=".7"')+sL("M-4-95q4 4 8 0","#8b2d2d",1.6);
+ return s}
+const FLW=[[290,440,"#ff8fb1","#e0457b"],[362,448,"#ffd23f","#e0a200"],[434,440,"#b388eb","#7b3fc4"],[506,448,"#ff7a7a","#d83c3c"],[578,440,"#ffffff","#f2b400"],[650,448,"#ffb347","#e07b00"]];
+const flowersG=()=>`<g id="flws">${FLW.map(([x,y,c,d],i)=>`<g transform="translate(${x} ${y-8}) scale(.88)"><g class="fw" style="transition-delay:${(i*.22).toFixed(2)}s"><g class="fz${i%2?" tw":""}">${flowerDancer(c,d)}</g></g></g>`).join("")}</g>`;
+const petalsG=()=>`<g id="petals">${Array.from({length:26},(_,i)=>`<ellipse class="pt" cx="${(i*61+17)%800}" cy="${-20-(i%6)*14}" rx="5" ry="3" fill="${["#ff8fb1","#ffd23f","#ffffff","#b388eb","#ff7a7a"][i%5]}" style="animation-delay:${(-(i*.53)%7).toFixed(2)}s;animation-duration:${(6+(i%4)*.9).toFixed(1)}s"/>`).join("")}</g>`;
+/* the children come out from under the skirt (or go back in) */
+function kidsOut(n,order){const ids=order||[3,4,2,5,1,6,0,7,8,9];KIDP.forEach((_,i)=>{const k=$("kd"+i);if(k)k.classList.toggle("out",ids.indexOf(i)>-1&&ids.indexOf(i)<n)})}
+const KID="🧒";
+function gingerOut(n,run){const g=$("ginger");if(g)g.classList.add("lift");for(let i=1;i<=n;i++)setTimeout(()=>{if(run===STY.run)kidsOut(i)},(250+i*280)*STY.fast);setTimeout(()=>{if(g)g.classList.remove("lift")},(700+n*280)*STY.fast)}
 function stageSVG(){
  const qpt=(a,b,c,t)=>[(1-t)*(1-t)*a[0]+2*(1-t)*t*b[0]+t*t*c[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*b[1]+t*t*c[1]];
  const GAR=[[[545,300],[610,336],[690,300]],[[560,240],[612,268],[672,236]],[[576,178],[612,200],[648,174]],[[592,126],[610,138],[630,124]]],LC=["#ff5252","#ffd740","#40c4ff","#ff80ab","#b2ff59"];
@@ -1551,7 +1624,7 @@ function stageSVG(){
  ${place("dross",525,420,1,drossel())}
  ${place("nut",382,438,1,nutcracker())}<g transform="translate(382 442)"><g id="mboxP" class="pz">${magicBox()}</g></g>
  ${place("prince",440,436,1,prince())}<g id="pspk" class="spk">${Array.from({length:12},(_,i)=>{const a=-Math.PI*(i/6),d=60+(i%3)*18;return star5(440,340,i%2?5:7,i%3?"#ffe27a":"#fff",` style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;animation-delay:${(i*.06).toFixed(2)}s"`)}).join("")}</g>
- ${partyTable()}${place("fairy",630,400,1,plumFairy())}${fspkG()}${tellBubble()}
+ ${partyTable()}${place("fairy",630,400,1,plumFairy())}${fspkG()}${tellBubble()}${gingerG()}${flowersG()}${petalsG()}
  <g transform="translate(360 352)"><g id="slip"><g class="sx"><g class="sy"><g class="sr">${slipper()}</g></g></g></g></g>
  <g id="gifts">${[[548,394,44,"#e2363b","#f2c14e"],[612,404,52,"#2f7fd6","#fff"],[676,392,40,"#2e9e4f","#e2363b"]].map(([x,y,w,c,r],i)=>`<g transform="translate(${x} ${y})">${giftBox(i,w,c,r)}</g>`).join("")}</g>
  ${marchers("f")}
@@ -1568,7 +1641,7 @@ function stageSVG(){
  </g>`}
 
 /* ---- the chapters. A page sets the scene (add/rm/set), plays music and effects, and the narrator speaks; tasks and questions sit between pages ---- */
-const BAUB=[["#e2363b","⭐"],["#7b3fc4","🎁"],["#2f7fd6","🐭"],["#9ad0ec","❄️"],["#ff5c9a","🍬"],["#8d5a3b","🍫"],["#00a0a8","🍵"],["#2e9e4f","🍭"],["#ff8fb1","🌸"],["#e9b949","🧚"]];
+const BAUB=[["#e2363b","⭐"],["#7b3fc4","🎁"],["#2f7fd6","🐭"],["#9ad0ec","❄️"],["#ff5c9a","🍬"],["#ff8fb1","🌸"],["#00a0a8","🍵"],["#2e9e4f","🍭"],["#8d5a3b","🍫"],["#e9b949","🧚"]];
 const CH=[
  {t:"The party",ico:"🎄",recap:{sum:"Last time, Clara had a Christmas party. Everyone marched round the tree, and you read the gift tags!",vs:[
   {q:"What happened last time?",say:"Do you remember what happened last time? Did Clara have a Christmas party, a day at the beach, or a trip to the moon?",ch:[["🎄","A Christmas party",1],["🏖️","A day at the beach"],["🚀","A trip to the moon"]],ok:"Yes! Clara had a Christmas party, with presents and marching."},
@@ -1749,6 +1822,38 @@ const CH=[
    {ch:[["💃","The Fairy said hello"],["🎉","Everyone cheered"],["🍰","They filled the table"]],ok:"Yes! First the Sugar Plum Fairy said hello. Next, everyone cheered. Last, they filled the party table.",back:[6,8,12]},
    {ch:[["🏰","They saw the palace"],["🐭","The Prince told the story"],["🍭","The sweets danced"]],ok:"Yes! First they saw the palace. Next, the Prince told the story of the battle. Last, the sweets danced.",back:[1,7,14]}]}]},
   {song:"fairy",say:"What other surprises are waiting in the Land of Sweets? Find out next time!",hold:2500},
+  {end:1}]},
+ {t:"The Waltz of the Flowers",ico:"🌸",recap:{sum:"Last time, Mother Ginger's children popped out from under her big skirt, and the flowers danced a beautiful waltz!",vs:[
+  {q:"Who hid under the big skirt?",say:"Do you remember? Last time, who hid under Mother Ginger's big skirt?",ch:[["🧒","Her children",1],["🐭","The mice"],["💂","The soldiers"]],ok:"Yes! Mother Ginger's children hid under her skirt."},
+  {q:"Who danced a waltz?",say:"Do you remember? Last time, who danced a beautiful waltz?",ch:[["🌸","The flowers",1],["⛄","The snowmen"],["🐻","The bears"]],ok:"Yes! The flowers danced a beautiful waltz."},
+  {q:"What floated through the air?",say:"Do you remember? Last time, what floated down through the air?",ch:[["🌸","Petals",1],["🍂","Leaves"],["🎈","Balloons"]],ok:"Yes! Petals floated down, like pink snow."}]},
+  pages:[
+  {set:"open sweets c5 c6 clara prince palace fairy table feast fed",song:"ginger",wait:600,say:"The party in the Land of Sweets goes on and on. Listen! Stomp, stomp, stomp. Who is coming?"},
+  {add:"ginger",wait:3000,hl:"hlGin",say:"It is Mother Ginger! She is very tall, and her skirt is as big as a tent."},
+  {add:"peek",fx:"pop",wait:400,say:"Mother Ginger has a secret. Her children are hiding under her big skirt! Shh!"},
+  {rm:"peek",task:"ginger",rsay:"Mother Ginger's children popped out from under her skirt, and Clara counted them."},
+  {add:"kids jig",fx:"fanfare",wait:900,hl:"hlKids",say:"Then all the children come out, and dance a jolly jig. Hop, skip and jump!"},
+  {qz:[{k:"quick",d:2,of:[KID,"children","child"],lead:"Let's play quick look with the children!"}]},
+  {rm:"jig",qz:[{k:"story",d:2,vs:[
+   {q:"Where were the children hiding?",say:"Where were Mother Ginger's children hiding?",ch:[["👗","Under her skirt",1],["📦","In a box"],["🌳","Up a tree"]],ok:"Yes! They were hiding under Mother Ginger's big skirt.",back:[2]},
+   {q:"What is her skirt like?",say:"What is Mother Ginger's skirt like?",ch:[["⛺","As big as a tent",1],["🐜","Tiny"],["💧","Wet"]],ok:"Yes! Her skirt is as big as a tent.",back:[1]},
+   {q:"What did the children do?",say:"What did the children do when they all came out?",ch:[["💃","They danced a jig",1],["😴","They went to sleep"],["🍝","They ate dinner"]],ok:"Yes! They danced a jolly jig.",back:[4]}]}]},
+  {add:"gone",wait:3400,say:"Then Mother Ginger and her children wave goodbye, and stomp away. Bye bye!"},
+  {rm:"ginger kids gone",add:"flowers",song:"flowers",fx:"sparkle",wait:1800,hl:"hlFlw",say:"Listen to the soft, sweet music. Here come the flowers! They dance a waltz: one, two, three, one, two, three."},
+  {qz:[{k:"pattern",d:3,set:"flowers",lead:"Look! The flowers are making a pattern."},{k:"red",d:3,lead:"Let's find a red word with the flowers."}]},
+  {qz:[{k:"sound",d:3,lead:"The flowers love a sounds game!"}]},
+  {add:"twirl petals",wait:1400,say:"The flowers twirl round and round, and petals float down through the air, like pink snow."},
+  {rm:"twirl",qz:[{k:"compare",d:3,a:["🌸","pink flowers"],b:["🌼","yellow flowers"]}]},
+  {qz:[{k:"more",d:3,dir:1,of:["🌷","tulips","tulip"],come:"One more tulip dances in!",away:["waltzes away","waltz away"],bond:["🌸","flowers"],btalk:(T,k)=>`The flowers want ${numW(T)} dancers. ${cap1(numW(k))} ${k===1?"is":"are"} dancing. How many more do they need?`,alt:{3:"bonds",4:"doubles",5:"addsub"},lead:"Let's play a number game with the flowers."}]},
+  {qz:[{k:"story",d:3,vs:[
+   {q:"How do the flowers dance?",say:"How do the flowers dance?",ch:[["💃","A waltz",1],["🏃","A race"],["🏊","They swim"]],ok:"Yes! The flowers dance a beautiful waltz.",back:[8]},
+   {q:"What floats through the air?",say:"When the flowers twirl, what floats down through the air?",ch:[["🌸","Petals",1],["🌧️","Rain"],["🎈","Balloons"]],ok:"Yes! Petals float down, like pink snow.",back:[11]},
+   {q:"Who came before the flowers?",say:"Who came to the party before the flowers?",ch:[["👗","Mother Ginger",1],["🐭","The Mouse King"],["🎅","Father Christmas"]],ok:"Yes! Mother Ginger and her children came first.",back:[1,7]}]}]},
+  {qz:[{k:"order",d:3,q:"What happened first?",say:"Can you put the story in order? Tap what happened first, then next, then last.",vs:[
+   {ch:[["👗","Mother Ginger came"],[KID,"The children came out"],["🌸","The flowers danced"]],ok:"Yes! First Mother Ginger came. Next, her children came out. Last, the flowers danced.",back:[1,4,8]},
+   {ch:[["💃","The children danced a jig"],["👋","They waved goodbye"],["🌸","The petals fell"]],ok:"Yes! First the children danced a jig. Next, they waved goodbye. Last, the petals fell.",back:[4,7,11]},
+   {ch:[["🤫","The children hid"],["🎉","They came out to play"],["🌷","The flowers danced a waltz"]],ok:"Yes! First the children hid under the skirt. Next, they came out to play. Last, the flowers danced a waltz.",back:[2,4,8]}]}]},
+  {song:"flowers",say:"What a wonderful party! But the night is nearly over. What will happen to Clara next? Find out next time!",hold:2500},
   {end:1}]}
 ];
 const GIFT_L=[["hat","🎩"],["sock","🧦"],["bell","🔔"],["bus","🚌"],["van","🚐"],["ship","🚢"],["duck","🦆"],["dog","🐶"],["pig","🐷"],["cat","🐱"],["hen","🐔"],["cup","☕"]],
@@ -1777,7 +1882,7 @@ function setFlags(f){STY.flags=new Set(f);$("stg").setAttribute("class",[...f].j
 function showDrums(){const w=STY.drumW||(STY.drumW=shuffle(SPELLW[0]).slice(0,3).map(x=>x[0]));w.forEach((x,i)=>setDrum(i,x))}
 function hl(c){const s=$("stg");s.classList.add(c);setTimeout(()=>s.classList.remove(c),2900)}
 function showHeld(){for(let i=0;i<3;i++)$("gift"+i).classList.add("gone");const h=STY.held||(STY.held=shuffle(giftPool()).slice(0,3).map(x=>x[1]));h.forEach((e,i)=>{const t=$("held"+i);if(t){t.textContent=e;t.classList.add("on")}})}
-function resetStage(){for(let i=0;i<6;i++){const g=$("gs"+i);if(g)g.classList.remove("on")}for(let i=0;i<3;i++){const g=$("gift"+i);g.classList.remove("open","gone","tagged");g.querySelector(".gm").style.transform="";g.querySelector(".gi").textContent="";g.querySelector(".tagw").textContent="";const h=$("held"+i);h.textContent="";h.classList.remove("on");$("dw"+i).textContent="";$("drum"+i).classList.remove("fixed","ask")}STY.held=null;STY.drumW=null;STY.tbl=null;for(let i=0;i<3;i++){const t=$("tsl"+i);if(t){t.classList.remove("on");t.querySelector(".tsw").innerHTML=""}}}
+function resetStage(){for(let i=0;i<6;i++){const g=$("gs"+i);if(g)g.classList.remove("on")}for(let i=0;i<3;i++){const g=$("gift"+i);g.classList.remove("open","gone","tagged");g.querySelector(".gm").style.transform="";g.querySelector(".gi").textContent="";g.querySelector(".tagw").textContent="";const h=$("held"+i);h.textContent="";h.classList.remove("on");$("dw"+i).textContent="";$("drum"+i).classList.remove("fixed","ask")}STY.held=null;STY.drumW=null;STY.tbl=null;kidsOut(0);for(let i=0;i<3;i++){const t=$("tsl"+i);if(t){t.classList.remove("on");t.querySelector(".tsw").innerHTML=""}}}
 const GPOS=[[548,394],[612,404],[676,392]];
 function focusGift(i,w){const g=$("gift"+i);g.classList.add("tagged");g.querySelector(".tagw").textContent=w;g.querySelector(".gm").style.transform=`translate(${410-GPOS[i][0]}px,${378-GPOS[i][1]}px) scale(2.3)`}
 function openGift(i,e){const g=$("gift"+i);g.querySelector(".gi").textContent=e;g.classList.add("open")}
@@ -1870,7 +1975,13 @@ const TASK={
     $("sMsg").textContent=sameN?"Look at the colour!":sameC?"Now read what it is!":"Nearly! Fred Talk it.";sFred(R0.fsel);
     await line(sameN?`That one is ${wc}. Look at the colour, and Fred Talk it.`:sameC?`That one is ${wn==="egg"?"an":"a"} ${wn}. Read what it is, and Fred Talk it.`:"Nearly! Let's Fred Talk the label, then try again.",run)}
    await line(R0.ok,run);taskUI(null);await sleep(300,run)}
-  await line("The party table is ready! Thank you, Clara!",run)}};
+  await line("The party table is ready! Thank you, Clara!",run)},
+ async ginger(run){kidsOut(0);
+  if(S.story.only){for(let i=1;i<=KIDP.length;i++)setTimeout(()=>{if(run===STY.run)kidsOut(i)},i*280*STY.fast);await line("Out pop Mother Ginger's children, one by one!",run);return}
+  const kinds=base()<=2?["kids","kids","kids"]:["kids","hide","hide"];
+  for(let r=0;r<3;r++){if(run!==STY.run)return;kidsOut(0);await sleep(r?900:300,run);if(run!==STY.run)return;
+   await quiz({k:kinds[r],d:2,lead:r?(kinds[r]==="hide"?"Whoosh! The children hide again. Some of them come out. Watch!":"Back they go, under the skirt! Here they come again."):""},5,run)}
+  kidsOut(0);await line("What a lot of children! Thank you, Mother Ginger!",run)}};
 /* chapter 5's party table: read each label and find the treat it names. A word to begin with, then "a red bun", then a whole sentence, as her stage allows */
 const SWEETS=[["bun",1],["e-gg",1],["cup",1],["hat",1],["box",1],["jug",1],["mint",2],["plum",2],["sweet",3],["tart",3]];
 /* which treats she reads, in step with the rest of the app: 3 sounds in Terms 1-2, 4 sounds (mint, plum) in Terms 3-4, Set 2 sounds (sweet, tart) in Terms 5-6 */
@@ -1910,14 +2021,15 @@ const SQS=[[["star","⭐","s"],["sock","🧦","s"],["candle","🕯️","c"],["ha
  [["box","📦","b"],["doll","🪆","d"],["moon","🌙","m"],["bed","🛏️","b"],["key","🔑","k"],["orange","🍊","o"],["teddy","🧸","t"],["lolly","🍭","l"],["candle","🕯️","c"]],
  [["mouse","🐭","m"],["drum","🥁","d"],["crown","👑","c"],["snowman","⛄","s"],["moon","🌙","m"],["sock","🧦","s"],["bell","🔔","b"],["teddy","🧸","t"],["key","🔑","k"]],
  [["snowman","⛄","s"],["sledge","🛷","s"],["moon","🌙","m"],["penguin","🐧","p"],["fox","🦊","f"],["boot","👢","b"],["boat","⛵","b"],["nut","🌰","n"],["tree","🌲","t"]],
- [["lolly","🍭","l"],["cake","🍰","c"],["sweets","🍬","s"],["doughnut","🍩","d"],["biscuit","🍪","b"],["milk","🥛","m"],["pie","🥧","p"],["honey","🍯","h"],["fairy","🧚","f"],["grapes","🍇","g"],["nut","🌰","n"]]];
+ [["lolly","🍭","l"],["cake","🍰","c"],["sweets","🍬","s"],["doughnut","🍩","d"],["biscuit","🍪","b"],["milk","🥛","m"],["pie","🥧","p"],["honey","🍯","h"],["fairy","🧚","f"],["grapes","🍇","g"],["nut","🌰","n"]],
+ [["flower","🌸","f"],["rose","🌹","r"],["tulip","🌷","t"],["sun","🌞","s"],["leaf","🍃","l"],["bee","🐝","b"],["mushroom","🍄","m"],["hat","🎩","h"],["nose","👃","n"],["gift","🎁","g"]]];
 const SQX=[["apple","🍎","a"],["egg","🥚","e"],["umbrella","☂️","u"],["fox","🦊","f"],["pig","🐷","p"],["rocket","🚀","r"],["van","🚐","v"],["web","🕸️","w"],["zebra","🦓","z"],["yo-yo","🪀","y"],["tent","⛺","t"],["dog","🐶","d"],["sun","☀️","s"],["lion","🦁","l"],["goat","🐐","g"],["nose","👃","n"],["kite","🪁","k"],["horse","🐴","h"],["octopus","🐙","o"]];
 const SNEAR=[["c","k"],["b","d","p"],["m","n"],["f","v"],["s","z"]],sNear=(a,b)=>a===b||SNEAR.some(g=>g.includes(a)&&g.includes(b));
 const SQW=[["hat","🎩",0],["box","📦",0],["bed","🛏️",0],["sock","🧦",0],["bell","🔔",0],["doll","🪆",0],["nut","🌰",0],["fox","🦊",0],["cat","🐱",0],["dog","🐶",0],["pig","🐷",0],["bus","🚌",0],["sun","☀️",0],["van","🚐",0],["web","🕸️",0],
  ["drum","🥁",1],["frog","🐸",1],["tent","⛺",1],["crab","🦀",1],["milk","🥛",1],["nest","🪺",1],["hand","✋",1],["duck","🦆",1],["clock","🕰️",1],["flag","🚩",1],
  ["ship","🚢",2],["fish","🐟",2],["moon","🌙",2],["star","⭐",2],["tree","🎄",2],["boot","👢",2],["book","📖",2],["car","🚗",2],["chick","🐤",2],["sheep","🐑",2],["light","💡",2]];
 const SRED=["Clara is sad.","Go to bed, Fritz!","We can see the tree.","She has a doll.","No, no! said the Mouse King.","The box is so big.","He is my Nutcracker.","Do you like the drum?","The mice ran by me.","Come and see the snow!"];
-const PATS={chain:[["🟥","red"],["🟨","yellow"],["🟩","green"],["🟦","blue"]],dance:[["💃","dancer"],["💂","soldier"],["🪆","doll"]],snow:[["❄️","snowflake"],["⭐","star"],["🌲","tree"]],sweets:[["🍭","lolly"],["🍬","sweet"],["🧁","cupcake"]]};
+const PATS={chain:[["🟥","red"],["🟨","yellow"],["🟩","green"],["🟦","blue"]],dance:[["💃","dancer"],["💂","soldier"],["🪆","doll"]],snow:[["❄️","snowflake"],["⭐","star"],["🌲","tree"]],sweets:[["🍭","lolly"],["🍬","sweet"],["🧁","cupcake"]],flowers:[["🌸","pink flower"],["🌼","yellow flower"],["🌷","tulip"]]};
 const SHAPEQ={tree:[["triangle","What shape is the Christmas tree?","Yes! The tree is a triangle, with three sides and three corners."],["star","What shape is on top of the tree?","Yes! It is a star, with five points."]]};
 const SHINT={circle:"A circle is round, with no corners.",square:"A square has four sides, all the same.",triangle:"A triangle has three sides, and three corners.",rectangle:"A rectangle has four sides. Two are long, and two are short.",oval:"An oval is like a stretched circle, the shape of an egg.",star:"A star has five points.",heart:"A heart is the shape of a love heart.",hexagon:"A hexagon has six sides."};
 const numW=n=>(NW[n]||[String(n)])[0],countW=n=>Array.from({length:n},(_,i)=>numW(i+1)).join(", ");
@@ -1932,6 +2044,17 @@ async function autoCount(run,sel=".it:not(.gone)"){const its=[...$("sBoard").que
  const p=line(countW(its.length)+".",run);its.forEach((x,i)=>setTimeout(()=>{if(run!==STY.run)return;x.dataset.n=i+1;x.classList.add("done");MB.note(72+i*2,.5)},(300+i*650)*STY.fast));await p;await sleep(250+its.length*100,run)}
 function peekQ(ms){const c=$("sbq");if(!c)return;c.classList.remove("shut");clearTimeout(STY.peekT);STY.peekMs=ms;if(ms>0)STY.peekT=setTimeout(()=>c.classList.add("shut"),ms*STY.fast)}
 const QG={
+ kids(sp,d){const cap=Math.min(10,[5,6,8,10,10,10][base()-1]),r=[[2,Math.min(4,cap)],[3,Math.min(5,cap)],[4,cap]][d-1],n=r[0]+R(r[1]-r[0]+1);
+  return {ask:"How many children came out? Tap each one as you count.",talk:"Out they pop! How many children came out? Tap each one as you count.",board:card(`<div class="sbits">${tiles(n,KID)}</div>`),ch:nums(n,1,Math.max(cap,n+2)),ans:n,count:1,
+   ok:`Yes! ${cap1(numW(n))} ${n===1?"child":"children"} came out.`,key:"count:"+n,start(run){gingerOut(n,run)},
+   async hint(v,run){await line("Let's count them together.",run);await autoCount(run);await line("So how many children came out?",run)}}},
+ hide(sp,d){const tb=term("bonds"),T=tb<=3?(d<=1?pick([3,4,5]):5):tb===4?[5,pick([6,7,8]),pick([8,9,10])][d-1]:[pick([5,6,7]),pick([7,8,9,10]),10][d-1];
+  const k=d<=1?Math.max(1,T-1-R(Math.min(2,T-2))):d===2?1+R(T-1):1+R(Math.max(1,Math.ceil(T/2)-1)),m=T-k;
+  return {ask:`${T} children. ${k} came out. How many are hiding?`,talk:`Mother Ginger has ${numW(T)} children. ${cap1(numW(k))} came out. How many are still hiding under her skirt?`,
+   board:card(`<div class="sbbig">${T}</div><div class="sbframe" style="grid-template-columns:repeat(${Math.min(5,T)},9.5cqw)">${Array.from({length:T},(_,i)=>i<k?`<b>${KID}</b>`:'<b class="e it"></b>').join("")}</div>`),
+   ch:nums(m,0,T),ans:m,ok:`Yes! ${k} and ${m} make ${T}. Peep-bo!`,key:`bond:${k}+${m}`,start(run){gingerOut(k,run)},
+   win(){$("sBoard").querySelectorAll(".sbframe b.e").forEach(b=>{b.className="a";b.textContent=KID});kidsOut(T)},
+   async hint(v,run){await line("Count the empty spaces. They are the children still hiding.",run);await autoCount(run,".sbframe b.e");await line("So how many are hiding?",run)}}},
  sound(sp,d,c){
   if(d>=3&&base()>=2){const pool=DG.concat(c===2?[["ch","cheese","🧀"],["ch","cheese","🧀"]]:[]),t=pick(pool),ds=[];
    for(const x of shuffle(pool))if(!x[1].includes(t[0])&&x[2]!==t[2]&&!ds.some(y=>y[2]===x[2])&&ds.length<2)ds.push(x);
