@@ -23,7 +23,12 @@ The car brands own their logos and trademarks; this is a personal, non-commercia
 
 ## Enjoy the story
 
-An interactive Nutcracker story in a toy theatre, told in short chapters. Each chapter has music,
+Interactive ballet stories in a toy theatre. The story button opens a bookshelf with two books,
+*The Nutcracker* and *Swan Lake*; each keeps its own progress.
+
+### The Nutcracker
+
+The Nutcracker is told in short chapters. Each chapter has music,
 a task (gift tags, sound buttons, spelling words for the soldiers' drums, catching the
 snowflakes that show a sound, reading the labels on the Sugar Plum Fairy's party table, counting
 Mother Ginger's children, finding rhymes to ring the sleigh bells), then 7 to 10 questions mixing phonics, maths and the story, then a decoration for the story's Christmas tree (seven bauble spaces, one for each chapter).
@@ -36,11 +41,11 @@ rhymes are picture-and-listening questions ("Which one rhymes with cat?"); in Te
 ones ask which word does not rhyme.
 
 After all seven chapters comes the **Grand Finale**, a reward with no questions: a curtain call on a
-golden stage with a giant Christmas tree, sunbeams and spotlights, set to a real orchestral recording
-of the March. Everyone from the story comes back, group by group in time with the music, to take a
+golden stage with a giant Christmas tree, sunbeams and spotlights, set to the Waltz of the
+Flowers, opening with the harp. Everyone from the story comes back, group by group in time with the music, to take a
 bow, then Clara and the Nutcracker Prince, then fireworks, confetti and "Bravo!". She can tap the stage
 to set off her own fireworks. Watching it lights the star on top of the tree. If the recording
-can't load (for example offline), the show plays with the music-box March instead.
+can't load (for example offline), the show plays with the music-box Waltz of the Flowers instead.
 
 The phonics and maths questions are made fresh each time (new numbers, pictures, sounds and
 words). Each story question, story-order question and recap comes in three versions, and each play
@@ -59,10 +64,32 @@ public domain
 ([IMSLP](https://imslp.org/wiki/The_Nutcracker,_Op.71_(Tchaikovsky,_Pyotr)), arrangement for piano).
 All the pictures are drawn in the page.
 
-The Grand Finale's music (`nutcracker-march.mp3`, unedited) is Tchaikovsky's March from *The
-Nutcracker Suite*, Op. 71a, played live by the DuPage Symphony Orchestra, conducted by Barbara
-Schubert, at Wentz Concert Hall, Naperville, on 12 December 2010. It is shared under
-[Creative Commons Attribution-NonCommercial-NoDerivs 3.0](https://creativecommons.org/licenses/by-nc-nd/3.0/)
-([IMSLP](https://imslp.org/wiki/The_Nutcracker_(suite),_Op.71a_(Tchaikovsky,_Pyotr)),
-[Internet Archive](https://archive.org/details/dso20101212)). The licence allows free, non-commercial
-use only: if the app is ever sold, this recording must be replaced.
+The Grand Finale's music (`nutcracker-flowers.mp3`) is Tchaikovsky's Waltz of the Flowers from
+*The Nutcracker Suite*, Op. 71a, in a computer performance by Quinn Mason (Virtual Symphony
+Orchestra, 2018), shared under
+[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)
+([IMSLP #549302](https://imslp.org/wiki/The_Nutcracker_(suite),_Op.71a_(Tchaikovsky,_Pyotr))).
+It has been changed for the app: shortened from 6 min 51 s to 2 min 25 s (the end of the harp
+cadenza and the first horn waltz, joined on the beat to the same bar in the reprise, then the coda),
+with the harp opening made louder and the whole gently compressed and evened in level. The licence
+allows this, including commercial use, as long as the credit stays.
+
+### Swan Lake
+
+Swan Lake is told through a little cygnet, which she names herself at the start: she taps one of
+three names she can read with her sounds (Pip, Dot, Fen, Kit, Meg, Tam, Nell, Bel or Sam), hears it
+in sound buttons with Fred Talk, and says yes. The cygnet keeps that name, and its own bow colour,
+all through the story; grown-ups can let her choose again in the story settings. The story is
+gentle for young children.
+
+Chapter 1, **The Prince's Birthday**, is ready: a garden party at the castle for Prince Siegfried,
+with balloons, a waltz, bunting to finish (three "what comes next?" flag patterns, and each string of
+flags goes up in the colours of the pattern she finished), the Queen's birthday crown, and swans flying
+across the sunset sky with the cygnet at the back. It has 10 questions mixing the story, phonics
+(sounds and red words, with Swan Lake pictures and sentences) and maths (Quick look, counting, one more
+or one less). Each finished chapter brings a cygnet to "our lake" on the book's menu. Chapters 2 to 6
+are shown as coming soon.
+
+Its two tunes are music-box arrangements from Act 1 of the ballet: the Waltz (No. 2) and the
+swan theme (No. 9, Finale), taken from Kashkin's 1877 piano arrangement, which is in the public
+domain ([IMSLP](https://imslp.org/wiki/Swan_Lake_(ballet),_Op.20_(Tchaikovsky,_Pyotr))).

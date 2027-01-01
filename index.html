@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frog Pond</title>
-<meta name="claude:search" content="A friendly learning app for a four-year-old in Reception. Phonics games with red words, green words and Fred Talk sound buttons, early maths, letter tracing, car badges and an interactive Nutcracker toy-theatre story with music-box tunes. Everything is read aloud and answered with big taps.">
+<meta name="claude:search" content="A friendly learning app for a four-year-old in Reception. Phonics games with red words, green words and Fred Talk sound buttons, early maths, letter tracing, car badges and interactive toy-theatre stories, The Nutcracker and Swan Lake, with music-box tunes. Everything is read aloud and answered with big taps.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -668,6 +668,69 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
 .sfin.done::after{content:"✓";margin-left:.3em}
 .finote{font-size:12px;opacity:.75;margin:.6em 0 0;line-height:1.35}
 @media(prefers-reduced-motion:reduce){#finale .rays,#finale .ftw,#finale .fl,#finale .beam,#stg.blaze #finStar,#stg.blaze #finStar .sg,#finale .fwv.on .fb,#finale .fsn,#finale .fcf{animation:none!important}}
+/* ---------- Swan Lake ---------- */
+html.stry.bswan body{background:radial-gradient(ellipse at 50% 0,#1f4a9e,#0d1f4d 62%,#06102a) fixed}
+#stg .wz{opacity:0;transition:opacity .9s}
+#stg.wlake #swLake,#stg.wgarden #swGarden,#stg.wcyg #swCyg,#stg.wprince #swPrince,#stg.wball #swBall,#stg.wvill #swVill,#stg.wropes #swRopes,#stg.wqueen #swQueen,#stg.wdusk #swDusk,#stg.wdusk #swSkyD{opacity:1}
+#swQueen{transform:translateX(-300px)}
+#stg #swQueen{transition:opacity .9s,transform 2.6s cubic-bezier(.3,.9,.35,1)}
+#stg.wqueen #swQueen{transform:none}
+#stg .swcrn{opacity:0;transform:translateY(-36px);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .8s,transform 1.2s cubic-bezier(.3,1.6,.5,1)}
+#stg.wcrown .swcrn{opacity:1;transform:none}
+#stg.hlCrown .swcrn{animation:hl .7s ease-in-out 4}
+#stg .swbt{opacity:0;transform:scaleY(.2);transform-box:fill-box;transform-origin:50% 0;transition:opacity .5s,transform .9s cubic-bezier(.3,1.6,.5,1)}
+#stg .swbt.on,#stg.wbunt .swbt{opacity:1;transform:none}
+#stg .swbtr{opacity:0;transition:opacity .5s}
+#stg .swbtr.on,#stg.wbunt .swbtr{opacity:1}
+#stg.wbunt #swRopes{opacity:0}
+#stg .swbt .swpn{transform-box:fill-box;transform-origin:50% 0;animation:swflutter 1.6s ease-in-out infinite alternate}
+@keyframes swflutter{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+#swCastle .swpen{transform-box:fill-box;transform-origin:0 50%;animation:swflutter 1.2s ease-in-out infinite alternate}
+#stg.hlCastle #swCastle,#stg.hlCyg #swCyg .swfloat{animation:hl .7s ease-in-out 4}
+#swSun{transition:transform 5s ease-in-out}
+#swSun .swday,#swSun .sweve{transition:opacity 4s}
+#swSun .sweve{opacity:0}
+#stg.wdusk #swSun{transform:translateY(118px)}
+#stg.wdusk #swSun .sweve{opacity:1}
+#stg.wdusk #swSun .swday{opacity:0}
+#stg #swSkyD,#stg #swDusk{transition:opacity 4s}
+#swCl .swcl{animation:swdrift 30s ease-in-out infinite alternate}
+@keyframes swdrift{to{transform:translateX(70px)}}
+#swLake .swrip{animation:swrip 3.2s ease-in-out infinite alternate}
+@keyframes swrip{to{transform:translateX(14px);opacity:.25}}
+#swCyg .swfloat{transform-box:fill-box;transform-origin:50% 100%;animation:swfloat 2.8s ease-in-out infinite alternate}
+@keyframes swfloat{to{transform:translateY(3px) rotate(-3deg)}}
+#swFlock .swfl{transform:translateX(-340px)}
+#stg.wflock #swFlock .swfl{animation:swflyby 14s linear forwards}
+@keyframes swflyby{from{transform:translateX(-340px)}to{transform:translateX(1200px)}}
+#swFlock .swwg{transform-box:fill-box;transform-origin:50% 100%;animation:swflap .5s ease-in-out infinite alternate}
+#swFlock .swwg.swfar{animation-delay:-.1s}
+@keyframes swflap{to{transform:scaleY(-.5)}}
+#swBall .swbl{transform-box:fill-box;transform-origin:50% 100%;animation:swbsway 3s ease-in-out infinite alternate}
+@keyframes swbsway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+#swTable .swflame{transform-box:fill-box;transform-origin:50% 100%;animation:swflick .35s ease-in-out infinite alternate}
+@keyframes swflick{to{transform:scaleY(.78) rotate(5deg)}}
+#stg.wdance #swVill .pp{transform-box:fill-box;transform-origin:50% 100%;animation:swwsway calc(var(--beat,.4s)*1.5) ease-in-out infinite alternate}
+@keyframes swwsway{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(-3px)}}
+.sbseq .swpen,.ch .swpen{width:1em;height:1.18em;vertical-align:middle}
+.ch.nm{min-width:4.6em}
+.swnmc{display:inline-block;font:700 clamp(26px,4.6dvh,40px)/1.1 Fredoka,sans-serif;color:var(--c,#3a2030)}
+.ch.nm.more .swnmc{font-size:clamp(22px,3.6dvh,32px)}
+.ch.yes{background:var(--green);color:#fff;box-shadow:0 5px 0 var(--greend)}
+.stile.soon{opacity:.5;box-shadow:0 6px 0 rgba(201,168,138,.5);background:rgba(255,248,236,.75)}
+.stile.soon b{filter:grayscale(.4)}
+.stree .cg.new{animation:bnew 1.2s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+/* the bookshelf */
+#sShelf .homeb{color:var(--ink)}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);max-width:820px;margin:clamp(8px,3dvh,36px) auto 0;align-items:start}
+.sbook{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,1dvh,10px);padding:clamp(8px,1.6dvh,16px);border-radius:28px;background:#fff8ec;color:#3a2030;box-shadow:0 8px 0 #c9a88a;transition:transform .12s}
+.sbook:active{transform:translateY(5px);box-shadow:0 3px 0 #c9a88a}
+.sbook .cov{display:block;width:100%}
+.sbook .cov svg{display:block;width:100%;height:auto;max-height:calc(100dvh - 300px);min-height:120px}
+.sbook b{font:700 clamp(20px,3.6dvh,32px)/1.1 Fredoka,sans-serif}
+.sbook .prog{font-size:clamp(13px,2.2dvh,18px);font-weight:600;color:#7a5a3a}
+.sbook.bswan .prog{color:#2d66c2}
+@media (orientation:landscape) and (max-height:500px){.sbook .cov svg{max-height:calc(100dvh - 190px)}.shelf{max-width:560px;margin-top:6px}}
 /* grown-ups: strengths and things to practise */
 #anBox .ansum{color:var(--ink);font-size:16px}
 .ang{margin:12px 0 6px;padding:8px 14px 10px;border-radius:16px;background:var(--chip);border-left:6px solid var(--gc)}
@@ -745,7 +808,7 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
    <label class="chk"><input type="checkbox" id="caps"> Show the words under the stage</label>
    <label class="chk"><input type="checkbox" id="sonly"> Story only: just watch, with no reading tasks or questions</label>
    <label class="chk"><input type="checkbox" id="sany"> Let her pick any chapter (otherwise each opens when the one before is done)</label>
-   <div class="row"><button id="sreset">Start the story again</button></div>
+   <div class="row"><button id="sreset">Start the story again</button><button id="scyg">Choose a new name for the cygnet</button></div>
    <div class="row"><button class="main" id="save">Save</button><button id="defaults">School word lists</button><button id="reset">Reset stars</button><button id="close">Close</button></div>
   </section>
  </section>
@@ -778,9 +841,14 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
   </main>
  </section>
  <section id="story" hidden>
+  <div id="sShelf" hidden>
+   <div class="top"><button class="homeb" id="shBack" aria-label="Back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h1>Enjoy the story</h1><div class="jar"><svg aria-hidden="true"><use href="#star"/></svg><span class="stars">0</span></div></div>
+   <div class="shelf" id="shBooks"></div>
+  </div>
   <div id="sMenu">
-   <div class="top"><button class="homeb" id="sBack" aria-label="Back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <h1>The Nutcracker</h1><div class="jar"><svg aria-hidden="true"><use href="#star"/></svg><span class="stars">0</span></div></div>
+   <div class="top"><button class="homeb" id="sBack" aria-label="Back to the bookshelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h1 id="sBookT">The Nutcracker</h1><div class="jar"><svg aria-hidden="true"><use href="#star"/></svg><span class="stars">0</span></div></div>
    <div class="smenu"><div class="stree" id="sTreeBox"></div>
     <div class="schs"><p class="shi" id="sHi"></p><button class="scont" id="sCont"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span>Start the story</span></button><div class="stiles" id="sTiles"></div></div></div>
   </div>
@@ -836,8 +904,8 @@ const COLS=["#e2363b","#ff8a1f","#f2b400","#2e9e4f","#2f7fd6","#8a4fd6","#ff5c9a
 const DICE={1:[[50,50]],2:[[25,25],[75,75]],3:[[25,25],[50,50],[75,75]],4:[[25,25],[75,25],[25,75],[75,75]],5:[[25,25],[75,25],[50,50],[25,75],[75,75]],6:[[27,20],[73,20],[27,50],[73,50],[27,80],[73,80]]};
 
 let st={};try{st=JSON.parse(localStorage.getItem("frogpond")||localStorage.getItem("wordpond")||"{}")}catch(e){}
-const S={red:(!st.red||st.red.join()===RED_OLD.join())?RED0.slice():st.red,green:(!st.green||st.green.join()===GREEN_OLD.join())?GREEN0.slice():st.green,stars:st.stars||0,got:st.got||{},gs:st.gs||{},flash:st.flash??2000,talk:st.talk??true,stage:st.term||(/^[012]$/.test(st.stage||"")?String([1,3,5][+st.stage]):"auto"),adapt:st.adapt??true,off:st.off||{},hist:st.hist||{},story:Object.assign({done:{},at:null,t:0,mvol:.7,caps:true,only:false,any:false,qm:"auto",ql:0,qh:[],sv:{}},st.story||{}),an:Object.assign({k:{},s:{},d:{},m:{},t0:0},st.an||{}),decks:{},last:{}};
-const save=()=>{try{localStorage.setItem("frogpond",JSON.stringify({red:S.red,green:S.green,stars:S.stars,got:S.got,gs:S.gs,flash:S.flash,talk:S.talk,term:S.stage,adapt:S.adapt,off:S.off,hist:S.hist,story:S.story,an:S.an}))}catch(e){}};
+const S={red:(!st.red||st.red.join()===RED_OLD.join())?RED0.slice():st.red,green:(!st.green||st.green.join()===GREEN_OLD.join())?GREEN0.slice():st.green,stars:st.stars||0,got:st.got||{},gs:st.gs||{},flash:st.flash??2000,talk:st.talk??true,stage:st.term||(/^[012]$/.test(st.stage||"")?String([1,3,5][+st.stage]):"auto"),adapt:st.adapt??true,off:st.off||{},hist:st.hist||{},story:Object.assign({done:{},at:null,t:0,mvol:.7,caps:true,only:false,any:false,qm:"auto",ql:0,qh:[],sv:{}},st.story||{}),swan:Object.assign({done:{},at:null,t:0,fin:0,sv:{},name:"",bow:""},st.swan||{}),an:Object.assign({k:{},s:{},d:{},m:{},t0:0},st.an||{}),decks:{},last:{}};
+const save=()=>{try{localStorage.setItem("frogpond",JSON.stringify({red:S.red,green:S.green,stars:S.stars,got:S.got,gs:S.gs,flash:S.flash,talk:S.talk,term:S.stage,adapt:S.adapt,off:S.off,hist:S.hist,story:S.story,swan:S.swan,an:S.an}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const R=n=>Math.random()*n|0, pick=a=>a[R(a.length)];
@@ -1333,7 +1401,15 @@ const SONGS={
  finale:{bpm:150,tr:0,vel:[1,.42,.34],v:[ /* No. 15, Final Waltz: bars 1 to 8, with a last bar to close on B flat */
   "A#5:48 A5:24 G5:12 r:12 E5:24 F5:24 A5:12 r:12 G5:36 F5:12 D#5:12 r:12 D5:36 C5:12 D5:48 A#4:24 D#5:48 A#4:24 E5:48 A#4:24 F5:12 r:12 G5:36 F5:12 A#4:72",
   "A#2:24 r:48 C3:24 r:48 A2:24 r:48 F2:24 r:48 A#2:24 r:48 C3:24 r:48 C#3:24 r:48 F2:24 r:48 A#1+A#2:24 r:48",
-  "r:24 D3+F3+A#3:24 D3+F3+A#3:24 r:24 E3+G3+A#3:24 E3+G3+A#3:24 r:24 C3+D#3+F3:24 C3+D#3+F3:24 r:24 D3+F3+A#3:24 D3+F3+A#3:24 r:24 D3+F3+A#3:24 D3+F3+A#3:24 r:24 D#3+F3+A3:24 D#3+F3+A3:24 r:24 E3+G3+A#3:24 E3+G3+A#3:24 r:24 F3+A3+D#4:24 F3+A3+D#4:24 r:24 D3+F3+A#3:24 r:24"]}
+  "r:24 D3+F3+A#3:24 D3+F3+A#3:24 r:24 E3+G3+A#3:24 E3+G3+A#3:24 r:24 C3+D#3+F3:24 C3+D#3+F3:24 r:24 D3+F3+A#3:24 D3+F3+A#3:24 r:24 D3+F3+A#3:24 D3+F3+A#3:24 r:24 D#3+F3+A3:24 D#3+F3+A3:24 r:24 E3+G3+A#3:24 E3+G3+A#3:24 r:24 F3+A3+D#4:24 F3+A3+D#4:24 r:24 D3+F3+A#3:24 r:24"]},
+ swanW:{bpm:150,tr:12,vel:[1,.42,.32],v:[ /* Swan Lake, Act 1 No. 2 Waltz, bars 35 to 42 (from Kashkin's 1877 piano score) */
+  "r:24 C#5:36 B4:12 D5:48 C#5:24 r:24 C#5:36 B4:12 D5:48 C#5:24 r:24 B4:36 A#4:12 C#5:48 B4:24 r:24 A#4:24 B4:24 E5:72",
+  "A2:24 r:48 E2:24 r:48 A2:24 r:48 E2:24 r:48 G#2:24 r:48 E2:24 r:48 G#2:24 r:48 E2:24 r:48",
+  "r:24 C#3+E3+A3:24 C#3+E3+A3:24 r:24 C#3+E3+A3:24 C#3+E3+A3:24 r:24 C#3+E3+A3:24 C#3+E3+A3:24 r:24 C#3+E3+A3:24 C#3+E3+A3:24 r:24 D3+E3+G#3+B3:24 D3+E3+G#3+B3:24 r:24 D3+E3+G#3:24 D3+E3+G#3:24 r:24 D3+E3+G#3+B3:24 D3+E3+G#3+B3:24 r:24 D3+E3+G#3:24 D3+E3+G#3:24"]},
+ swan:{bpm:72,tr:0,vel:[1,.36,.26],v:[ /* Swan Lake, Act 1 No. 9 Finale: the swan theme, with the harp before it, bars 1 to 9 */
+  "r:96 F#5:48 B4:12 C#5:12 D5:12 E5:12 F#5:36 D5:12 F#5:36 D5:12 F#5:36 B4:12 D5:12 B4:12 G4:12 D5:12 B4:60 E5:12 D5:12 C#5:12 F#5:48 B4:12 C#5:12 D5:12 E5:12 F#5:36 D5:12 F#5:36 D5:12 F#5:36 B4:12 D5:12 B4:12 G4:12 D5:12 B4:96",
+  "B2:12 D3:12 F#3:12 B3:12 D4:12 F#4:12 B4:12 D5:12 B2:24 F#3:24 B2:24 F#3:24 B2:24 F#3:24 B2:24 F#3:24 B2:24 F#3:24 G2:24 D3:24 E2:24 B2:24 F#2:24 C#3:24 B2:24 F#3:24 B2:24 F#3:24 B2:24 F#3:24 B2:24 F#3:24 B2:24 F#3:24 G2:24 D3:24 B2:24 F#3:24 B2:48",
+  "r:96 B3+D4:48 B3+D4:48 B3+D4:48 B3+D4:48 B3+D4:48 B3+D4:48 G3+B3:48 A#3+C#4+E4:48 B3+D4:48 B3+D4:48 B3+D4:48 B3+D4:48 B3+D4:48 B3+D4:48 B3+D4+F#4:96"]}
 };
 /* the music box: sine "tines" with a bright, quick overtone, a little reverb, and a gain that dips under the narrator */
 const MB=(()=>{let recS=null,ctx=null,out=null,duck=null,rev=null,bus=null,timer=0,cur=null;const hz=m=>440*Math.pow(2,(m-69)/12);
@@ -1727,6 +1803,117 @@ function finaleG(K){
   <g id="fwk"></g>
   <g id="bravo"><text x="400" y="200" text-anchor="middle" style="font:700 92px Fredoka,sans-serif;fill:#ffd23f;stroke:#7a1238;stroke-width:6;paint-order:stroke">Bravo!</text></g>
  </g>`}
+/* ---------- SWAN LAKE: pictures ---------- */
+/* a fluffy grey cygnet floating on the water, facing right; its bow is the colour that goes with its name */
+function cygnet(bow="#ff5c9a"){let s=sE(2,5,44,6,"#1f4f9a",' opacity=".28"');
+ s+=sP("M-38-8C-42-26-28-36-8-34C8-33 16-26 18-17L22-10C24-3 16 5 0 5H-28C-36 5-38-1-38-8Z","#b9c0ca");
+ s+=sP("M-36-14C-42-24-36-32-28-30C-32-25-32-18-36-14Z","#d3d8df")+sC(-20,-28,7,"#c6ccd5")+sC(-6,-31,7,"#c6ccd5");
+ s+=sP("M-24-20C-12-30 4-28 8-17C-2-12-16-12-24-20Z","#a3abb7")+sL("M-16-19q8-5 16-1","#8e97a4",1.6);
+ s+=sL("M12-20Q13-38 24-46","#b9c0ca",15)+sC(26,-50,14,"#c9cfd7")+sC(19,-60,5,"#d7dce2")+sC(27,-63,4,"#d7dce2");
+ s+=sP("M37-53L50-48L37-44Z","#4a4f57")+sC(30,-53,3.6,"#1d1d2a")+sC(31.3,-54.3,1.3,"#fff")+sC(32,-45,3.2,"#ff8f9b",' opacity=".55"');
+ s+=`<g class="cbow" style="fill:${bow}">${sP("M18-64l-10-7v14zM18-64l10-7v14z","inherit")}${sC(18,-64,3.6,"inherit")}</g>`;
+ return s}
+/* a grown-up white swan floating, facing right */
+function swanB(k=1){let s=sE(0,5,62,8,"#1f4f9a",' opacity=".25"');
+ s+=sP("M-62-10C-68-34-40-46-10-42C14-40 30-30 34-18L38-10C40 0 30 6 10 6H-46C-58 6-62-2-62-10Z","#fff")+sP("M-60-16L-78-32L-56-24Z","#f1f4f8");
+ s+=sP("M-46-22C-30-44 8-42 20-24C4-14-26-12-46-22Z","#eef2f7")+sL("M-34-24q14-8 30-4M-28-18q14-5 28-2","#d9e0ea",1.6);
+ s+=sL("M24-22C34-50 12-72 24-94C31-106 44-103 46-95","#fff",12)+sE(45,-96,11,9,"#fff")+sP("M53-99L72-91L53-89Z","#ff8c1a")+sC(53,-95,3.6,"#1d1d1d")+sC(44,-98,2.2,"#1d1d2a");
+ return `<g transform="scale(${k})">${s}</g>`}
+/* a swan flying, wings beating; grey with a bow for the cygnet */
+function flySwan(c="#fff",bow){const w=c==="#fff"?"#eef2f7":"#a3abb7";
+ return `<g class="swwg swfar">${sP("M-4-4C0-26 14-38 26-44C20-28 16-14 8-4Z",w)}</g>${sE(0,0,26,9,c)}${sP("M-24 0L-38-7L-35 5Z",c)}${sL("M20-2Q36-6 50-8",c,5)}${sC(52,-8,5.5,c)}${sP("M56-10L67-7L56-4Z",c==="#fff"?"#ff8c1a":"#4a4f57")}${sC(53,-9.5,1.3,"#1d1d2a")}
+ <g class="swwg">${sP("M-12-4C-8-32 8-48 22-56C14-34 12-16 8-4Z",c)}</g>${bow?`<g style="fill:${bow}">${sP("M49-14l-6-5v10zM49-14l6-5v10z","inherit")}</g>`:""}`}
+function siegfried(){const sk="#f3cfb3",y=-162;let s=shadowE(26);
+ s+=sP("M-17-138Q-36-80-32-44L-18-60Z","#2f5fb3")+sP("M17-138Q36-80 32-44L18-60Z","#2f5fb3");
+ s+=sL("M-8-64V-14M8-64V-14","#243b6b",10)+sR(-14,-28,12,26,"#6d4527",3)+sR(2,-28,12,26,"#6d4527",3);
+ s+=sP("M-17-140H17L23-56H-23Z","#f7f3ea")+sR(-23,-62,46,7,"#e9b949",2)+sR(-18,-96,36,6,"#8a5a2b",2)+sC(0,-93,3.4,"#e9b949")+star5(0,-118,7,"#e9b949");
+ s+=sL("M-15-136Q-27-110-25-88","#f7f3ea",9)+sL("M15-136Q27-110 25-88","#f7f3ea",9)+sR(-30,-92,10,5,"#e9b949",2)+sR(20,-92,10,5,"#e9b949",2)+sC(-25,-84,5,sk)+sC(25,-84,5,sk);
+ s+=sR(-5,-148,10,9,sk)+sC(0,y,19,sk)+sP("M-19-160C-23-188 23-188 19-160C15-173 6-177 0-174C-6-177-15-173-19-160Z","#3b2418")+sP("M-19-160Q-23-150-20-142L-16-156Z","#3b2418");
+ s+=sC(-6.5,y,2.3,"#2a1d1d")+sC(6.5,y,2.3,"#2a1d1d")+sC(-5.7,y-.8,.8,"#fff")+sC(7.3,y-.8,.8,"#fff")+sC(-11,y+7,3.6,"#ff8f9b",' opacity=".5"')+sC(11,y+7,3.6,"#ff8f9b",' opacity=".5"')+sL(`M-5 ${y+9}q5 4.5 10 0`,"#8a3333",1.8);
+ s+=`<g class="swcrn">${sP("M-13-176V-190L-6.5-183L0-194L6.5-183L13-190V-176Z","#f2c14e",' stroke="#c98b00" stroke-width="1.4"')}${sC(0,-181,2.4,"#e2363b")}${sC(-8,-180,1.8,"#2f7fd6")}${sC(8,-180,1.8,"#2e9e4f")}</g>`;
+ return `<g class="pp">${s}</g>`}
+function queen(){const g=grown({dress:"#8e3ccf",bodice:"#6a1fae",hem:"#fff",hair:"bun",hc:"#d8d0c2",skin:"#f3cfb3"});
+ const cape=sP("M-18-150C-46-100-60-40-64 0H64C60-40 46-100 18-150Z","#4a148c")+[-50,-30,-10,10,30,50].map(x=>sC(x,-2,2.2,"#1d1d1d")).join("");
+ const crown=sP("M-12-200V-213L-6-206L0-216L6-206L12-213V-200Z","#f2c14e",' stroke="#c98b00" stroke-width="1.3"')+sC(0,-205,2.2,"#e2363b");
+ return g.replace(/(<g class="pp"[^>]*>)/,"$1"+cape).replace(/<\/g>$/,crown+"</g>")}
+const VILL=[[190,372,.7,"g",{dress:"#e57373",bodice:"#fff",hair:"bun",hc:"#7b4a2a",skin:"#f3cfb3"}],[250,368,.7,"m",{coat:"#6d8b3a",legs:"#5d4037",hair:"man",hc:"#3b2418",skin:"#e8b48f",tie:"#e9b949"}],
+ [540,368,.7,"m",{coat:"#3f7fbf",legs:"#5d4037",hair:"man",hc:"#c47a33",skin:"#9c6b4a",tie:"#fff"}],[600,372,.7,"g",{dress:"#ffca28",bodice:"#fff",hair:"bun",hc:"#2a1a12",skin:"#6d4a33"}]];
+function balloons(){const B=[[92,196,"#e2363b"],[122,176,"#f2b400"],[150,200,"#2f7fd6"],[112,222,"#2e9e4f"],[142,232,"#ff5c9a"]];
+ return `<g id="swBall" class="wz">${B.map(([x,y,c],i)=>`<g class="swbl" style="animation-delay:${(-i*.6).toFixed(1)}s">${sL(`M${x} ${y+19}Q${x+4} ${y+60} 96 318`,"#fff",1.3,' opacity=".8"')}${sE(x,y,15,19,c)}${sE(x-5,y-7,4,6,"#fff",' opacity=".45"')}${sP(`M${x-3} ${y+19}h6l-3 4z`,c)}</g>`).join("")}</g>`}
+function swanTable(x,y){let s=sE(x,y+64,92,8,"#000",' opacity=".15"');
+ s+=sP(`M${x-86} ${y}H${x+86}L${x+90} ${y+56}`+Array.from({length:9},(_,i)=>`Q${x+80-i*20} ${y+66} ${x+70-i*20} ${y+56}`).join("")+`L${x-90} ${y+56}Z`,"#fff")+sR(x-86,y-4,172,8,"#f1e6f7",3);
+ s+=sR(x-30,y-36,60,32,"#ffd1dc",4)+sP(`M${x-30} ${y-34}h60v8`+Array.from({length:5},(_,i)=>`q-6 7-12 0`).join("")+"z","#fff")+sR(x-18,y-58,36,22,"#fff8e1",3)+sP(`M${x-18} ${y-56}h36v6`+Array.from({length:3},()=>"q-6 6-12 0").join("")+"z","#ff8fb1");
+ s+=[-10,0,10].map((d,i)=>sR(x+d-2,y-74,4,16,["#2f7fd6","#e2363b","#2e9e4f"][i],1)+`<g class="swflame">${sP(`M${x+d} ${y-86}q-5 7 0 11q5-4 0-11z`,"#ffb300")}</g>`).join("");
+ const cup=(cx,c)=>sP(`M${cx-10} ${y-14}h20l-3 14h-14z`,"#c98b5a")+sC(cx-5,y-16,6,c)+sC(cx+5,y-16,6,c)+sC(cx,y-21,6,c)+sC(cx,y-27,2.6,"#e2363b");
+ s+=cup(x-62,"#fff")+cup(x-44,"#ffd1dc")+cup(x+46,"#c6e5ff")+cup(x+64,"#fff");
+ return `<g id="swTable">${s}</g>`}
+function castleG(){let s="";const tower=(x,w,top,rc)=>sR(x,top,w,250-top,"#e6dccb")+sP(`M${x-5} ${top+2}L${x+w/2} ${top-46}L${x+w+5} ${top+2}Z`,rc)+sL(`M${x+w/2} ${top-46}V${top-60}`,"#6d4527",2)+`<g class="swpen">${sP(`M${x+w/2} ${top-60}l14 5-14 5z`,"#e2363b")}</g>`+sP(`M${x+w/2-4} ${top+26}v-8a4 4 0 0 1 8 0v8z`,"#4a3b5c");
+ s+=sR(590,192,120,58,"#ede4d4")+Array.from({length:8},(_,i)=>sR(592+i*15,184,9,9,"#ede4d4")).join("");
+ s+=tower(570,28,160,"#3f51b5")+tower(692,28,160,"#3f51b5")+tower(626,48,140,"#5c6bc0");
+ s+=sP("M640 250V228A10 10 0 0 1 660 228V250Z","#6d4527")+[604,680].map(x=>sP(`M${x} 222v-9a5 5 0 0 1 10 0v9z`,"#4a3b5c")).join("");
+ return `<g id="swCastle">${s}</g>`}
+function bunting(i){const [a,m,c]=SWP[i],b=[m[0],2*m[1]-a[1]],n=13,qp=t=>[(1-t)*(1-t)*a[0]+2*(1-t)*t*b[0]+t*t*c[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*b[1]+t*t*c[1]];
+ const C=[["#e2363b","#f2b400"],["#2f7fd6","#2f7fd6","#fff"],["#2e9e4f","#ff5c9a","#f2b400"]][i];
+ return `<g id="bt${i}" class="swbt">${Array.from({length:n},(_,j)=>{const [x,y]=qp((j+.5)/n);return `<g class="swpn" style="animation-delay:${(-j*.23).toFixed(2)}s">${sP(`M${(x-11).toFixed(1)} ${(y-1).toFixed(1)}H${(x+11).toFixed(1)}L${x.toFixed(1)} ${(y+24).toFixed(1)}Z`,C[j%C.length],C[j%C.length]==="#fff"?' stroke="#c9d3e3" stroke-width="1"':"")}</g>`}).join("")}</g>`}
+const SWP=[[[60,134],[400,186],[740,134]],[[60,160],[400,222],[740,160]],[[60,186],[400,256],[740,186]]];
+function swanSVG(){
+ const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="swcl">${sC(0,0,18,"#fff")}${sC(20,-8,22,"#fff")}${sC(42,0,17,"#fff")}${sR(-4,0,50,14,"#fff",7)}</g></g>`;
+ const tree=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})">${sR(-3,-6,6,14,"#6d4527")}${sC(0,-18,16,c)}${sC(-9,-10,11,c)}${sC(9,-10,11,c)}</g>`;
+ const reeds=(x,f)=>`<g transform="translate(${x} 452) scale(${f} 1)">${[[-30,-110],[-14,-136],[0,-100],[14,-128],[28,-96],[-42,-84]].map(([dx,h],i)=>sL(`M${dx} 0Q${dx+6} ${h/2} ${dx+(i%2?8:-6)} ${h}`,i%2?"#4f8a3a":"#6aa84f",4)).join("")}${[[-14,-136],[14,-128]].map(([dx,h])=>sR(dx-4,h-4,9,24,"#7a4a26",4)).join("")}</g>`;
+ const lily=(x,y)=>sE(x,y,26,8,"#3f8f3f")+sP(`M${x} ${y}L${x+26} ${y-2}L${x+20} ${y+5}Z`,"#2d6e2d")+`<g transform="translate(${x-4} ${y-4})">${[0,72,144,216,288].map(a=>`<ellipse rx="3.5" ry="8" transform="rotate(${a}) translate(0 -6)" fill="#ffb3c7"/>`).join("")}${sC(0,0,3,"#ffd23f")}</g>`;
+ return `<defs>
+ <linearGradient id="gCurB" x1="0" x2="52" gradientUnits="userSpaceOnUse" spreadMethod="repeat"><stop offset="0" stop-color="#0b1f4d"/><stop offset=".5" stop-color="#2d5fc4"/><stop offset="1" stop-color="#0b1f4d"/></linearGradient>
+ <radialGradient id="gGlow"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gSkyW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc6f5"/><stop offset="1" stop-color="#dff3ff"/></linearGradient>
+ <linearGradient id="gSkyE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2a7a"/><stop offset=".45" stop-color="#d9577a"/><stop offset="1" stop-color="#ffc27a"/></linearGradient>
+ <linearGradient id="gLakeW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb4ea"/><stop offset="1" stop-color="#2a63b0"/></linearGradient>
+ <linearGradient id="gGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc26a"/><stop offset="1" stop-color="#4f9e45"/></linearGradient>
+ <linearGradient id="gDuskW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1f6e" stop-opacity=".2"/><stop offset="1" stop-color="#ff7a4d" stop-opacity=".28"/></linearGradient>
+ <radialGradient id="gSunW"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffe680" stop-opacity=".6"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient>
+ <clipPath id="cStage"><rect width="800" height="450"/></clipPath></defs><g clip-path="url(#cStage)">
+ ${sR(0,0,800,320,"url(#gSkyW)")}<rect id="swSkyD" class="wz" width="800" height="320" fill="url(#gSkyE)"/>
+ <g id="swSun"><g class="swday">${sC(120,82,54,"url(#gSunW)")}${sC(120,82,26,"#fff3a0")}</g><g class="sweve">${sC(120,82,60,"#ff9a5a",' opacity=".35"')}${sC(120,82,28,"#ff7a3c")}</g></g>
+ <g id="swCl">${cloud(230,70,1)}${cloud(420,44,.8)}${cloud(330,118,.6)}</g>
+ ${sP("M0 252Q120 196 260 230T520 214T800 236V320H0Z","#93d08b")}${castleG()}
+ ${sP("M0 292Q160 252 330 276T640 262T800 282V320H0Z","#72bd6f")}${tree(40,262,1,"#3f8f3f")}${tree(210,270,.8,"#4f9e45")}${tree(470,262,.9,"#3f8f3f")}${tree(770,272,.8,"#4f9e45")}
+ <g id="swLake" class="wz">${sR(0,300,800,150,"url(#gLakeW)")}${sP("M0 304Q200 294 400 302T800 300V310H0Z","#3f8f3f",' opacity=".5"')}
+  ${[[120,340,60],[560,330,80],[300,372,70],[660,392,60],[160,420,50]].map(([x,y,w],i)=>sL(`M${x} ${y}q${w/4}-5 ${w/2} 0t${w/2} 0`,"#e8f4ff",2,` class="swrip" opacity=".6" style="animation-delay:${-i*.7}s"`)).join("")}
+  ${lily(210,404)}${lily(610,418)}${reeds(70,1)}${reeds(730,-1)}
+  <g transform="translate(400 392) scale(1.5)"><g id="swCyg" class="wz"><g class="swfloat">${cygnet("var(--bow,#ff5c9a)")}</g></g></g>
+  <text id="cygTag" x="400" y="436" text-anchor="middle" style="font:700 22px Fredoka,sans-serif;fill:#fff;paint-order:stroke;stroke:#1f4f9a;stroke-width:5"></text></g>
+ <g id="swGarden" class="wz">${sR(0,296,800,154,"url(#gGrass)")}${[[0,288,130],[170,292,150],[640,288,160]].map(([x,y,w])=>sR(x,y,w,26,"#2f7d3a",13)).join("")}
+  ${[[30,440],[120,446],[250,442],[560,446],[690,440],[770,446]].map(([x,y],i)=>sC(x,y,5,["#ff5c9a","#ffd23f","#fff","#e2363b","#b388eb","#ff8a3c"][i])+sC(x+9,y-4,4,["#ffd23f","#fff","#ff5c9a","#b388eb","#ff8a3c","#e2363b"][i])).join("")}
+  ${sR(54,118,12,214,"#8a5a2b",3)+sR(734,118,12,214,"#8a5a2b",3)+sC(60,116,8,"#e9b949")+sC(740,116,8,"#e9b949")}
+  <g id="swRopes" class="wz">${SWP.map(([a,b,c])=>sL(`M${a[0]} ${a[1]}Q${b[0]} ${b[1]+(b[1]-a[1])} ${c[0]} ${c[1]}`,"#f3ead8",2,' stroke-dasharray="6 5"')).join("")}</g>
+  ${SWP.map(([a,b,c],i)=>`<g>${sL(`M${a[0]} ${a[1]}Q${b[0]} ${b[1]+(b[1]-a[1])} ${c[0]} ${c[1]}`,"#f3ead8",2,` class="swbtr" id="btr${i}"`)}${bunting(i)}</g>`).join("")}
+  ${balloons()}${swanTable(690,380)}
+  <g id="swVill" class="wz">${VILL.map(([x,y,k,t,o])=>`<g transform="translate(${x} ${y}) scale(${t==="g"?k:k*.96})">${t==="g"?grown(o):grown(o)}</g>`).join("")}</g>
+  <g transform="translate(262 440)"><g id="swQueen" class="wz">${queen()}</g></g>
+  <g transform="translate(410 442)"><g id="swPrince" class="wz">${siegfried()}</g></g></g>
+ <rect id="swDusk" class="wz" width="800" height="450" fill="url(#gDuskW)"/>
+ <g id="swFlock" transform="translate(0 92)"><g class="swfl">${[[0,0,1],[-66,-22,.92],[-66,22,.92],[-132,-44,.86],[-132,44,.86]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})">${flySwan()}</g>`).join("")}<g transform="translate(-206 60) scale(.74)">${flySwan("#b9c0ca","var(--bow,#ff5c9a)")}</g></g></g>
+ ${[70,190,310,430,550,670,760].map(x=>sE(x,456,40,14,"url(#gGlow)",' opacity=".55"')+sE(x,451,11,6,"#ffe9a8")).join("")}
+ <g id="curL">${sP("M0 0H408V430Q300 446 204 432Q100 446 0 432Z","url(#gCurB)")}${sP("M0 428Q100 442 204 428Q300 442 408 426","none",' stroke="#d9e3f2" stroke-width="5"')}</g>
+ <g id="curR">${sP("M392 0H800V432Q700 446 596 432Q500 446 392 430Z","url(#gCurB)")}${sP("M392 426Q500 442 596 428Q700 442 800 428","none",' stroke="#d9e3f2" stroke-width="5"')}</g>
+ <g id="ttl">${sR(250,148,300,126,"#0b1f4d",18,' stroke="#d9e3f2" stroke-width="4"')}<text id="ttlN" x="400" y="194" text-anchor="middle" style="font:600 26px Fredoka,sans-serif;fill:#cfe0ff"></text><text id="ttlT" x="400" y="246" text-anchor="middle" style="font:700 40px Fredoka,sans-serif;fill:#fff"></text></g>
+ ${sP("M0 0H800V30"+Array.from({length:16},(_,i)=>`Q${775-i*50} 58 ${750-i*50} 30`).join("")+"Z","#143a8a")}${sL("M0 30"+Array.from({length:16},(_,i)=>`Q${25+i*50} 58 ${50+i*50} 30`).join(""),"#d9e3f2",4)}
+ </g>`}
+/* our lake in the menu: a cygnet swims on for each chapter finished; the sun rises after the Grand Finale */
+const LSLOT=[[78,206],[150,200],[222,206],[96,268],[150,278],[204,268]];
+const SWBOW=[["#ff5c9a","🎂"],["#7b3fc4","🌙"],["#2f7fd6","🩰"],["#e9b949","👑"],["#1d1d1d","🖤"],["#ff8a3c","🌅"]];
+function lakeSVG(fresh){const P=S.swan,sun=!!P.fin;
+ return `<svg viewBox="0 0 300 334" role="img" aria-label="Our lake, with a cygnet for each chapter finished"><defs><linearGradient id="gLkS" x1="0" y1="0" x2="0" y2="1">${sun?'<stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ffe3a8"/>':'<stop offset="0" stop-color="#16244f"/><stop offset="1" stop-color="#3f5c9e"/>'}</linearGradient>
+ <linearGradient id="gLkW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b9be0"/><stop offset="1" stop-color="#1d4690"/></linearGradient></defs>
+ ${sR(6,10,288,170,"url(#gLkS)",24)}${sun?sC(150,150,46,"#ffd23f",' class="swglow"')+sC(150,150,30,"#fff3a0"):star5(60,44,4,"#fff")+star5(106,70,3,"#fff")+star5(244,52,3.5,"#fff")+star5(200,90,2.6,"#fff")+sP("M226 52A24 24 0 1 0 250 86A19 19 0 1 1 226 52Z","#fff5c8")}
+ ${sP("M6 150Q60 126 110 146T210 140T294 150V180H6Z","#2c5a3a")}
+ ${sE(150,236,146,92,"url(#gLkW)")}${[[70,228],[150,246],[226,232],[120,300],[190,296]].map(([x,y])=>sL(`M${x-14} ${y}q7-4 14 0t14 0`,"#cfe6ff",1.6,' opacity=".5"')).join("")}
+ ${LSLOT.map(([x,y],i)=>P.done[i]?`<g class="cg${i===fresh?" new":""}"><g transform="translate(${x-4} ${y+12}) scale(.6)">${cygnet(i===0&&P.bow?P.bow:SWBOW[i][0])}</g>${i===0&&P.name?`<text x="${x}" y="${y+34}" text-anchor="middle" style="font:700 14px Fredoka,sans-serif;fill:#fff">${esc(P.name)}</text>`:""}</g>`
+  :`<circle cx="${x}" cy="${y}" r="17" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 4"/><text x="${x}" y="${y+5}" font-size="13" text-anchor="middle" fill="#fff" opacity=".7" style="font-family:Fredoka,sans-serif;font-weight:600">${i+1}</text>`).join("")}</svg>`}
+/* the two book covers on the shelf */
+function coverSVG(id){
+ if(id==="nut")return `<svg viewBox="0 0 200 250" aria-hidden="true">${sR(4,4,192,242,"#8e1b2e",18)}${sR(12,12,176,226,"none",14,' stroke="#e9b949" stroke-width="3"')}${[[40,40],[160,56],[52,120],[150,130],[100,30]].map(([x,y])=>star5(x,y,5,"#ffe27a")).join("")}<g transform="translate(100 232) scale(1.3)">${nutcracker()}</g></svg>`;
+ return `<svg viewBox="0 0 200 250" aria-hidden="true">${sR(4,4,192,242,"#143a8a",18)}${sR(12,12,176,226,"none",14,' stroke="#d9e3f2" stroke-width="3"')}${sP("M140 40A26 26 0 1 0 166 76A20 20 0 1 1 140 40Z","#fff5c8")}${[[40,40],[70,70],[110,34],[52,110]].map(([x,y])=>star5(x,y,4,"#fff")).join("")}
+ ${sP("M12 170Q100 156 188 170V226Q188 238 176 238H24Q12 238 12 226Z","#2d66c2")}${sL("M40 196q10-4 20 0M120 212q10-4 20 0M150 188q8-3 16 0","#cfe6ff",1.6)}<g transform="translate(92 196) scale(1.05)">${swanB()}</g><g transform="translate(150 214) scale(.5)">${cygnet("#ff5c9a")}</g></svg>`}
 function stageSVG(){
  const qpt=(a,b,c,t)=>[(1-t)*(1-t)*a[0]+2*(1-t)*t*b[0]+t*t*c[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*b[1]+t*t*c[1]];
  const GAR=[[[545,300],[610,336],[690,300]],[[560,240],[612,268],[672,236]],[[576,178],[612,200],[648,174]],[[592,126],[610,138],[630,124]]],LC=["#ff5252","#ffd740","#40c4ff","#ff80ab","#b2ff59"];
@@ -1798,7 +1985,7 @@ function stageSVG(){
 
 /* ---- the chapters. A page sets the scene (add/rm/set), plays music and effects, and the narrator speaks; tasks and questions sit between pages ---- */
 const BAUB=[["#e2363b","⭐"],["#7b3fc4","🎁"],["#2f7fd6","🐭"],["#9ad0ec","❄️"],["#ff5c9a","🍬"],["#ff8fb1","🌸"],["#2f7fd6","🛷"],["#2e9e4f","🍭"],["#8d5a3b","🍫"],["#e9b949","🧚"]];
-const CH=[
+let CH=[
  {t:"The party",ico:"🎄",recap:{sum:"Last time, Clara had a Christmas party. Everyone marched round the tree, and you read the gift tags!",vs:[
   {q:"What happened last time?",say:"Do you remember what happened last time? Did Clara have a Christmas party, a day at the beach, or a trip to the moon?",ch:[["🎄","A Christmas party",1],["🏖️","A day at the beach"],["🚀","A trip to the moon"]],ok:"Yes! Clara had a Christmas party, with presents and marching."},
   {q:"What did everyone get at the party?",say:"Do you remember? Last time, what did everyone get at the party?",ch:[["🎁","A present",1],["🐶","A puppy"],["🍦","An ice cream"]],ok:"Yes! Everyone got a present, and you read the gift tags."},
@@ -2061,7 +2248,7 @@ const sleep=(ms,run)=>new Promise(res=>{let left=ms*STY.fast,last=Date.now();(fu
 const gate=run=>new Promise(res=>{(function chk(){if(run!==STY.run||!STY.paused)return res();setTimeout(chk,120)})()});
 const capHTML=t=>{const rw=new Set(redList().map(w=>w.toLowerCase()));return esc(t).split(/(\s+)/).map(w=>{const k=w.toLowerCase().replace(/&#39;/g,"'").replace(/[^a-z']/g,"");return k&&rw.has(k)?`<span class="rw">${w}</span>`:w}).join("")};
 const setCap=t=>{$("sCap").innerHTML=capHTML(t);$("sCap").classList.toggle("off",!S.story.caps)};
-async function line(t,run){setCap(t);STY.line=t;for(;;){await gate(run);if(run!==STY.run)return;STY.again=false;await narrate(t);if(run!==STY.run)return;if(STY.paused||STY.again)continue;return}}
+async function line(t,run){t=nm(t);setCap(t);STY.line=t;for(;;){await gate(run);if(run!==STY.run)return;STY.again=false;await narrate(t);if(run!==STY.run)return;if(STY.paused||STY.again)continue;return}}
 
 /* ---- the scene ---- */
 function flagsAt(c,k){const pg=CH[c].pages;let f=new Set();for(let i=0;i<=k;i++){const p=pg[i];if(p.set!=null)f=new Set(p.set.split(" ").filter(Boolean));if(p.add)p.add.split(" ").forEach(x=>f.add(x));if(p.rm)p.rm.split(" ").forEach(x=>f.delete(x))}return f}
@@ -2070,7 +2257,8 @@ function setFlags(f){STY.flags=new Set(f);$("stg").setAttribute("class",[...f].j
 function showDrums(){const w=STY.drumW||(STY.drumW=shuffle(SPELLW[0]).slice(0,3).map(x=>x[0]));w.forEach((x,i)=>setDrum(i,x))}
 function hl(c){const s=$("stg");s.classList.add(c);setTimeout(()=>s.classList.remove(c),2900)}
 function showHeld(){for(let i=0;i<3;i++)$("gift"+i).classList.add("gone");const h=STY.held||(STY.held=shuffle(giftPool()).slice(0,3).map(x=>x[1]));h.forEach((e,i)=>{const t=$("held"+i);if(t){t.textContent=e;t.classList.add("on")}})}
-function resetStage(){for(let i=0;i<6;i++){const g=$("gs"+i);if(g)g.classList.remove("on")}for(let i=0;i<3;i++){const g=$("gift"+i);g.classList.remove("open","gone","tagged");g.querySelector(".gm").style.transform="";g.querySelector(".gi").textContent="";g.querySelector(".tagw").textContent="";const h=$("held"+i);h.textContent="";h.classList.remove("on");$("dw"+i).textContent="";$("drum"+i).classList.remove("fixed","ask")}STY.held=null;STY.drumW=null;STY.tbl=null;kidsOut(0);ringBells(0);for(let i=0;i<3;i++){const t=$("tsl"+i);if(t){t.classList.remove("on");t.querySelector(".tsw").innerHTML=""}}}
+function resetStage(){BK().reset()}
+function nutReset(){for(let i=0;i<6;i++){const g=$("gs"+i);if(g)g.classList.remove("on")}for(let i=0;i<3;i++){const g=$("gift"+i);g.classList.remove("open","gone","tagged");g.querySelector(".gm").style.transform="";g.querySelector(".gi").textContent="";g.querySelector(".tagw").textContent="";const h=$("held"+i);h.textContent="";h.classList.remove("on");$("dw"+i).textContent="";$("drum"+i).classList.remove("fixed","ask")}STY.held=null;STY.drumW=null;STY.tbl=null;kidsOut(0);ringBells(0);for(let i=0;i<3;i++){const t=$("tsl"+i);if(t){t.classList.remove("on");t.querySelector(".tsw").innerHTML=""}}}
 const GPOS=[[548,394],[612,404],[676,392]];
 function focusGift(i,w){const g=$("gift"+i);g.classList.add("tagged");g.querySelector(".tagw").textContent=w;g.querySelector(".gm").style.transform=`translate(${410-GPOS[i][0]}px,${378-GPOS[i][1]}px) scale(2.3)`}
 function openGift(i,e){const g=$("gift"+i);g.querySelector(".gi").textContent=e;g.classList.add("open")}
@@ -2079,7 +2267,7 @@ function giveGift(i){const g=$("gift"+i);g.classList.add("gone");const h=$("held
 /* ---- tasks, questions and the end of a chapter ---- */
 function taskUI(o){STY.task=!!o;$("sPlay").classList.toggle("tasking",!!o);$("sTask").hidden=!o;$("sCap").hidden=!!o;MB.duck(o?2:0);const bd=$("sBoard");clearTimeout(STY.peekT);
  if(!o){$("sCh").innerHTML="";$("sWord").innerHTML="";bd.hidden=true;bd.innerHTML="";STY.tapW=null;STY.counting=false;return}
- $("sAsk").innerHTML=(o.pips?`<span class="pips" aria-label="Level ${o.pips} of 3">${[1,2,3].map(i=>`<i${i<=o.pips?' class="on"':""}></i>`).join("")}</span>`:"")+capHTML(o.ask||"");
+ $("sAsk").innerHTML=(o.pips?`<span class="pips" aria-label="Level ${o.pips} of 3">${[1,2,3].map(i=>`<i${i<=o.pips?' class="on"':""}></i>`).join("")}</span>`:"")+capHTML(nm(o.ask||""));
  $("sWord").hidden=!(o.word||o.wordH);$("sWord").className="sword"+(o.wcls?" "+o.wcls:"");if(o.word||o.wordH)$("sWord").innerHTML=(o.wordH||wordHTML(o.word))+(o.nohop?"":'<svg class="hop" id="sHop" aria-hidden="true"><use href="#frog"/></svg>');
  bd.hidden=!o.board;bd.innerHTML=o.board||"";
  $("sCh").innerHTML=(o.ch||[]).map(c=>`<button class="ch ${c.cls||""}" data-v="${esc(String(c.v))}"${c.off?" disabled":""}${c.aria?` aria-label="${esc(c.aria)}"`:""}>${c.html}</button>`).join("");$("sMsg").textContent="";if(o.word&&!o.nohop)requestAnimationFrame(()=>sHop(-1))}
@@ -2265,11 +2453,11 @@ const QG={
    win(){$("sBoard").querySelectorAll(".sbframe b.e").forEach(b=>{b.className="a";b.textContent=KID});kidsOut(T)},
    async hint(v,run){await line("Count the empty spaces. They are the children still hiding.",run);await autoCount(run,".sbframe b.e");await line("So how many are hiding?",run)}}},
  sound(sp,d,c){
-  if(d>=3&&base()>=2){const pool=DG.concat(c===2?[["ch","cheese","🧀"],["ch","cheese","🧀"]]:[]),t=pick(pool),ds=[];
+  if(d>=3&&base()>=2){const pool=DG.concat(BKID==="nut"&&c===2?[["ch","cheese","🧀"],["ch","cheese","🧀"]]:[]),t=pick(pool),ds=[];
    for(const x of shuffle(pool))if(!x[1].includes(t[0])&&x[2]!==t[2]&&!ds.some(y=>y[2]===x[2])&&ds.length<2)ds.push(x);
    return {ask:"Which picture has this special friend?",talk:"Which picture has this special friend in it?",word:t[0],wcls:"one",nohop:1,ch:shuffle([t,...ds]).map(x=>({v:x[1],html:x[2],cls:"pic",aria:x[1]})),ans:t[1],ok:`Yes! ${cap1(t[1])}!`,key:"dg:"+t[0],
     async hint(v,run){sLabels();await line("Look for the special friend in the words. Which one has it?",run)}}}
-  const P=SQS[c]||SQS[0],t=pick(P),ds=[];
+  const P=(BK().sqs||SQS)[c]||SQS[0],t=pick(P),ds=[];
   for(const x of shuffle(P.concat(SQX)))if(x[1]!==t[1]&&(d<=1?!sNear(x[2],t[2]):!sNear(x[2],t[2])||x[2]!==t[2]&&!(["c","k"].includes(x[2])&&["c","k"].includes(t[2])))&&!ds.some(y=>y[2]===x[2])&&ds.length<2)ds.push(x);
   return {ask:"Which picture starts with this sound?",talk:"Which picture starts with this sound?",word:t[2],wcls:"one",nohop:1,ch:shuffle([t,...ds]).map(x=>({v:x[0],html:x[1],cls:"pic",aria:x[0]})),ans:t[0],ok:`Yes! ${cap1(t[0])}!`,key:"sound:"+t[2],
    async hint(v,run){sLabels();await line(RHYME[t[2]]?`Listen. ${RHYME[t[2]]} Which picture starts with this sound?`:"Look at the sound again. Which picture starts with it?",run)}}},
@@ -2277,7 +2465,7 @@ const QG={
   return {ask:"Read the word. Which picture is it?",talk:"Read the word. You can Fred Talk it! Which picture is it?",word:t[0],ch:shuffle([t,...ds]).map(x=>({v:x[0],html:x[1],cls:"pic",aria:x[0]})),ans:t[0],key:"match:"+t[0],ok:`Yes! It says ${t[0]}.`,
    win(){$("sWord").querySelectorAll(".snd").forEach(x=>x.classList.add("on"))},async hint(v,run){sFred();await line("Nearly! Let's Fred Talk it, then try again.",run)}}},
  red(sp,d){const L=[...new Set(redList().map(w=>plain(w).toLowerCase()))].filter(w=>w.length>1);if(L.length<3)return null;
-  if(d>=3){const os=SRED.map(s=>{const ws=s.split(" "),lw=ws.map(w=>w.replace(/[^A-Za-z']/g,"").toLowerCase());return {ws,lw,t:lw.filter(w=>L.includes(w)&&lw.indexOf(w)===lw.lastIndexOf(w))}}).filter(o=>o.t.length);
+  if(d>=3){const os=(BK().sred||SRED).map(s=>{const ws=s.split(" "),lw=ws.map(w=>w.replace(/[^A-Za-z']/g,"").toLowerCase());return {ws,lw,t:lw.filter(w=>L.includes(w)&&lw.indexOf(w)===lw.lastIndexOf(w))}}).filter(o=>o.t.length);
    if(os.length){const o=pick(os),tw=pick(o.t);
     return {ask:"Listen. Then find the red word in the sentence!",talk:`Can you find the word, ${tw}? Tap it!`,board:card(`<div class="sbsent">${o.ws.map((w,i)=>`<button class="ch sw" data-v="${esc(o.lw[i])}">${esc(w)}</button>`).join("")}</div>`),ans:tw,ok:`Yes! That word says ${tw}.`,key:"red:"+tw,
      async hint(v,run){await line(`That word says, ${v}. Can you find, ${tw}?`,run)}}}}
@@ -2321,9 +2509,9 @@ const QG={
    async hint(v2,run){await line(`That is a ${v2}. ${SHINT[v[0]]||""} Have another go!`,run)}}},
  pattern(sp,d){const L=byLvl("pattern",PAT_L),mid=L.filter(x=>x==="AAB"||x==="ABB"),u=d<=1?"AB":d===2?(mid.length?pick(mid):"AB"):(L.includes("ABC")&&PATS[sp.set].length>=3?"ABC":mid.length?pick(mid):"AB");
   const it=shuffle(PATS[sp.set]),unit=[...u].map(ch=>it[ch.charCodeAt(0)-65]),len=unit.length*2+R(unit.length),seq=Array.from({length:len},(_,i)=>unit[i%unit.length]),a=unit[len%unit.length];
-  const ops=shuffle(it.filter(x=>x!==a)).slice(0,2);
+  STY.lastPat=unit;const ops=shuffle(it.filter(x=>x!==a)).slice(0,2);
   return {ask:"What comes next?",talk:"Look at the pattern. What comes next?",board:card(`<div class="sbseq">${seq.map(x=>`<b>${x[0]}</b>`).join("")}<b class="qm" id="sqm">?</b></div>`),ch:shuffle([a,...ops]).map(x=>({v:x[1],html:x[0],cls:"pic",aria:x[1]})),ans:a[1],ok:`Yes! ${cap1(a[1])} comes next.`,key:"pattern:"+u,
-   win(){const q=$("sqm");if(q){q.textContent=a[0];q.className=""}},async hint(v,run){await line(`Let's say it together. ${seq.map(x=>x[1]).join(", ")}... What comes next?`,run)}}},
+   win(){const q=$("sqm");if(q){q.innerHTML=a[0];q.className=""}},async hint(v,run){await line(`Let's say it together. ${seq.map(x=>x[1]).join(", ")}... What comes next?`,run)}}},
  listen(sp,d){const n=sp.n||3;
   return {ask:"How many times did the clock go bong?",talk:"Did you count? How many times did the clock go bong?",ch:nums(n,1,6),ans:n,key:"listen:"+n,ok:`Yes! The clock went bong ${numW(n)} times.`,
    async hint(v,run){$("sBoard").hidden=false;$("sBoard").innerHTML=card(`<div class="sbbong"><span aria-hidden="true">🕰️</span><i id="sbn"></i></div>`);await line("Let's listen again, and count the bongs.",run);
@@ -2333,7 +2521,7 @@ async function qRight(b,Q,first,run){if(b)b.classList.add("right");ding();burst(
  $("sMsg").textContent="⭐ "+pick(YAY)+(up==="up"?" Level up!":"");await sleep(900,run);if(run!==STY.run)return;
  await line((Q.ok||pick(YAY))+(up==="up"?" Level up! Here come some trickier ones.":""),run);if(run===STY.run)taskUI(null)}
 /* each story question comes in a few versions: ask a different one from last time */
-function pickV(sp,c){if(!sp.vs)return sp;const n=sp.vs.length,key=c+":"+(sp.k||"recap")+":"+(sp.vs[0].q||sp.vs[0].ch[0][1]),sv=S.story.sv||(S.story.sv={}),last=sv[key];
+function pickV(sp,c){if(!sp.vs)return sp;const n=sp.vs.length,key=c+":"+(sp.k||"recap")+":"+(sp.vs[0].q||sp.vs[0].ch[0][1]),sv=SP().sv||(SP().sv={}),last=sv[key];
  let i=R(n);if(n>1&&i===last)i=(last+1+R(n-1))%n;sv[key]=i;save();return Object.assign({},sp,sp.vs[i])}
 async function quiz(sp,c,run){const d=qLevel(sp.d);
  if(sp.k==="story")return ask(pickV(sp,c),c,run,false,d);
@@ -2351,10 +2539,10 @@ async function quiz(sp,c,run){const d=qLevel(sp.d);
   $("sMsg").textContent=pick(["Nearly! Try again.","Ooh, have another go!","Nearly!"]);
   if(Q.hint)await Q.hint(r.v,run);else await line("Nearly! Have another go.",run);if(run!==STY.run)return}}
 async function orderQ(sp,c,run,d){
- if(d<=1)return ask({kind:"order",q:"What happened first?",say:"What happened first?",ch:sp.ch.map(([e,l],i)=>[e,l,i===0?1:0]),ok:`Yes! First, ${sp.ch[0][1].toLowerCase()}.`,back:sp.back},c,run,false,2);
- const items=shuffle(sp.ch.map(([e,l],i)=>({v:String(i),html:`<span class="e">${e}</span><span>${esc(l)}</span>`,cls:"qa"})));let k=0,first=true;STY.cur={id:++STY.qn,k:"order",d,seq:sp.ch.map((_,i)=>String(i))};
+ if(d<=1)return ask({kind:"order",q:"What happened first?",say:"What happened first?",ch:sp.ch.map(([e,l],i)=>[e,l,i===0?1:0]),ok:`Yes! First, ${nm(sp.ch[0][1]).replace(/^(The|We|Everyone|A|An)\b/,w=>w.toLowerCase())}.`,back:sp.back},c,run,false,2);
+ const items=shuffle(sp.ch.map(([e,l],i)=>({v:String(i),html:`<span class="e">${e}</span><span>${esc(nm(l))}</span>`,cls:"qa"})));let k=0,first=true;STY.cur={id:++STY.qn,k:"order",d,seq:sp.ch.map((_,i)=>String(i))};
  if(sp.lead)await line(sp.lead,run);if(run!==STY.run)return;
- const A=anOnce("order:"+c);taskUI({ask:sp.q,ch:items,pips:d});await line(sp.say,run);
+ const A=anOnce("order:"+ck(c));taskUI({ask:sp.q,ch:items,pips:d});await line(sp.say,run);
  for(;;){const r=await waitPick();if(!r||run!==STY.run)return;
   if(+r.v===k){r.b.classList.add("done");r.b.disabled=true;r.b.dataset.n=k+1;MB.note(72+k*4);k++;if(k===items.length){A.hit();await qRight(null,{ok:sp.ok},first,run);return}$("sMsg").textContent=k===items.length-1?"And last?":"What happened next?";continue}
   boop();r.b.classList.remove("wrong");void r.b.offsetWidth;r.b.classList.add("wrong");const rb=r.b;setTimeout(()=>rb.classList.remove("wrong"),500);A.miss();if(first){first=false;qAdapt(false)}
@@ -2362,7 +2550,7 @@ async function orderQ(sp,c,run,d){
 async function ask(qd,c,run,recap,d=2){
  if(S.story.only){if(!recap&&qd.ok)await line(qd.ok.replace(/^Yes[!.,]?\s*/,""),run);return}
  let ch=qd.ch.map(([e,l,ok])=>({e,l,ok}));if(d<=1&&ch.length>2){const w=ch.filter(x=>!x.ok);ch.splice(ch.indexOf(w[w.length-1]),1)}
- const items=shuffle(ch).map((x,i)=>({v:String(i),html:`<span class="e">${x.e}</span><span>${esc(x.l)}</span>`,cls:"qa",ok:x.ok}));let first=true;STY.cur={id:++STY.qn,k:recap?"recap":"story",d,ans:String(items.findIndex(x=>x.ok)),n:items.length};const A=anOnce((qd.kind||(recap?"recap":"story"))+":"+c);
+ const items=shuffle(ch).map((x,i)=>({v:String(i),html:`<span class="e">${x.e}</span><span>${esc(nm(x.l))}</span>`,cls:"qa",ok:x.ok}));let first=true;STY.cur={id:++STY.qn,k:recap?"recap":"story",d,ans:String(items.findIndex(x=>x.ok)),n:items.length};const A=anOnce((qd.kind||(recap?"recap":"story"))+":"+ck(c));
  for(;;){if(run!==STY.run)return;taskUI({ask:qd.q,ch:items,pips:recap?0:d});await line(qd.say,run);
   const r=await waitPick();if(!r||run!==STY.run)return;const it=items[+r.v];
   if(it.ok){A.hit();await qRight(r.b,{ok:qd.ok},first&&!recap,run);return}
@@ -2370,37 +2558,40 @@ async function ask(qd,c,run,recap,d=2){
   if(recap){await line(qd.sum,run);return}
   await line(pick(["Hmm, let's look again!","Let's watch that bit again."]),run);
   for(const k of qd.back||[]){const p=CH[c].pages[k],t=p.rsay||p.say;if(p.hl)hl(p.hl);if(p.rfx)FX[p.rfx]();if(t)await line(t,run)}}}
-async function endChapter(c,run){const first=!S.story.done[c],earn=first&&!S.story.only;S.story.done[c]=1;S.story.at=null;S.story.t=Date.now();if(earn)S.stars+=3;save();setStars();
+async function endChapter(c,run){const P=SP(),first=!P.done[c],earn=first&&!S.story.only;P.done[c]=1;P.at=null;P.t=Date.now();if(earn)S.stars+=3;save();setStars();
  const f=new Set(STY.flags);f.delete("open");setFlags(f);MB.stop();STY.song=null;await sleep(2000,run);if(run!==STY.run)return;
- const nx=c+1<CH.length,[bc,be]=BAUB[c];
- $("sDoneIn").innerHTML=`<svg viewBox="0 0 100 112" aria-hidden="true">${sL("M50 4v12","#c9a227",3)}${sR(40,14,20,12,"#e9b949",3)}${sC(50,64,40,bc)}${sC(36,48,11,"#fff",' opacity=".4"')}<text x="50" y="80" font-size="42" text-anchor="middle">${be}</text></svg>
-  <h2>Chapter ${c+1} done!</h2><p>${first?"A new decoration for our tree"+(earn?" and 3 stars ⭐":"")+"!":"The end of chapter "+(c+1)+"."}</p>
-  <div class="row">${nx?`<button class="main" id="sNext">Next chapter ▶</button>`:`<button class="main" id="sFinB">Grand Finale ✨</button>`}<button id="sTreeB">Our tree 🎄</button></div>`;
+ const B=BK(),nx=c+1<CH.length,last=!nx&&B.fin,soon=!nx&&!last,W=B.reward(c);
+ $("sDoneIn").innerHTML=`${W.svg}
+  <h2>Chapter ${c+1} done!</h2><p>${first?W.got+(earn?" and 3 stars ⭐":"")+"!":"The end of chapter "+(c+1)+"."}</p>
+  <div class="row">${nx?`<button class="main" id="sNext">Next chapter ▶</button>`:last?`<button class="main" id="sFinB">Grand Finale ✨</button>`:""}<button${soon?' class="main"':""} id="sTreeB">${B.collT}</button></div>${soon?"<p>More chapters coming soon!</p>":""}`;
  $("sDone").hidden=false;FX.fanfare();burst(26);
- if(!nx)finLoad();await line(!nx?(first?"Hooray! You finished the whole story, and here is the last decoration for our tree. Now tap the golden button for the Grand Finale!":"Hooray! That is the end of the story. Tap the golden button for the Grand Finale!"):first?`Hooray! You finished chapter ${c+1}. Here is a new decoration for our Christmas tree!`:`Hooray! That is the end of chapter ${c+1}.`,run)}
+ if(last)finLoad();await line(last?(first?"Hooray! You finished the whole story, and here is the last decoration for our tree. Now tap the golden button for the Grand Finale!":"Hooray! That is the end of the story. Tap the golden button for the Grand Finale!"):first?`Hooray! You finished chapter ${c+1}. ${W.say}${soon?" More chapters are coming soon!":""}`:`Hooray! That is the end of chapter ${c+1}.`,run)}
 
 /* ---- running a chapter ---- */
 async function doPage(c,i,run){const p=CH[c].pages[i];setFlags(flagsAt(c,i));const s=songAt(c,i);if(s!==STY.song){STY.song=s;s?MB.play(s):MB.stop()}
  if(p.fx)FX[p.fx]();if(p.wait)await sleep(p.wait,run);if(p.say&&run===STY.run)await line(p.say,run);if(p.hold)await sleep(p.hold,run);
  if(p.task&&run===STY.run)await TASK[p.task](run);for(const sp of p.qz||[]){if(run!==STY.run)return;await quiz(sp,c,run)}if(p.end&&run===STY.run)await endChapter(c,run)}
-function openPlay(c){STY.fin=false;MB.recStop();if(!$("stg").firstChild)$("stg").innerHTML=stageSVG();show("story");$("sMenu").hidden=true;$("sPlay").hidden=false;$("sDone").hidden=true;$("sResume").hidden=true;
+function openPlay(c){STY.fin=false;MB.recStop();stageFor();show("story");$("sMenu").hidden=true;$("sShelf").hidden=true;$("sPlay").hidden=false;$("sDone").hidden=true;$("sResume").hidden=true;
  $("sTitle").textContent=`${c+1}. ${CH[c].t}`;$("ttlN").textContent=`Chapter ${c+1}`;$("ttlT").textContent=CH[c].t;resetStage();taskUI(null);setCap("");STY.on=true;STY.paused=false;sPauseIcon();fit()}
 async function runChapter(c,k=0,recap=false){const run=++STY.run;STY.ch=c;STY.song=null;MB.init();openPlay(c);if(k>0){const th=$("stg").parentNode;th.classList.add("snap");setFlags(flagsAt(c,k));setTimeout(()=>th.classList.remove("snap"),80)}
  if(k===0){setFlags(new Set());MB.stop();await sleep(1400,run)}
  if(recap&&c>0&&run===STY.run)await ask(pickV(CH[c-1].recap,c-1),c-1,run,true);
- for(let i=k;i<CH[c].pages.length;i++){if(run!==STY.run)return;STY.pg=i;if(!CH[c].pages[i].end){S.story.at=[c,i];save()}await doPage(c,i,run)}}
+ for(let i=k;i<CH[c].pages.length;i++){if(run!==STY.run)return;STY.pg=i;if(!CH[c].pages[i].end){SP().at=[c,i];save()}await doPage(c,i,run)}}
 function sStop(){STY.run++;STY.fin=false;MB.recStop();if(STY.pick)STY.pick(null);STY.tapW=null;sHush();MB.stop();MB.resume();STY.song=null;STY.paused=false;STY.on=false;STY.task=false}
 function sPauseIcon(){$("sPause").innerHTML=STY.paused?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.6v15H7zM13.4 4.5H17v15h-3.6z" fill="currentColor"/></svg>';$("sPause").setAttribute("aria-label",STY.paused?"Carry on":"Pause")}
 function sPause(on){if(!STY.on)return;STY.paused=on;$("sResume").hidden=!on;sPauseIcon();if(on){sHush();MB.pause()}else MB.resume()}
 
-/* ---- the Grand Finale: the March from the Nutcracker Suite, played by a real orchestra, with everyone back for a curtain call ---- */
-const FIN_MP3="nutcracker-march.mp3",FIN_LEN=166,
- FIN_CREDIT="Music: Tchaikovsky, March from The Nutcracker Suite, played live by the DuPage Symphony Orchestra, conducted by Barbara Schubert (12 December 2010). Licence CC BY-NC-ND 3.0, from IMSLP.";
-const FINQ=[ /* [seconds into the March, what happens] */
- [0,"open fbeams"],[1,"w0","Here come Fritz and the party children!"],[9,"w1","Uncle Drosselmeyer!"],[20,"w2","The brave toy soldiers!"],[31,"w3","The Mouse King and his mice. Boo!"],
- [45,"w4 fsnow","The snowflakes!"],[60,"w5","The candy canes and the gumdrops!"],[81,"w6","The Sugar Plum Fairy!"],[94,"w7","Mother Ginger and her children!"],[108,"w8","The dancing flowers!"],
- [118,"-fsnow"],[124,"w9","And here are Clara and the Nutcracker Prince!"],[133,"fbow","Everybody, take a bow!"],[135,"*"],[137,"*"],[141,"* blaze"],[144,"-fbow"],[147,"* fconf"],[151,"*"],
- [152,"bravo"],[155,"**"],[158,"*"],[160,"*"],[162,"**"],[163.6,"***"]];
+/* ---- the Grand Finale: the Waltz of the Flowers, with everyone back for a curtain call ----
+   The recording is cut from Quinn Mason's Virtual Symphony Orchestra performance (IMSLP #549302, CC BY 4.0):
+   the end of the harp cadenza and the horn waltz (53.95-112.01 s), joined on the beat to the same bar in the
+   reprise (323.93 s) and played on through the coda. The harp opening is lifted 7 dB, the whole gently compressed. */
+const FIN_MP3="nutcracker-flowers.mp3",FIN_LEN=144.6,
+ FIN_CREDIT="Music: Tchaikovsky, Waltz of the Flowers from The Nutcracker Suite. Computer performance by Quinn Mason (Virtual Symphony Orchestra), licence CC BY 4.0, from IMSLP; shortened for this app.";
+const FINQ=[ /* [seconds into the recording, what happens] */
+ [0,"open fbeams"],[1,"w0","Here come Fritz and the party children!"],[9,"w1","Uncle Drosselmeyer!"],[18,"w2","The brave toy soldiers!"],[27,"w3","The Mouse King and his mice. Boo!"],
+ [38,"w4 fsnow","The snowflakes!"],[48,"w5","The candy canes and the gumdrops!"],[57,"w6","The Sugar Plum Fairy!"],[66,"w7","Mother Ginger and her children!"],[74,"w8","The dancing flowers! This is their waltz."],
+ [81,"-fsnow"],[88,"w9","And here are Clara and the Nutcracker Prince!"],[96.5,"fbow","Everybody, take a bow!"],[98.5,"*"],[101,"*"],[105,"* blaze"],[108,"-fbow"],[111,"* fconf"],[116,"*"],
+ [122,"bravo"],[126,"**"],[130,"*"],[133,"*"],[136.5,"**"],[139,"**"],[141.5,"***"]];
 const FIN={ab:null,p:null};
 function finLoad(){if(!FIN.p)FIN.p=fetch(FIN_MP3).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);return FIN.p}
 async function finBuffer(){const a=await finLoad();if(!a)return null;if(FIN.ab)return FIN.ab;if(!MB.init())return null;
@@ -2410,7 +2601,7 @@ function firework(x,y,big){const g=$("fwk");if(!g||matchMedia("(prefers-reduced-
  const w=document.createElementNS("http://www.w3.org/2000/svg","g");w.innerHTML=h;g.appendChild(w);setTimeout(()=>w.remove(),1700)}
 function finBursts(k){for(let i=0;i<k;i++)setTimeout(()=>{if(STY.fin)firework(110+Math.random()*580,60+Math.random()*170,k>1)},i*260)}
 async function runFinale(){const run=++STY.run;STY.ch=CH.length;STY.fin=true;STY.song=null;MB.init();finLoad();
- if(!$("stg").firstChild)$("stg").innerHTML=stageSVG();show("story");$("sMenu").hidden=true;$("sPlay").hidden=false;$("sDone").hidden=true;$("sResume").hidden=true;
+ stageFor();show("story");$("sMenu").hidden=true;$("sShelf").hidden=true;$("sPlay").hidden=false;$("sDone").hidden=true;$("sResume").hidden=true;
  $("sTitle").textContent="✨ The Grand Finale";$("ttlN").textContent="The Nutcracker";$("ttlT").textContent="Grand Finale!";resetStage();taskUI(null);setCap("");STY.on=true;STY.paused=false;sPauseIcon();fit();
  document.querySelectorAll("#finale .fwv").forEach(w=>w.classList.remove("on","bow"));$("fwk").innerHTML="";
  setFlags(new Set(["fin"]));MB.stop();await sleep(1200,run);if(run!==STY.run)return;
@@ -2418,7 +2609,7 @@ async function runFinale(){const run=++STY.run;STY.ch=CH.length;STY.fin=true;STY
  await line("Welcome to the Grand Finale! Everyone from the story is coming back to take a bow. You can tap the stage to make fireworks!",run);if(run!==STY.run)return;
  const buf=await Promise.race([bp,new Promise(r=>setTimeout(()=>r(null),9000))]);if(run!==STY.run)return;
  let clock,real=false;const f=new Set(STY.flags);
- const src=buf&&MB.rec(buf,1.5);if(src){real=true;clock=()=>MB.recT()}else{let t=0;STY.fclk=()=>t;clock=()=>t;MB.play("march");(async()=>{while(run===STY.run&&t<FIN_LEN+4){await sleep(100,run);t+=.1}})()}
+ const src=buf&&MB.rec(buf,1.5);if(src){real=true;clock=()=>MB.recT()}else{let t=0;STY.fclk=()=>t;clock=()=>t;MB.play("flowers");(async()=>{while(run===STY.run&&t<FIN_LEN+4){await sleep(100,run);t+=.1}})()}
  STY.finReal=real;setCap("");
  for(const [t,what,say] of FINQ){while(run===STY.run&&clock()<t)await sleep(real?80:50,run);if(run!==STY.run)return;
   for(const w of what.split(" ")){if(/^w\d$/.test(w)){const g=$("f"+w);g.classList.add("on");setTimeout(()=>{if(run===STY.run){g.classList.add("bow");setTimeout(()=>g.classList.remove("bow"),3400)}},2600*Math.min(1,STY.fast*4))}
@@ -2427,7 +2618,7 @@ async function runFinale(){const run=++STY.run;STY.ch=CH.length;STY.fin=true;STY
   if(say){setCap(say);narrate(say)}}
  while(run===STY.run&&clock()<FIN_LEN)await sleep(100,run);if(run!==STY.run)return;
  MB.recStop();MB.stop();f.delete("open");setFlags(new Set(f));await sleep(1800,run);if(run!==STY.run)return;
- const first=!S.story.fin;S.story.fin=1;if(first&&!S.story.only)S.stars+=5;save();setStars();
+ const first=!SP().fin;SP().fin=1;if(first&&!S.story.only)S.stars+=5;save();setStars();
  $("sDoneIn").innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${sC(50,50,46,"url(#gFinGlow)")}${star5(50,50,30,"#ffd23f",' stroke="#e0a200" stroke-width="3"')}</svg>
   <h2>Bravo!</h2><p>${first?"The star on top of our tree is shining"+(S.story.only?"!":", and here are 5 stars ⭐!"):"What a wonderful show!"}</p>
   <div class="row"><button class="main" id="sTreeB">Our tree 🎄</button><button id="sFinB">Watch again ↻</button></div><p class="finote">${esc(FIN_CREDIT)}</p>`;
@@ -2437,31 +2628,129 @@ async function runFinale(){const run=++STY.run;STY.ch=CH.length;STY.fin=true;STY
 /* ---- the story menu and our tree ---- */
 const SLOT=[[100,262],[150,272],[200,262],[112,204],[150,212],[188,204],[150,146]];
 function baub(x,y,i,cls=""){const [c,e]=BAUB[i],r=15;return `<g class="bb ${cls}">${sL(`M${x} ${y-r-8}v5`,"#c9a227",2)}${sR(x-4,y-r-4,8,6,"#e9b949",1.5)}${sC(x,y,r,c)}${sC(x-5,y-6,4,"#fff",' opacity=".45"')}<text x="${x}" y="${y+5.5}" font-size="15" text-anchor="middle">${e}</text></g>`}
-function treeSVG(fresh){const all=!!S.story.fin;
+function treeSVG(fresh){const all=!!SP().fin;
  return `<svg viewBox="0 0 300 334" role="img" aria-label="Our Christmas tree, with a decoration for each chapter finished, and a star that shines after the Grand Finale"><ellipse cx="150" cy="320" rx="120" ry="12" fill="#000" opacity=".25"/>
  ${sR(140,290,20,18,"#6d4527")}${sP("M150 70L52 290Q101 306 150 294Q199 306 248 290Z","#1e7a3c")}${sP("M150 50L66 222Q108 236 150 226Q192 236 234 222Z","#27904a")}${sP("M150 32L82 158Q116 170 150 162Q184 170 218 158Z","#2fa356")}${sP("M150 18L104 104Q127 114 150 108Q173 114 196 104Z","#38b862")}
  ${sL("M70 246Q150 280 232 244","#f2c14e",2.4,' opacity=".8"')}${sL("M86 184Q150 210 214 182","#f2c14e",2.4,' opacity=".8"')}${sL("M104 128Q150 146 196 126","#f2c14e",2.4,' opacity=".8"')}
  ${sP("M118 306H182L176 332H124Z","#b71c1c")}${sR(115,302,70,7,"#e9b949",2)}
- ${SLOT.map(([x,y],i)=>S.story.done[i]?baub(x,y,i,i===fresh?"new":""):`<circle cx="${x}" cy="${y}" r="13" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 4"/><text x="${x}" y="${y+5}" font-size="13" text-anchor="middle" fill="#fff" opacity=".7" style="font-family:Fredoka,sans-serif;font-weight:600">${i+1}</text>`).join("")}
+ ${SLOT.map(([x,y],i)=>SP().done[i]?baub(x,y,i,i===fresh?"new":""):`<circle cx="${x}" cy="${y}" r="13" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 4"/><text x="${x}" y="${y+5}" font-size="13" text-anchor="middle" fill="#fff" opacity=".7" style="font-family:Fredoka,sans-serif;font-weight:600">${i+1}</text>`).join("")}
  ${all?sC(150,16,26,"url(#gGlowM)",' class="glow"'):""}${star5(150,16,16,all?"#ffd23f":"#c8b98a",' stroke="#e0a200" stroke-width="2"')}
  <defs><radialGradient id="gGlowM"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient></defs></svg>`}
-const contTarget=()=>{if(S.story.at&&CH[S.story.at[0]])return S.story.at;const n=CH.findIndex((_,i)=>!S.story.done[i]);return n<0?null:[n,0]};
-const finOpen=()=>S.story.any||CH.every((_,i)=>S.story.done[i]);
-const unlocked=i=>i===0||S.story.any||S.story.done[i-1]||S.story.done[i];
-function drawSMenu(fresh){$("sTreeBox").innerHTML=treeSVG(fresh);const t=contTarget(),n=Object.keys(S.story.done).length;
+/* ---------- SWAN LAKE: the chapters. {cyg} is the name she gave the cygnet ---------- */
+const SWCH=[
+ {t:"The Prince's Birthday",ico:"🎂",recap:{sum:"Last time, it was Prince Siegfried's birthday. The Queen gave him a golden crown, and the swans flew across the sky.",vs:[
+  {q:"Whose birthday was it last time?",say:"Do you remember? Last time, whose birthday was it?",ch:[["🤴","Prince Siegfried",1],["👸","The Queen"],["🐸","A frog"]],ok:"Yes! It was Prince Siegfried's birthday."},
+  {q:"What did the Queen give the Prince?",say:"Do you remember? What did the Queen give the Prince for his birthday?",ch:[["👑","A golden crown",1],["⚽","A ball"],["🐶","A puppy"]],ok:"Yes! The Queen gave him a golden crown."},
+  {q:"What flew across the sky?",say:"Do you remember? What flew across the sky when the sun went down?",ch:[["🦢","Swans",1],["✈️","A plane"],["🐝","Bees"]],ok:"Yes! A line of white swans flew across the sky, with {cyg} at the back."}]},
+  pages:[
+  {set:"open wlake wcyg",song:"swan",fx:"whoosh",wait:1600,hl:"hlCyg",say:"Once upon a time, there was a deep blue lake. On the lake lived a fluffy little cygnet. A cygnet is a baby swan. One day, it will grow into a big white swan."},
+  {task:"name"},
+  {qz:[{k:"story",d:1,vs:[
+   {q:"What is a cygnet?",say:"What is a cygnet?",ch:[["🦢","A baby swan",1],["🐸","A baby frog"],["🐶","A puppy"]],ok:"Yes! A cygnet is a baby swan.",back:[0]},
+   {q:"Where does {cyg} live?",say:"Where does {cyg} live?",ch:[["🏞️","On a lake",1],["🌳","Up a tree"],["🏠","In a house"]],ok:"Yes! {cyg} lives on a deep blue lake.",back:[0]},
+   {q:"What will {cyg} grow into?",say:"One day, {cyg} will grow up. What will {cyg} grow into?",ch:[["🦢","A big white swan",1],["🦆","A duck"],["🐟","A fish"]],ok:"Yes! One day, {cyg} will be a big white swan.",back:[0]}]}]},
+  {set:"open wgarden",song:"swanW",fx:"whoosh",wait:1200,hl:"hlCastle",say:"Near the lake there is a castle. Today, there is a big party in the castle garden."},
+  {add:"wprince",say:"It is Prince Siegfried's birthday! Happy birthday, Prince Siegfried!"},
+  {add:"wball",qz:[{k:"quick",d:1,of:["🎈","balloons","balloon"],lead:"Look at all the birthday balloons! Let's play quick look."}]},
+  {add:"wvill wdance",say:"Everyone from the village has come to the party. They dance a happy waltz. One, two, three. One, two, three!",hold:6000},
+  {rm:"wdance",add:"wropes",say:"Oh dear! The flags for the party are not up yet. Can you help put up the bunting?"},
+  {task:"bunting"},
+  {add:"wbunt wqueen",song:null,fx:"fanfare",wait:1800,say:"Ta-ra! Here comes the Queen. She is the Prince's mother."},
+  {add:"wcrown",fx:"sparkle",hl:"hlCrown",say:"The Queen gives the Prince a shiny golden crown for his birthday."},
+  {say:"Then she says, Tomorrow there is a grand ball at the castle. You must choose a princess to marry!"},
+  {song:"swanW",qz:[{k:"story",d:2,vs:[
+   {q:"Whose birthday is it?",say:"Whose birthday is it today?",ch:[["🤴","Prince Siegfried",1],["👸","The Queen"],["🦢","{cyg}"]],ok:"Yes! It is Prince Siegfried's birthday.",back:[4]},
+   {q:"What did the Queen give the Prince?",say:"What did the Queen give the Prince for his birthday?",ch:[["👑","A golden crown",1],["🚲","A bike"],["🧸","A teddy"]],ok:"Yes! She gave him a shiny golden crown.",back:[10]},
+   {q:"What will happen tomorrow?",say:"What will happen at the castle tomorrow?",ch:[["💃","A grand ball",1],["🏊","A swimming race"],["🛒","A trip to the shops"]],ok:"Yes! Tomorrow there is a grand ball, and the Prince must choose a princess.",back:[11]}]},
+   {k:"sound",d:2,lead:"What a party! Let's play a sounds game."},
+   {k:"count",d:2,of:["🧁","cupcakes","cupcake"],lead:"Look at the party table. There are lots of yummy cupcakes!"}]},
+  {rm:"wqueen wvill wball",add:"wdusk",song:"swan",say:"Now the sun is going down. The sky turns pink and gold."},
+  {add:"wflock",fx:"whoosh",say:"Look up! A line of white swans is flying across the sky. And there, right at the back, is little {cyg}!",hold:2000},
+  {qz:[{k:"more",d:2,of:["🦢","swans","swan"],come:"One more swan flies up!",gone:"One swan flies away!",lead:"The swans fly together in a line."},
+   {k:"red",d:2,lead:"Let's find a red word. Red words are tricky words we just have to know!"},
+   {k:"order",d:3,q:"What happened first?",say:"Can you put the story in order? Tap what happened first, then next, then last.",vs:[
+   {ch:[["🎂","The birthday party began"],["👑","The Queen gave a crown"],["🦢","The swans flew by"]],ok:"Yes! First the party began. Next, the Queen gave the Prince a crown. Last, the swans flew by.",back:[3,10,14]},
+   {ch:[["🦢","We met {cyg}"],["🚩","The flags went up"],["🌅","The sun went down"]],ok:"Yes! First we met {cyg}. Next, the flags went up. Last, the sun went down.",back:[0,7,13]},
+   {ch:[["💃","Everyone danced"],["👸","The Queen came"],["🦢","The swans flew by"]],ok:"Yes! First everyone danced. Next, the Queen came. Last, the swans flew by.",back:[6,9,14]}]}]},
+  {say:"The Prince wants to see where the swans are going. So he follows them, all the way to the lake. What will he find there? Find out next time!",hold:800},
+  {end:1}]}];
+/* chapters still to come, shown as tiles for later */
+const SWPLAN=["The Lake by Moonlight","The Little Swans","The Grand Ball","The Black Swan","The Storm and the Sunrise"];
+const SWSQS=[[["swan","🦢","s"],["cake","🎂","c"],["crown","👑","c"],["balloon","🎈","b"],["flag","🚩","f"],["castle","🏰","c"],["duck","🦆","d"],["moon","🌙","m"],["gift","🎁","g"],["tree","🌳","t"],["rose","🌹","r"],["horse","🐴","h"]]];
+const SWRED=["The swans fly to the lake.","Look at me, said the cygnet.","Do you like the cake?","The Queen has a crown for you.","We can all dance!","She is so happy.","Come and see the swans!","He is the Prince.","I love my crown.","They go to the party."];
+PATS.bunt=[["#e2363b","red flag"],["#f2b400","yellow flag"],["#2f7fd6","blue flag"],["#2e9e4f","green flag"]].map(([c,n])=>[`<svg class="swpen" viewBox="0 0 22 26" aria-hidden="true"><path d="M1 1H21L11 25Z" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/></svg>`,n]);
+
+/* naming the cygnet: names she can read with Set 1 sounds, each with its own bow colour */
+const CYGN=[["pip","p-i-p","#ff5c9a"],["dot","d-o-t","#7b3fc4"],["fen","f-e-n","#2e9e4f"],["kit","k-i-t","#f2a900"],["meg","m-e-g","#e2363b"],["tam","t-a-m","#2f7fd6"],["nell","n-e-ll","#ff8a3c"],["bel","b-e-l","#00a6a6"],["sam","s-a-m","#8d5a3b"]];
+const cygName=()=>S.swan.name||"Cygnet";
+const nm=t=>typeof t==="string"&&t.includes("{cyg}")?t.replace(/\{cyg\}/g,cygName()):t;
+function cygTag(){const t=$("cygTag");if(t)t.textContent=S.swan.name||"";$("stg").style.setProperty("--bow",S.swan.bow||"#ff5c9a")}
+Object.assign(TASK,{
+ async name(run){const P=S.swan;cygTag();
+  if(P.name){hl("hlCyg");await line(`Do you remember our little cygnet? The cygnet's name is ${P.name}!`,run);return}
+  await line("Our little cygnet needs a name! Let's choose one.",run);
+  let pool=shuffle(CYGN.slice()),i=0,firstGo=true;
+  for(;;){if(run!==STY.run)return;if(i+3>pool.length){pool=shuffle(CYGN.slice());i=0}const three=pool.slice(i,i+3);
+   taskUI({ask:"Which name do you like? Tap a name to hear it.",ch:three.map(([n,,c])=>({v:n,html:`<span class="swnmc" style="--c:${c}">${cap1(n)}</span>`,cls:"qa nm",aria:cap1(n)})).concat([{v:"*",html:'<span class="swnmc">🔄</span>',cls:"qa nm more",aria:"Other names"}])});
+   STY.cur={id:++STY.qn,k:"name",ans:three[0][0]};
+   await line(firstGo?"Which name do you like best? Tap a name to hear it. Tap the arrows for more names.":"Which name do you like?",run);firstGo=false;
+   const r=await waitPick();if(!r||run!==STY.run)return;
+   if(r.v==="*"){i+=3;MB.note(76);continue}
+   const [n,ph,c]=CYGN.find(x=>x[0]===r.v),N=cap1(n);$("stg").style.setProperty("--bow",c);
+   taskUI({ask:`Shall we call the cygnet ${N}?`,word:ph,ch:[{v:"y",html:`✓ Yes, ${N}!`,cls:"qa yes"},{v:"n",html:"↩ Another name",cls:"qa"}]});
+   STY.cur={id:++STY.qn,k:"name2",ans:"y"};
+   sFred();await sleep(500+ph.split("-").length*750,run);if(run!==STY.run)return;
+   await line(`${N}! Shall we call our cygnet ${N}?`,run);
+   const r2=await waitPick();if(!r2||run!==STY.run)return;
+   if(r2.v==="y"){P.name=N;P.bow=c;save();taskUI(null);cygTag();FX.sparkle();hl("hlCyg");await line(`Hello, ${N}! What a lovely name for a little cygnet.`,run);return}
+   $("stg").style.setProperty("--bow",P.bow||"#ff5c9a");i+=3}},
+ async bunting(run){const pop=i=>{const b=$("bt"+i),r=$("btr"+i);if(b)b.classList.add("on");if(r)r.classList.add("on")};
+  if(S.story.only){for(let i=0;i<3;i++)setTimeout(()=>{if(run===STY.run){pop(i);FX.pop()}},(i+1)*700*STY.fast);await line("Red, yellow, blue and green! The flags go up, one string at a time. The bunting looks lovely!",run);for(let i=0;i<3;i++)pop(i);return}
+  for(let r=0;r<3;r++){if(run!==STY.run)return;
+   STY.lastPat=null;await quiz({k:"pattern",set:"bunt",d:r+1,lead:r?["Hooray! One string of flags is up. Let's do the next one!","Just one more string to go!"][r-1]:"Each string of flags makes a pattern. Find the flag that comes next!"},STY.ch,run);
+   if(run!==STY.run)return;buntColour(r,STY.lastPat);pop(r);FX.pop();await sleep(600,run)}
+  await line("Hooray! All the bunting is up. The garden looks beautiful!",run)}});
+/* the string of flags she finished takes the colours of her pattern */
+function buntColour(r,u){const b=$("bt"+r);if(!b||!u)return;const C=u.map(x=>(/fill="(#[0-9a-f]{6})"/.exec(x[0])||[])[1]).filter(Boolean);if(!C.length)return;
+ b.querySelectorAll("path").forEach((pa,j)=>{if(!pa.dataset.f0)pa.dataset.f0=pa.getAttribute("fill");pa.setAttribute("fill",C[j%C.length])})}
+function swanReset(){for(let i=0;i<3;i++){const b=$("bt"+i),r=$("btr"+i);if(b){b.classList.remove("on");b.querySelectorAll("path[data-f0]").forEach(pa=>pa.setAttribute("fill",pa.dataset.f0))}if(r)r.classList.remove("on")}cygTag()}
+
+/* ---------- the two books ---------- */
+const NUT_CH=CH;
+function nutReward(c){const [bc,be]=BAUB[c];return {svg:`<svg viewBox="0 0 100 112" aria-hidden="true">${sL("M50 4v12","#c9a227",3)}${sR(40,14,20,12,"#e9b949",3)}${sC(50,64,40,bc)}${sC(36,48,11,"#fff",' opacity=".4"')}<text x="50" y="80" font-size="42" text-anchor="middle">${be}</text></svg>`,got:"A new decoration for our tree",say:"Here is a new decoration for our Christmas tree!"}}
+function swanReward(c){const bow=c===0&&S.swan.bow?S.swan.bow:SWBOW[c][0];return {svg:`<svg viewBox="0 0 100 112" aria-hidden="true">${sC(50,60,44,"#2d66c2")}${sC(50,60,44,"none",' stroke="#cfe6ff" stroke-width="4"')}${sL("M20 84q10-4 20 0M62 90q10-4 20 0","#cfe6ff",1.6)}<g transform="translate(44 82) scale(.7)">${cygnet(bow)}</g></svg>`,got:"A new cygnet for our lake",say:"A new cygnet is swimming on our lake!"}}
+const BOOKS={
+ nut:{id:"nut",title:"The Nutcracker",ch:NUT_CH,st:()=>S.story,stage:()=>stageSVG(),reset:()=>nutReset(),coll:f=>treeSVG(f),collT:"Our tree 🎄",fin:true,sqs:SQS,sred:SRED,reward:nutReward,
+  hi:(t,n)=>!t?(S.story.fin?"The star on our tree is shining!":"You've seen the whole story! Now watch the Grand Finale."):n?`${n} decoration${n>1?"s":""} on our tree!`:"Watch the story and decorate our tree!",hello:"The Nutcracker! Tap the green button to watch."},
+ swan:{id:"swan",title:"Swan Lake",ch:SWCH,st:()=>S.swan,stage:()=>swanSVG(),reset:()=>swanReset(),coll:f=>lakeSVG(f),collT:"Our lake 🦢",fin:false,plan:SWPLAN,sqs:SWSQS,sred:SWRED,reward:swanReward,
+  hi:(t,n)=>!t?`${n} cygnet${n>1?"s":""} on our lake! More chapters are coming soon.`:n?`${n} cygnet${n>1?"s":""} on our lake!`:"Watch the story, and the cygnets will come to our lake!",hello:"Swan Lake! Tap the green button to watch."}};
+let BKID="nut";
+const BK=()=>BOOKS[BKID],SP=()=>BK().st(),ck=c=>BKID==="nut"?c:BKID+c;
+function setBook(id){BKID=BOOKS[id]?id:"nut";CH=BK().ch;document.documentElement.classList.toggle("bswan",BKID==="swan")}
+function stageFor(){const s=$("stg");if(s.dataset.bk!==BKID||!s.firstChild){s.innerHTML=BK().stage();s.dataset.bk=BKID;s.setAttribute("aria-label",BKID==="swan"?"The Swan Lake stage":"The toy theatre stage")}}
+function shelf(){sStop();show("story");$("sShelf").hidden=false;$("sMenu").hidden=true;$("sPlay").hidden=true;document.documentElement.classList.remove("bswan");drawShelf();fit()}
+function drawShelf(){$("shBooks").innerHTML=Object.values(BOOKS).map(b=>{const P=b.st(),n=b.ch.filter((_,i)=>P.done[i]).length;
+ return `<button class="sbook b${b.id}" data-bk="${b.id}"><span class="cov">${coverSVG(b.id)}</span><b>${b.title}</b><span class="prog">${n?`${n} chapter${n>1?"s":""} done ✓`:b.id==="swan"?"New story!":"Tap to start"}</span></button>`}).join("")}
+const contTarget=()=>{if(SP().at&&CH[SP().at[0]])return SP().at;const n=CH.findIndex((_,i)=>!SP().done[i]);return n<0?null:[n,0]};
+const finOpen=()=>!!BK().fin&&(S.story.any||CH.every((_,i)=>SP().done[i]));
+const unlocked=i=>i===0||S.story.any||SP().done[i-1]||SP().done[i];
+function drawSMenu(fresh){const B=BK(),P=SP(),plan=B.plan||[];$("sBookT").textContent=B.title;$("sTreeBox").innerHTML=B.coll(fresh);const t=contTarget(),n=CH.filter((_,i)=>P.done[i]).length;
  $("sCont").lastChild.textContent=!t?"Watch it again":t[1]>0?"Carry on with the story":t[0]===0?"Start the story":`Chapter ${t[0]+1}`;
- $("sHi").textContent=!t?(S.story.fin?"The star on our tree is shining!":"You've seen the whole story! Now watch the Grand Finale."):n?`${n} decoration${n>1?"s":""} on our tree!`:"Watch the story and decorate our tree!";
- $("sTiles").className="stiles n"+CH.length;$("sTiles").innerHTML=CH.map((ch,i)=>`<button class="stile${S.story.done[i]?" done":""}${unlocked(i)?"":" lock"}" data-c="${i}"><i>${i+1}</i><b>${unlocked(i)?ch.ico:"🔒"}</b><span>${esc(ch.t)}</span></button>`).join("")
-  +(finOpen()?`<button class="sfin${S.story.fin?" done":""}" id="sFinM">✨ Grand Finale</button>`:`<p class="ssoon">✨ Finish all ${CH.length} chapters for the Grand Finale</p>`);if(finOpen())finLoad()}
-function storyMenu(fresh){sStop();show("story");$("sMenu").hidden=false;$("sPlay").hidden=true;drawSMenu(fresh);fit()}
-function sContinue(){const t=contTarget()||[0,0],later=t[1]===0&&t[0]>0&&S.story.done[t[0]-1]&&Date.now()-S.story.t>30*60*1000;runChapter(t[0],t[1],later)}
+ $("sHi").textContent=B.hi(t,n);
+ $("sTiles").className="stiles n"+(CH.length+plan.length);$("sTiles").innerHTML=CH.map((ch,i)=>`<button class="stile${P.done[i]?" done":""}${unlocked(i)?"":" lock"}" data-c="${i}"><i>${i+1}</i><b>${unlocked(i)?ch.ico:"🔒"}</b><span>${esc(ch.t)}</span></button>`).join("")
+  +plan.map((x,j)=>`<button class="stile soon" data-soon="1" aria-label="Chapter ${CH.length+j+1}, coming soon"><i>${CH.length+j+1}</i><b>🌙</b><span>${esc(x)}</span></button>`).join("")
+  +(!B.fin?`<p class="ssoon">🌙 More chapters coming soon</p>`:finOpen()?`<button class="sfin${P.fin?" done":""}" id="sFinM">✨ Grand Finale</button>`:`<p class="ssoon">✨ Finish all ${CH.length} chapters for the Grand Finale</p>`);if(finOpen())finLoad()}
+function storyMenu(fresh){sStop();show("story");$("sShelf").hidden=true;$("sMenu").hidden=false;$("sPlay").hidden=true;document.documentElement.classList.toggle("bswan",BKID==="swan");drawSMenu(fresh);fit()}
+function sContinue(){const t=contTarget()||[0,0],later=t[1]===0&&t[0]>0&&SP().done[t[0]-1]&&Date.now()-SP().t>30*60*1000;runChapter(t[0],t[1],later)}
 
 /* ---- wiring ---- */
-$("storyBtn").onclick=()=>{MB.init();beep([[660,0,.1],[880,.1,.15]]);storyMenu();speak("Enjoy the story! Tap the green button to watch.")};
-$("sBack").onclick=()=>{sStop();splash()};
+$("storyBtn").onclick=()=>{MB.init();beep([[660,0,.1],[880,.1,.15]]);shelf();speak("Enjoy the story! Which story shall we watch?")};
+$("sBack").onclick=()=>{sStop();shelf()};
+$("shBack").onclick=()=>{sStop();document.documentElement.classList.remove("bswan");splash()};
+$("shBooks").onclick=e=>{const b=e.target.closest(".sbook");if(!b)return;beep([[660,0,.1]]);setBook(b.dataset.bk);storyMenu();speak(BK().hello)};
 $("sX").onclick=()=>{const fr=$("sDone").hidden?undefined:STY.ch;storyMenu(fr)};
 $("sCont").onclick=()=>{beep([[660,0,.1]]);sContinue()};
-$("sTiles").onclick=e=>{if(e.target.closest("#sFinM")){beep([[660,0,.1],[880,.1,.15]]);runFinale();return}const b=e.target.closest(".stile[data-c]");if(!b)return;const i=+b.dataset.c;if(!unlocked(i)){boop();speak(`Watch chapter ${i} first!`);return}beep([[660,0,.1]]);runChapter(i,0,false)};
+$("sTiles").onclick=e=>{if(e.target.closest(".stile.soon")){boop();speak("That chapter is coming soon!");return}if(e.target.closest("#sFinM")){beep([[660,0,.1],[880,.1,.15]]);runFinale();return}const b=e.target.closest(".stile[data-c]");if(!b)return;const i=+b.dataset.c;if(!unlocked(i)){boop();speak(`Watch chapter ${i} first!`);return}beep([[660,0,.1]]);runChapter(i,0,false)};
 $("stg").addEventListener("pointerdown",e=>{if(!STY.fin||STY.paused)return;const sv=$("stg"),m=sv.getScreenCTM&&sv.getScreenCTM();if(!m)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());firework(p.x,p.y,false);MB.note(84+(Math.random()*12|0),.5)});
 $("sPause").onclick=()=>sPause(!STY.paused);$("sResume").onclick=()=>sPause(false);
 $("sAgain").onclick=()=>{if(!STY.on)return;if(STY.paused)sPause(false);if(STY.speaking){STY.again=true;sHush()}else if(STY.line)narrate(STY.line)};
@@ -2479,7 +2768,8 @@ const sSet=()=>{$("mvol").value=Math.round(S.story.mvol*100);$("caps").checked=S
 $("sq").onchange=()=>{S.story.qm=$("sq").value;S.story.qh=[];save()};
 $("mvol").oninput=()=>{S.story.mvol=$("mvol").value/100;MB.vol(S.story.mvol);save()};
 $("caps").onchange=()=>{S.story.caps=$("caps").checked;save()};$("sonly").onchange=()=>{S.story.only=$("sonly").checked;save()};$("sany").onchange=()=>{S.story.any=$("sany").checked;save()};
-$("sreset").onclick=()=>{S.story.done={};S.story.at=null;S.story.t=0;save();$("sreset").textContent="Story reset ✓";setTimeout(()=>$("sreset").textContent="Start the story again",1500)};
+$("scyg").onclick=()=>{S.swan.name="";S.swan.bow="";save();$("scyg").textContent="She will choose a new name ✓";setTimeout(()=>$("scyg").textContent="Choose a new name for the cygnet",1800)};
+$("sreset").onclick=()=>{for(const B of [S.story,S.swan]){B.done={};B.at=null;B.t=0;B.fin=0}save();$("sreset").textContent="Story reset ✓";setTimeout(()=>$("sreset").textContent="Start the story again",1500)};
 /* ---------- Strengths and things to practise, for grown-ups ----------
    Each question's first try is noted, in the games and in the Nutcracker story, by skill and by item (a word, a sound, a number).
    It stays on this device, in S.an:
@@ -2595,7 +2885,7 @@ function anPlay(id){const p=anPlan(id);if(!p)return;
 
 function anRender(){const box=$("anBox");if(!box)return;const A=S.an,now=anDay(),sum=l=>l.reduce((a,[,v])=>[a[0]+v[0],a[1]+v[1]],[0,0]),pc=([n,f])=>Math.round(100*f/n)+"%",dd=n=>n===1?"day":"days";
  const days=Object.entries(A.d).map(([d,v])=>[+d,v]),tot=sum(days);
- if(!tot[0]){box.innerHTML=`<p>Nothing noted yet. From now on, each answer in the games and in the Nutcracker story is noted here, so after a few games you'll see what she finds easy and what to practise.</p>`;return}
+ if(!tot[0]){box.innerHTML=`<p>Nothing noted yet. From now on, each answer in the games and in the story books is noted here, so after a few games you'll see what she finds easy and what to practise.</p>`;return}
  const wk=days.filter(([d])=>now-d<7),wt=sum(wk),since=new Date(A.t0).toLocaleDateString("en-GB",{day:"numeric",month:"long"});
  const rows=AN_SK.map(([id,name,games,tip])=>{const s=A.s[id];if(!s||!s[0])return {id,name,games,tip,n:0};const r=s[2],w=r.slice(-20),p=anRate(w);
   let tr="";if(r.length>=24){const a=anRate(r.slice(-12)),b=anRate(r.slice(-24,-12));tr=a-b>=.2?"up":b-a>=.2?"down":""}
