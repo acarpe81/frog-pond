@@ -1428,9 +1428,11 @@ const MB=(()=>{let recS=null,ctx=null,out=null,duck=null,rev=null,bus=null,timer
   const fl=ctx.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=ctx.createGain();env(g,t,peak,dur,.002);n.connect(fl);fl.connect(g);g.connect(dest);n.start(t);n.stop(t+dur+.02)}
  function prep(s){if(s.ev)return s;const ev=[];let len=0;s.v.forEach((str,vi)=>{let t=0;str.trim().split(/\s+/).forEach(tok=>{const [n,d]=tok.split(":");if(n!=="r")n.split("+").forEach(nm=>ev.push([t,midiOf(nm)+(s.tr||0),s.vel[vi]]));t+=+d});len=Math.max(len,t)});
   ev.sort((a,b)=>a[0]-b[0]);s.ev=ev;s.len=len;return s}
- function pump(){if(!cur)return;const s=cur.s,spt=60/s.bpm/24,ahead=ctx.currentTime+.22;
+ function pump(){if(!cur)return;const s=cur.s,spt=60/s.bpm/24,ahead=ctx.currentTime+1.2;
   for(let guard=0;guard<400;guard++){if(cur.i>=s.ev.length){if(s.once){if(ctx.currentTime>cur.t0+s.len*spt+2){clearInterval(timer);cur=null}return}cur.i=0;cur.n++}
-   const e=s.ev[cur.i],t=cur.t0+(cur.n*s.len+e[0])*spt;if(t>ahead)return;if(t>ctx.currentTime-.03)tine(t,hz(e[1]),e[2],cur.bus);cur.i++}}
+   const e=s.ev[cur.i];let t=cur.t0+(cur.n*s.len+e[0])*spt;if(t>ahead)return;
+   if(t<ctx.currentTime+.02){cur.t0+=ctx.currentTime+.06-t;t=ctx.currentTime+.06} /* the page stalled: carry on in time from here, never rushed or skipped */
+   tine(t,hz(e[1]),e[2],cur.bus);cur.i++}}
  function stop(){clearInterval(timer);if(cur&&ctx){const b=cur.bus;b.gain.setTargetAtTime(0,ctx.currentTime,.08);setTimeout(()=>{try{b.disconnect()}catch(e){}},900)}cur=null}
  function play(id){if(!init())return;stop();const s=prep(SONGS[id]);cur={s,id,bus:newBus(),t0:ctx.currentTime+.12,i:0,n:0};pump();timer=setInterval(pump,45);
   try{$("stg").style.setProperty("--beat",(60/s.bpm).toFixed(3)+"s")}catch(e){}}
